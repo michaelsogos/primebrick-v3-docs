@@ -4,7 +4,9 @@
  *
  * Source of truth, in order:
  *   1. Committed artifact: `docs/openapi.json` in the brick's repo
- *      (backend: `docs/openapi.json`; microservices: `<svc>/docs/openapi.json`),
+ *      (microservices: `<svc>/docs/openapi.json`; Lancelot is the system
+ *      brick — the standalone backend repo is deprecated, its artifact /
+ *      legacy const is only a transitional fallback),
  *      emitted upstream from the same route declaration that serves
  *      `/api/v1/openapi.json` at runtime (`handler.spec` via
  *      makeServiceRoutes; backend: mergedOpenApiSpec). The docs build
@@ -27,7 +29,7 @@
  * MUST run AFTER sync-repo-docs.mjs (which clones repos to .tmp-repo-sync/).
  *
  * Output:
- *   apis/system.json       — System brick (backend), MCP paths split out
+ *   apis/lancelot.json     — System brick (Lancelot), MCP paths split out
  *   apis/mcp.json          — MCP + MCP OAuth paths from the system spec
  *   apis/<brick>.json      — One per microservice brick
  *   src/generated-apis.ts  — Zudoku apis config for the API Catalog
@@ -55,6 +57,7 @@ const generatedDir = join(projectRoot, 'src');
 // ("AI Catalog", "CRM", "EmailSender Catalog", ...), the catalog is not.
 const BRICK_LABELS = {
   system: 'System Brick',
+  lancelot: 'Lancelot',
   ai: 'AI',
   crm: 'CRM',
   emailsender: 'EmailSender',
@@ -222,27 +225,34 @@ function writeSpec(code, spec, categoryLabel) {
   });
 }
 
-// ── 1. System brick (backend) ──
-console.log('System brick (backend)...');
-let systemSpec = readArtifact(join(tmpDir, 'backend', 'docs', 'openapi.json'));
+// ── 1. System brick (Lancelot; deprecated backend repo as fallback) ──
+console.log('System brick (Lancelot)...');
+let systemCode = 'lancelot';
+let systemSpec = readArtifact(
+  join(tmpDir, 'microservices', 'lancelot', 'docs', 'openapi.json'),
+);
 if (!systemSpec) {
-  missingArtifacts.push('backend (system) — docs/openapi.json');
-  const legacy = join(tmpDir, 'backend', 'src', 'openapi', 'openapi.ts');
-  systemSpec = existsSync(legacy) ? extractSpecViaTsx(legacy, 'openapi') : null;
+  missingArtifacts.push('lancelot (system brick) — lancelot/docs/openapi.json');
+  systemCode = 'system';
+  systemSpec = readArtifact(join(tmpDir, 'backend', 'docs', 'openapi.json'));
+  if (!systemSpec) {
+    const legacy = join(tmpDir, 'backend', 'src', 'openapi', 'openapi.ts');
+    systemSpec = existsSync(legacy) ? extractSpecViaTsx(legacy, 'openapi') : null;
+  }
 }
 
 if (systemSpec) {
   const { systemSpec: systemOnly, mcpSpec } = splitMcpSpec(systemSpec);
-  writeSpec('system', systemOnly, 'System Brick');
+  writeSpec(systemCode, systemOnly, 'System Brick');
   writeSpec('mcp', mcpSpec, 'MCP');
 } else {
-  missingArtifacts.push('backend (system) — no spec at all');
+  missingArtifacts.push('lancelot (system brick) — no spec at all');
 }
 
 // ── 2. Microservice bricks ──
 const bricks = discoverBricks();
 console.log(`Discovered bricks: ${bricks.join(', ') || '(none)'}`);
-for (const code of bricks) {
+for (const code of bricks.filter((c) => c !== 'lancelot')) {
   const artifact = join(tmpDir, 'microservices', code, 'docs', 'openapi.json');
   const spec = readArtifact(artifact);
   if (spec) {
@@ -254,7 +264,11 @@ for (const code of bricks) {
 
 // Catalog order: system first, bricks alphabetical, MCP last.
 const order = (api) =>
-  api.path === '/catalog/system' ? 0 : api.path === '/catalog/mcp' ? 2 : 1;
+  api.path === '/catalog/system' || api.path === '/catalog/lancelot'
+    ? 0
+    : api.path === '/catalog/mcp'
+      ? 2
+      : 1;
 extractedApis.sort((a, b) => order(a) - order(b) || a.label.localeCompare(b.label));
 
 if (extractedApis.length === 0) {

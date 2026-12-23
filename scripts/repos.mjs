@@ -21,6 +21,10 @@
  */
 export const REPOS = [
   {
+    // DEPRECATED: the backend is now Lancelot, a brick in the
+    // microservices repo. This entry stays only until Lancelot's docs
+    // land on microservices main; then remove it and the Using
+    // PrimeBrick / Backend sidebar categories come from Lancelot.
     git: 'https://github.com/michaelsogos/primebrick-v3-backend.git',
     slug: 'backend',
     tiers: {
