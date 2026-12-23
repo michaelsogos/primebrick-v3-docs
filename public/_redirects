@@ -6,8 +6,8 @@
 /microservices/guide/overview /microservices/dev/overview 301
 /catalog/system/mcp /catalog/mcp 301
 /catalog/system/config-entries /catalog/system 301
-/catalog/emailsender /microservices/dev/services/emailsender/index 301
-/catalog/emailsender/* /microservices/dev/services/emailsender/index 301
+/catalog/emailsender /microservices/dev/services/emailsender 301
+/catalog/emailsender/* /microservices/dev/services/emailsender 301
 /user-guide/components/* /frontend/dev/components/:splat 301
 /user-guide/* /getting-started/introduction 301
 /frontend/guide/* /frontend/dev/:splat 301
