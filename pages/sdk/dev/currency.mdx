@@ -12,7 +12,7 @@ given currency code — never hardcode `€`/`$` or assume 2 decimals.
 
 | Function | Signature | Returns |
 |---|---|---|
-| `getCurrencyInfo(code)` | `(code: string)` | `CurrencyInfo \| null` — `{code, symbol, symbolNative, decimals, name}` |
+| `getCurrencyInfo(code)` | `(code: string)` | `CurrencyInfo \| null` — `\{code, symbol, symbolNative, decimals, name\}` |
 | `currencySymbol(code)` | `(code: string)` | `string` — `"EUR"`→`"€"`; falls back to the code itself |
 | `currencyDecimals(code)` | `(code: string)` | `number` — `"JPY"`→`0`, `"KWD"`→`3`; falls back to `2` |
 | `getAllCurrencies()` | `()` | `CurrencyInfo[]` — the full supported table |

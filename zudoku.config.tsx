@@ -1,6 +1,6 @@
 import type { ZudokuConfig } from "zudoku";
 import { Mermaid } from "zudoku/mermaid";
-import { serviceNav, libraryNav } from "./src/generated-nav";
+import { userGuideNav, developerGuideNav } from "./src/generated-nav";
 import { generatedApis } from "./src/generated-apis";
 import GitHubDropdown from "./src/components/GitHubDropdown";
 import ApiSwitcher from "./src/components/ApiSwitcher";
@@ -96,7 +96,6 @@ const config: ZudokuConfig = {
       enabled: true,
     },
     navigation: [
-      { label: "Docs", to: "/getting-started/introduction" },
       { label: "Contact", to: "https://primebrick.dev/en/contact", target: "_blank" },
       { label: "MIT License", to: "https://opensource.org/license/MIT", target: "_blank" },
     ],
@@ -109,30 +108,32 @@ const config: ZudokuConfig = {
     "head-navigation-end": () => <GitHubDropdown />,
     "navigation-before": () => <ApiSwitcher />,
   },
+  // Top bar = the two reader worlds plus the two fundamental tools.
+  // Sidebar trees for the worlds are generated from the synced pages
+  // (scripts/generate-nav.mjs, worlds declared in scripts/repos.mjs);
+  // the hand-written sections below are assigned to a world here.
   navigation: [
     {
       type: "category",
-      label: "Documentation",
+      label: "User Guide",
       icon: "book-open",
       items: [
-        { type: "filter", placeholder: "Filter documentation..." },
+        { type: "filter", placeholder: "Filter user guide..." },
         {
           type: "category",
-          label: "Getting Started",
+          label: "Start Here",
           icon: "sparkles",
           items: [
             "getting-started/introduction",
-            "getting-started/quick-start",
-            "getting-started/architecture",
-            "getting-started/config-modules",
-            "getting-started/infrastructure",
             "getting-started/collaboration",
           ],
         },
         { type: "separator" },
+        ...userGuideNav,
+        { type: "separator" },
         {
           type: "category",
-          label: "Compliance & Policy",
+          label: "Admin & Compliance",
           icon: "shield-check",
           items: [
             "getting-started/compliance-assessment",
@@ -143,11 +144,50 @@ const config: ZudokuConfig = {
             "getting-started/vpat-2.5-int",
           ],
         },
+      ],
+    },
+    {
+      type: "category",
+      label: "Developer Guide",
+      icon: "code",
+      items: [
+        { type: "filter", placeholder: "Filter developer guide..." },
+        {
+          type: "category",
+          label: "Start Here",
+          icon: "sparkles",
+          items: [
+            "getting-started/quick-start",
+            "getting-started/architecture",
+            "getting-started/infrastructure",
+            "getting-started/config-modules",
+          ],
+        },
+        { type: "separator" },
+        ...developerGuideNav,
+      ],
+    },
+    {
+      type: "category",
+      label: "API Catalog",
+      icon: "square-library",
+      items: [
+        { type: "link", label: "Overview", to: "/catalog", icon: "layout-grid" },
+        // One entry per brick, from its own OpenAPI artifact. MCP is not
+        // a brick: its spec lives under the MCP Server tab.
+        ...generatedApis
+          .filter((api) => api.path !== "/catalog/mcp")
+          .map((api) => ({
+            type: "link" as const,
+            label: api.label ?? api.path,
+            to: api.path,
+            icon: "plug",
+          })),
         { type: "separator" },
         {
           type: "category",
-          label: "API Reference",
-          icon: "code",
+          label: "API Guides",
+          icon: "book-open",
           items: [
             "api/introduction",
             "api/authentication",
@@ -160,41 +200,29 @@ const config: ZudokuConfig = {
       ],
     },
     {
-      type: "link",
+      type: "category",
       label: "MCP Server",
-      to: "/api/mcp-server",
       icon: "bot",
-    },
-    {
-      type: "category",
-      label: "API Catalog",
-      icon: "square-library",
       items: [
-        { type: "link", label: "Overview", to: "/catalog", icon: "layout-grid" },
-        ...generatedApis.map((api) => ({
-          type: "link" as const,
-          label: api.label ?? api.path,
-          to: api.path,
+        "api/mcp-server",
+        {
+          type: "link",
+          label: "Entity API & Tool Catalog",
+          to: "/backend/guide/reference/entity-api-catalog",
+          icon: "wrench",
+        },
+        {
+          type: "link",
+          label: "MCP Catalog",
+          to: "/catalog/mcp",
           icon: "plug",
-        })),
-      ],
-    },
-    {
-      type: "category",
-      label: "Services",
-      icon: "layers",
-      stack: true,
-      items: [
-        ...serviceNav,
-      ],
-    },
-    {
-      type: "category",
-      label: "Libraries",
-      icon: "library",
-      stack: true,
-      items: [
-        ...libraryNav,
+        },
+        {
+          type: "link",
+          label: "MCP Developer Guide",
+          to: "/backend/dev/mcp",
+          icon: "code",
+        },
       ],
     },
   ],

@@ -46,14 +46,14 @@ export class OrganizationEntity {
 | `@Entity(table, schema?)` | Maps class to a table |
 | `@Key()` | Marks the primary key column |
 | `@Unique()` | Creates a unique index |
-| `@Column({ pgType, nullable })` | Overrides column type or nullability |
+| `@Column(\{ pgType, nullable \})` | Overrides column type or nullability |
 | `@IsNotColumn()` | Excludes a property from persistence |
-| `@AuditableField({ type })` | Marks an audit field (`createdAt`, `createdBy`, `updatedAt`, `updatedBy`, `version`) |
-| `@DeletableField({ type })` | Marks a soft-delete field (`deletedAt`, `deletedBy`) |
-| `@SynchronizableField({ type })` | Marks a sync tracking field (`lastSyncedAt`) |
+| `@AuditableField(\{ type \})` | Marks an audit field (`createdAt`, `createdBy`, `updatedAt`, `updatedBy`, `version`) |
+| `@DeletableField(\{ type \})` | Marks a soft-delete field (`deletedAt`, `deletedBy`) |
+| `@SynchronizableField(\{ type \})` | Marks a sync tracking field (`lastSyncedAt`) |
 | `@CloneField()` | Marks the clone source field (`cloned_from`) |
 | `@AuditTrail()` | Marks entity as having an audit trail table |
-| `@AuditTrailEntity({ changedByColumn })` | Marks class as being an audit trail entity |
+| `@AuditTrailEntity(\{ changedByColumn \})` | Marks class as being an audit trail entity |
 
 ## Creating a Repository
 
@@ -322,7 +322,7 @@ Audit tables share a common shape, mapped by `AuditLogEntity`:
 | `changed_at` | `timestamptz` | When the change happened |
 | `changed_by` | `text` | Who made the change |
 | `version` | `integer` | Entity version at change time |
-| `delta` | `jsonb` | Field-level diff: `{ field: { old, new } }` |
+| `delta` | `jsonb` | Field-level diff: `\{ field: \{ old, new \} \}` |
 
 ## Clone
 

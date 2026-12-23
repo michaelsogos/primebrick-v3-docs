@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "generated/cerebellum",
+    "generated/console",
+    "generated/model-cache",
+    "generated/model-import",
+    "generated/model-test-report",
+    "generated/docs-index",
+    "generated/sequences",
+    "generated/ai_models",
+    "generated/ai_models-create"
+  ]
+}

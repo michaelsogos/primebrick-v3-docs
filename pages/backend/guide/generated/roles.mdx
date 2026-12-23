@@ -6,26 +6,28 @@ entity: role_mapping
 
 Manage role-to-permission mappings. Each role maps an IDP role to a set of Primebrick permissions.
 
-Each row shows the IDP Role, the Organization, the Label Key, the Admin, the Permissions.
+Each row shows the IDP Role, the Organization, the Label Translation, the Admin, the Permissions.
 
-This role mapping is backed by the identity provider (Casdoor) — its identity fields are managed there.
+This role mapping is backed by the identity provider — its identity fields are managed there.
+
+The page is visible with the `access.system.settings.roles` grant.
 
 ## Pages routes
 
 - `/system/settings/roles` — List, search and manage all role mappings. *(this page)*
-- `/system/settings/roles/create` — Create a new role.
 - `/system/settings/roles/{uuid}` — View and edit an existing role.
+- `/system/settings/roles/create` — Create a new role.
 
 ## What you can do here
 
 ### How to create a new role mapping
 1. Click **New** in the toolbar.
-2. Fill in the form — required: **role**, **org**, **label key**, **selected permissions**.
+2. Fill in the form — required: **role**, **org**, **label key**.
 3. Click **Save** — the new role mapping is created.
 
 ### How to edit a role mapping
 1. Open the row actions menu on the role mapping and click **Edit**.
-2. Update the fields — required: **label key**, **selected permissions**.
+2. Update the fields — required: **label key**.
 3. Click **Save** — the changes to the role mapping are saved.
 
 ### How to view the change history of a role mapping
@@ -38,17 +40,17 @@ This role mapping is backed by the identity provider (Casdoor) — its identity 
 |--------|---------|----------|------------|-------|
 | **IDP Role** | yes | yes | yes |  |
 | **UUID** | no | yes | yes |  |
-| **Organization** | yes | yes | yes | the Casdoor organization this row belongs to |
-| **Label Key** | yes | yes | yes |  |
+| **Organization** | yes | yes | yes | the identity-provider organization this row belongs to |
+| **Label Translation** | yes | yes | yes |  |
 | **Admin** | yes | yes | yes |  |
-| **Permissions** | yes | no | no |  |
+| **Permissions** | yes | no | yes |  |
 
 - The IDP Role column is shown by default and can be sorted and filtered.
 - The UUID column is hidden by default and can be sorted and filtered.
-- The Organization column is shown by default and can be sorted and filtered — the Casdoor organization this row belongs to.
-- The Label Key column is shown by default and can be sorted and filtered.
+- The Organization column is shown by default and can be sorted and filtered — the identity-provider organization this row belongs to.
+- The Label Translation column is shown by default and can be sorted and filtered.
 - The Admin column is shown by default and can be sorted and filtered.
-- The Permissions column is shown by default and cannot be sorted or filtered.
+- The Permissions column is shown by default and can be filtered but not sorted.
 
 ## Related entities
 

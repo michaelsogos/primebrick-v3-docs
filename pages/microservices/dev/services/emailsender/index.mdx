@@ -18,7 +18,7 @@ management via HTTP entity CRUD routes proxied through the Backend.
 ## Architecture
 
 <Mermaid chart={`flowchart LR
-  FE[Frontend] -->|HTTP via BE proxy| BE[Backend /ws/emailsender/*]
+  FE[Frontend] -->|HTTP via BE proxy| BE[Backend /svc/emailsender/*]
   BE -->|HTTP| ES[EmailSender]
   ES -->|HTTP| Brevo[Brevo API]
   BE -->|NATS emailsender.send| ES
@@ -32,7 +32,7 @@ management via HTTP entity CRUD routes proxied through the Backend.
 
 All HTTP routes follow the standardized API path conventions (see
 [Conventions](/microservices/dev/conventions)). The Backend proxies
-requests via `/ws/emailsender/*`.
+requests via `/svc/emailsender/*`.
 
 The EmailSender service exposes two HTTP route groups:
 
@@ -59,6 +59,21 @@ See the [EmailSender API Catalog](/catalog/emailsender) for the full
 interactive API reference — every path, method, operationId, parameter,
 request body, and response schema with live try-it functionality.
 
+## Module-owned frontend
+
+`src/nav-declaration.ts` exports `EMAILSENDER_NAV`, registered into
+`service_registry.endpoints.nav` under `route_prefixes:
+["/system/emailsender"]` (access namespace `access.system.emailsender`).
+
+- **List pages** (`kind: "list"`) — providers and templates lists are
+  host-rendered entity-table archetypes; no module code ships for them.
+- **Create / edit pages** (`component_format: "esm-mount"`) — provider and
+  template forms mount `emailsender-pages.js` via the host
+  `RemotePageMount`.
+- **Serving**: `GET /api/v1/module-assets/*` streams `fe/dist` (vite build
+  under `fe/`); the gateway path is
+  `/svc/emailsender/api/v1/module-assets/emailsender-pages.js`.
+
 ## NATS™ Subjects
 
 Email sending is triggered via NATS™, not HTTP. The Backend publishes send
@@ -67,7 +82,7 @@ requests and the microservice processes them asynchronously.
 | Subject | Direction | RBAC Permission | Description |
 |---------|-----------|-----------------|-------------|
 | `emailsender.send` | Subscribe | `EMAILSENDER_SEND` | Receive `SendEmailRequest`, render template, send via Brevo™, log to `sender_log` |
-| `emailsender.response.{requestId}` | Publish | — | Reply with `SendEmailResponse` (success/failure + `providerMessageId`) |
+| `emailsender.response.\{requestId\}` | Publish | — | Reply with `SendEmailResponse` (success/failure + `providerMessageId`) |
 
 ### SendEmailRequest
 
@@ -147,8 +162,8 @@ Communication log for every email sent. NOT auditable (no `created_at`/
 | `provider_uuid` | uuid | yes | Provider config UUID |
 | `status` | string(50) | no | Delivery status (`sent`, `delivered`, `opened`, `clicked`, `bounced`, `spam`, `blocked`, `deferred`, `failed`) |
 | `template_uuid` | string | yes | Template UUID used |
-| `senders` | jsonb | no | Sender info (`{ from: email }`) |
-| `recipients` | jsonb | no | Recipient info (`{ to, cc, bcc }`) |
+| `senders` | jsonb | no | Sender info (`\{ from: email \}`) |
+| `recipients` | jsonb | no | Recipient info (`\{ to, cc, bcc \}`) |
 | `interpolated_sent_message` | string | yes | Final rendered HTML/text |
 | `error_message` | string | yes | Error message (on failure) |
 | `sent_at` | timestamp | yes | When the email was sent |
