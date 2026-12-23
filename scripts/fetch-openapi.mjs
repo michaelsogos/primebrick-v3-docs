@@ -122,7 +122,8 @@ function discoverBricks() {
     if (!existsSync(pkgPath)) continue;
     try {
       const pkg = JSON.parse(readFileSync(pkgPath, 'utf-8'));
-      if (!String(pkg.name || '').startsWith('primebrick-')) continue;
+      const name = String(pkg.name || '');
+      if (!name.startsWith('primebrick-') && !name.startsWith('@primebrick/')) continue;
     } catch {
       continue;
     }
