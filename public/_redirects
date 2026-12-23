@@ -1,0 +1,15 @@
+# Legacy docs paths (pre-restructure guide -> dev), 301 to current locations.
+# Specific mappings first, then splats for sections whose guide/ tree is gone.
+/backend/guide/manual/entities-crud /backend/dev/entities-crud 301
+/backend/guide/overview /backend/dev/overview 301
+/microservices/guide/conventions /microservices/dev/conventions 301
+/microservices/guide/overview /microservices/dev/overview 301
+/catalog/system/mcp /catalog/mcp 301
+/catalog/system/config-entries /catalog/system 301
+/catalog/emailsender /microservices/dev/services/emailsender/index 301
+/catalog/emailsender/* /microservices/dev/services/emailsender/index 301
+/user-guide/components/* /frontend/dev/components/:splat 301
+/user-guide/* /getting-started/introduction 301
+/frontend/guide/* /frontend/dev/:splat 301
+/dal/guide/* /dal/dev/:splat 301
+/sdk/guide/* /sdk/dev/:splat 301
