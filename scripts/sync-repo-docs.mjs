@@ -28,7 +28,7 @@ import {
 } from 'node:fs';
 import { join, dirname, basename, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REPOS } from './repos.mjs';
+import { REPOS, EXCLUDED_SERVICES } from './repos.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -313,6 +313,18 @@ function syncRepo(repo) {
       const svcDocsDir = join(cloneDir, entry, 'docs');
       if (!statSyncSafe(svcDocsDir)?.isDirectory()) continue;
       if (entry.startsWith('.') || entry === 'node_modules') continue;
+      // Templates (boilerplate) are not bricks: never publish their docs,
+      // and drop any stale copy synced before this exclusion existed.
+      if (EXCLUDED_SERVICES.includes(entry)) {
+        for (const tier of TIERS) {
+          const staleDir = join(projectRoot, 'pages', repo.slug, tier.dest, 'services', entry);
+          if (existsSync(staleDir)) {
+            rmSync(staleDir, { recursive: true, force: true });
+            console.log(`  Excluded ${entry} (${tier.dest}) — removed stale pages`);
+          }
+        }
+        continue;
+      }
       for (const tier of TIERS) {
         const srcDir = join(svcDocsDir, tier.src.split('/')[1]);
         const targetDir = join(projectRoot, 'pages', repo.slug, tier.dest, 'services', entry);

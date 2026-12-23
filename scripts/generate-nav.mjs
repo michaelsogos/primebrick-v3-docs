@@ -1,14 +1,23 @@
 #!/usr/bin/env node
 /**
- * Generate navigation fragment from pages/ directory structure.
- * Scans pages/<repo>/guide/ and pages/<repo>/dev/ for .md/.mdx files
- * and generates src/generated-nav.ts with a navigation array.
+ * Generate the audience navigation from the synced pages/ tree.
  *
- * Page order is determined by each synced _order.json (copied next to
- * the pages by sync-repo-docs.mjs). Pages listed
- * in _order.json appear in the specified order; unlisted pages are
- * appended alphabetically. If _order.json is missing, all pages are
- * sorted alphabetically.
+ * The top bar is organized by reader, not by repo: `userGuideNav` feeds
+ * the User Guide tab, `developerGuideNav` the Developer Guide tab. Which
+ * world a synced tier belongs to is declared in scripts/repos.mjs
+ * (`tiers.guide` / `tiers.dev`); this script only renders the tree.
+ *
+ * Reading order inside a directory comes from its `_order.json` manifest
+ * (authored upstream, synced next to the pages): entries may name a page
+ * (`overview`), a nested page (`generated/users`) or a directory
+ * (`services/ai`). Unlisted entries follow alphabetically. A directory's
+ * `index.mdx` becomes the category link instead of a sidebar row, so
+ * section landing pages are reachable instead of orphaned.
+ *
+ * Orphan gate: every synced page must be referenced by the generated
+ * nav. A page in a tier without audience metadata, or skipped by the
+ * tree builder for any reason, fails the build with the full list —
+ * silently unreachable documentation is how the old nav rotted.
  *
  * Usage: node scripts/generate-nav.mjs
  * Run AFTER sync-repo-docs.mjs
@@ -16,251 +25,229 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { REPOS, EXCLUDED_SERVICES } from './repos.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
 const pagesDir = join(projectRoot, 'pages');
 
-// Repo metadata (slug/label/icon/group) is the single source of truth in
-// scripts/repos.mjs — shared with sync-repo-docs.mjs so a synced repo can
-// never silently lose its sidebar entry (this was the decimal bug: it was
-// synced but missing here, leaving /decimal/dev/** orphaned).
-//   group 'service' → "Services" category; group 'library' → "Libraries".
-import { REPOS as ALL_REPOS } from './repos.mjs';
-const REPOS = ALL_REPOS.filter(r => r.label && r.icon && r.group);
+const TIERS = ['guide', 'dev'];
 
-// Each tier maps a synced pages subdir to its sidebar grouping:
-//   guide — user-facing docs, flat in the repo category
-//   dev   — developer docs, wrapped in a nested "Developer Guide" category
-const SUBDIRS = [
-  { dir: 'guide', wrap: null },
-  { dir: 'dev', wrap: 'Developer Guide' },
-];
+// Directory names whose sidebar label is not a plain title-case.
+const LABELS = {
+  ai: 'AI',
+  crm: 'CRM',
+  emailsender: 'EmailSender',
+  'job-handler': 'Job Handler',
+  generated: 'Generated',
+  reference: 'Reference',
+  manual: 'Manual',
+  services: 'Services',
+  components: 'Components',
+};
 
-function extractTitle(filePath) {
-  try {
-    const content = readFileSync(filePath, 'utf-8');
-    const fmMatch = content.match(/^---\n[\s\S]*?title:\s*["']?(.+?)["']?\s*$/m);
-    if (fmMatch) return fmMatch[1];
-    const h1Match = content.match(/^#\s+(.+)$/m);
-    if (h1Match) return h1Match[1];
-  } catch {}
-  return null;
+function titleize(name) {
+  if (LABELS[name]) return LABELS[name];
+  return name
+    .split(/[-_]/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
 }
 
-/**
- * Read _order.json from a directory and return the ordered page slugs.
- * Returns null if _order.json doesn't exist.
- */
 function readOrderManifest(dir) {
   const manifestPath = join(dir, '_order.json');
-  if (!existsSync(manifestPath)) return null;
+  if (!existsSync(manifestPath)) return [];
   try {
-    const content = readFileSync(manifestPath, 'utf-8');
-    const parsed = JSON.parse(content);
-    if (Array.isArray(parsed.pages)) return parsed.pages;
+    const parsed = JSON.parse(readFileSync(manifestPath, 'utf-8'));
+    if (Array.isArray(parsed.pages)) {
+      // Normalize to the first path segment: a manifest entry positions
+      // the page itself, or the directory that contains it.
+      return parsed.pages.map((p) =>
+        String(p).replace(/\.(md|mdx)$/, '').replace(/\/index$/, ''),
+      );
+    }
   } catch (err) {
     console.warn(`  Warning: failed to parse _order.json in ${dir}: ${err.message}`);
   }
-  return null;
+  return [];
+}
+
+const referenced = new Set();
+
+function pageRef(fullPath) {
+  return relative(pagesDir, fullPath).replace(/\\/g, '/').replace(/\.(md|mdx)$/, '');
 }
 
 /**
- * Recursively scan a directory for .md/.mdx files.
- * Returns a flat list of { type, file, label, slug } items.
- *
- * - file: path relative to pagesDir (e.g. "microservices/guide/services/emailsender")
- * - slug: path relative to the guide dir (e.g. "services/emailsender" or "overview")
- *
- * Subdirectories are recursed into (except _extracted and hidden dirs).
- * The slug includes the subdirectory path so _order.json can reference
- * "services/emailsender" as a single entry.
+ * Build the sidebar items for one directory, recursively.
+ * Returns { items, indexRef } — indexRef is the directory's index page,
+ * to be used as the parent category's link.
  */
-function scanDir(dir, guideDir) {
-  const items = [];
-  if (!existsSync(dir)) return items;
+function buildTree(dir, orderHints = []) {
+  const local = readOrderManifest(dir);
+  const manifest = local.length > 0 ? local : orderHints;
+  const rank = (key) => {
+    const exact = manifest.indexOf(key);
+    if (exact !== -1) return exact;
+    const nested = manifest.findIndex((entry) => entry.startsWith(`${key}/`));
+    return nested === -1 ? Number.MAX_SAFE_INTEGER : nested;
+  };
 
-  const entries = readdirSync(dir).sort();
-  for (const entry of entries) {
+  const entries = [];
+  let indexRef = null;
+
+  for (const entry of readdirSync(dir).sort()) {
     const fullPath = join(dir, entry);
-    const stat = statSync(fullPath);
-
-    if (stat.isDirectory()) {
-      // Skip _extracted (extraction JSON) and hidden directories
+    if (statSync(fullPath).isDirectory()) {
       if (entry === '_extracted' || entry.startsWith('.')) continue;
-      // Recurse into subdirectories
-      items.push(...scanDir(fullPath, guideDir));
+      if (EXCLUDED_SERVICES.includes(entry)) continue;
+      const childHints = manifest
+        .filter((e) => e.startsWith(`${entry}/`))
+        .map((e) => e.slice(entry.length + 1));
+      const child = buildTree(fullPath, childHints);
+      if (child.items.length === 0 && !child.indexRef) continue;
+      if (child.items.length === 0 && child.indexRef) {
+        // Landing page only: a plain link, not an empty category.
+        referenced.add(child.indexRef);
+        entries.push({
+          key: entry,
+          item: { type: 'link', label: titleize(entry), to: `/${child.indexRef}` },
+        });
+        continue;
+      }
+      const category = {
+        type: 'category',
+        label: titleize(entry),
+        collapsed: true,
+        items: child.items,
+      };
+      if (child.indexRef) {
+        category.link = child.indexRef;
+        referenced.add(child.indexRef);
+      }
+      entries.push({ key: entry, item: category });
       continue;
     }
 
     if (!entry.match(/\.(md|mdx)$/)) continue;
-
     const name = entry.replace(/\.(md|mdx)$/, '');
-    // Skip index files (landing pages, handled separately)
-    if (name === 'index') continue;
-
-    const title = extractTitle(fullPath) || name.split(/[-_]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-    const relativePath = relative(pagesDir, fullPath).replace(/\\/g, '/').replace(/\.(md|mdx)$/, '');
-    // Slug is relative to the guide dir, e.g. "services/emailsender" or "overview"
-    const slug = relative(guideDir, fullPath).replace(/\\/g, '/').replace(/\.(md|mdx)$/, '');
-
-    items.push({
-      type: 'doc',
-      file: relativePath,
-      label: title,
-      slug: slug,
-    });
-  }
-
-  return items;
-}
-
-/**
- * Sort pages by _order.json manifest. Pages in the manifest appear first
- * in the specified order. Pages not in the manifest are appended alphabetically.
- */
-function orderPages(pages, manifest) {
-  if (!manifest || manifest.length === 0) {
-    // Fallback: alphabetical by slug
-    return pages.sort((a, b) => a.slug.localeCompare(b.slug));
-  }
-
-  const ordered = [];
-  const used = new Set();
-
-  // Add pages in manifest order
-  for (const slug of manifest) {
-    const page = pages.find(p => p.slug === slug);
-    if (page) {
-      ordered.push(page);
-      used.add(slug);
+    const ref = pageRef(fullPath);
+    if (name === 'index') {
+      indexRef = ref;
+      continue;
     }
+    referenced.add(ref);
+    entries.push({ key: name, item: ref });
   }
 
-  // Append remaining pages alphabetically
-  const remaining = pages
-    .filter(p => !used.has(p.slug))
-    .sort((a, b) => a.slug.localeCompare(b.slug));
-  ordered.push(...remaining);
+  entries.sort((a, b) => {
+    const byRank = rank(a.key) - rank(b.key);
+    return byRank !== 0 ? byRank : a.key.localeCompare(b.key);
+  });
 
-  return ordered;
+  return { items: entries.map((e) => e.item), indexRef };
 }
 
-/**
- * Group ordered docs into nav items.
- *
- * Top-level docs (slug has no "/") become string shorthands in the items array.
- * Subdirectory docs (slug contains "/") are grouped into nested categories,
- * one per subdirectory. The category appears at the position of its first
- * child in the ordered list, preserving _order.json ordering.
- */
-function groupOrderedDocs(orderedDocs) {
-  const result = [];
-  const subCategories = new Map(); // subdir name → { type, label, items }
-
-  for (const doc of orderedDocs) {
-    const slashIdx = doc.slug.indexOf('/');
-    if (slashIdx === -1) {
-      // Top-level doc — push as string shorthand
-      result.push(doc.file);
-    } else {
-      // Subdirectory doc — group into a nested category
-      const subdirName = doc.slug.substring(0, slashIdx);
-      if (!subCategories.has(subdirName)) {
-        const label = subdirName.split(/[-_]/)
-          .map(w => w.charAt(0).toUpperCase() + w.slice(1))
-          .join(' ');
-        const category = {
-          type: 'category',
-          label,
-          items: [],
-        };
-        subCategories.set(subdirName, category);
-        result.push(category);
+function collectSyncedPages() {
+  const pages = [];
+  const walk = (dir) => {
+    if (!existsSync(dir)) return;
+    for (const entry of readdirSync(dir)) {
+      const fullPath = join(dir, entry);
+      if (statSync(fullPath).isDirectory()) {
+        if (entry === '_extracted' || entry.startsWith('.')) continue;
+        if (EXCLUDED_SERVICES.includes(entry)) continue;
+        walk(fullPath);
+      } else if (entry.match(/\.(md|mdx)$/)) {
+        pages.push(pageRef(fullPath));
       }
-      subCategories.get(subdirName).items.push(doc.file);
     }
-  }
-
-  return result;
+  };
+  for (const repo of REPOS) walk(join(pagesDir, repo.slug));
+  return pages;
 }
 
-function buildRepoNav(repo) {
-  const items = [];
+console.log('=== Generating audience navigation ===');
 
-  for (const { dir: subdir, wrap } of SUBDIRS) {
-    const dir = join(pagesDir, repo.slug, subdir);
-    const docs = scanDir(dir, dir);
+const byAudience = { users: [], developers: [] };
+const libraryCategories = [];
 
-    if (docs.length === 0) {
-      // Keep the placeholder index if no synced content
-      const indexPath = join(dir, 'index.mdx');
-      if (existsSync(indexPath)) {
-        items.push(`${repo.slug}/${subdir}/index`);
-      }
+for (const repo of REPOS) {
+  for (const tier of TIERS) {
+    const meta = repo.tiers?.[tier];
+    const dir = join(pagesDir, repo.slug, tier);
+    if (!existsSync(dir)) continue;
+    if (!meta) continue; // orphan gate below reports its pages
+
+    let { items, indexRef } = buildTree(dir);
+    // Unwrap a lone Services wrapper: Brick Guides > AI/CRM/... directly,
+    // not Brick Guides > Services > AI/CRM/...
+    if (
+      items.length === 1 &&
+      items[0].type === 'category' &&
+      items[0].label === 'Services' &&
+      !items[0].link
+    ) {
+      items = items[0].items;
+    }
+    if (items.length === 0 && !indexRef) {
+      console.log(`  ${repo.slug}/${tier}: empty tier, skipped`);
       continue;
     }
 
-    // Read _order.json and sort pages accordingly
-    const manifest = readOrderManifest(dir);
-    const ordered = orderPages(docs, manifest);
-
-    if (manifest) {
-      console.log(`  ${repo.slug}/${subdir}: using _order.json (${manifest.length} pages in manifest)`);
-    } else {
-      console.log(`  ${repo.slug}/${subdir}: no _order.json, alphabetical fallback`);
+    const category = {
+      type: 'category',
+      label: meta.label,
+      icon: meta.icon,
+      ...(meta.stack ? { stack: true } : {}),
+      items,
+    };
+    if (indexRef) {
+      category.link = indexRef;
+      referenced.add(indexRef);
     }
+    console.log(
+      `  ${repo.slug}/${tier} → ${meta.audience}${meta.section ? `/${meta.section}` : ''} (${meta.label})`,
+    );
 
-    // Group ordered docs into nav items (with nested categories for subdirs)
-    const navItems = groupOrderedDocs(ordered);
-    if (wrap) {
-      items.push({ type: 'category', label: wrap, collapsed: true, items: navItems });
-    } else {
-      items.push(...navItems);
-    }
+    if (meta.section === 'Libraries') libraryCategories.push(category);
+    else byAudience[meta.audience].push(category);
   }
-
-  if (items.length === 0) {
-    // No docs and no index file — skip this repo from the nav entirely
-    // rather than referencing a non-existent page (which crashes the build)
-    console.warn(`  ${repo.slug}: no docs found and no index.mdx — skipping from nav`);
-    return null;
-  }
-
-  return {
-    type: 'category',
-    label: repo.label,
-    icon: repo.icon,
-    collapsed: true,
-    items,
-  };
 }
 
-// Main
-console.log('=== Generating navigation fragment ===');
+if (libraryCategories.length > 0) {
+  byAudience.developers.push({
+    type: 'category',
+    label: 'Libraries',
+    icon: 'library',
+    stack: true,
+    items: libraryCategories,
+  });
+}
 
-const repoNavs = REPOS.map(buildRepoNav).filter(n => n !== null);
-
-// Split for stacked navigation by explicit group tag.
-// This is position-independent: a repo being filtered out (null) can
-// never cause a repo to land in the wrong sidebar group.
-const serviceLabels = new Set(REPOS.filter(r => r.group === 'service').map(r => r.label));
-const libraryLabels = new Set(REPOS.filter(r => r.group === 'library').map(r => r.label));
+// Orphan gate: no synced page may be unreachable from the sidebar.
+const orphans = collectSyncedPages().filter((p) => !referenced.has(p));
+if (orphans.length > 0) {
+  console.error(`\nERROR: ${orphans.length} synced page(s) are not in the navigation:`);
+  for (const orphan of orphans.sort()) console.error(`  - ${orphan}`);
+  console.error(
+    'Assign the tier a world in scripts/repos.mjs (tiers.guide / tiers.dev) ' +
+      'or remove the page upstream. Refusing to generate a nav with orphans.',
+  );
+  process.exit(1);
+}
 
 const output = `// AUTO-GENERATED by scripts/generate-nav.mjs — DO NOT EDIT
-// Regenerated on each sync run in CI
+// Regenerated on each sync run in CI. Audience worlds are declared in
+// scripts/repos.mjs; reading order comes from upstream _order.json files.
 import type { Navigation } from "zudoku";
 
-export const generatedRepoNav: Navigation = ${JSON.stringify(repoNavs, null, 2)};
+export const userGuideNav: Navigation = ${JSON.stringify(byAudience.users, null, 2)};
 
-// Split for stacked navigation by explicit group tag (service vs library).
-// Position-independent: a filtered-out repo can never shift another repo
-// into the wrong sidebar group.
-export const serviceNav: Navigation = ${JSON.stringify(repoNavs.filter(n => n && serviceLabels.has(n.label)), null, 2)};
-export const libraryNav: Navigation = ${JSON.stringify(repoNavs.filter(n => n && libraryLabels.has(n.label)), null, 2)};
+export const developerGuideNav: Navigation = ${JSON.stringify(byAudience.developers, null, 2)};
 `;
 
 const outputPath = join(projectRoot, 'src', 'generated-nav.ts');
 writeFileSync(outputPath, output, 'utf-8');
-console.log(`Wrote ${outputPath}`);
+console.log(`Wrote ${outputPath} (${referenced.size} pages referenced, 0 orphans)`);
 console.log('=== Navigation generation complete ===');
