@@ -55,10 +55,70 @@ identical to a UI action.
 - **RFC 8414** — authorization-server metadata
   (`/.well-known/oauth-authorization-server`)
 - **RFC 7591** — dynamic client registration (`/mcp/oauth/register`)
-- Authorization Code flow at `/mcp/oauth/authorize` → Bearer tokens verified
-  by `token-verifier` per request
+- Authorization Code + PKCE at `/mcp/oauth/authorize` and
+  `/mcp/oauth/token` → Bearer tokens verified by `token-verifier` per request
 
-Registered OAuth clients are persisted in `oauth/client-registry-dal`.
+Registered OAuth clients are persisted in `mcp_oauth_clients` through
+`oauth-client.service`.
+
+### Transactional authorization boundary
+
+The BE is the OAuth authorization-server facade even though Casdoor is the
+upstream identity provider. It therefore owns a short-lived server-side
+transaction for every authorization request:
+
+1. `GET /mcp/oauth/authorize` requires `response_type=code`, a registered
+   exact-match `redirect_uri`, and a valid PKCE `code_challenge` with
+   `code_challenge_method=S256`. PKCE is mandatory, never optional.
+2. The BE stores a random 10-minute transaction in Redis containing the
+   client id, exact client redirect URI, client state, scope and challenge.
+   The transaction uses two independent secrets: `transaction_id` for the
+   consent UI continuation and `casdoor_state` for the upstream Casdoor
+   authorization request. Neither is client-controlled JSON.
+3. The user is redirected to `/mcp/consent` with only `transaction_id`,
+   the client display name and the requested scope. Redirect URI, client
+   state and PKCE material never enter the consent URL.
+4. Consent is a server-side authenticated act:
+   `POST /api/v1/auth/mcp-oauth-consent` with
+   `{ transaction_id, decision }`. The endpoint requires an authenticated
+   Primebrick user. Approval records the consenting user identity in the
+   transaction; denial consumes it and returns the RFC 6749
+   `access_denied` redirect. A `consent_approved` query flag is never
+   proof of consent.
+5. After approval the consent UI continues through
+   `GET /mcp/oauth/authorize?transaction_id=...`. Only then does the BE
+   redirect to Casdoor, using the secret server-side `casdoor_state`.
+6. `/mcp/oauth/callback` accepts only an existing unused `casdoor_state`
+   and consumes that state atomically. Foreign, malformed, expired or
+   replayed state is rejected with a controlled OAuth 4xx — it is never
+   decoded as a redirect instruction. For a valid callback, the BE stores
+   only the SHA-256 hash of the authorization code and redirects the code to
+   the registered client redirect URI recorded in the transaction.
+7. `POST /mcp/oauth/token` requires `code`, the same exact
+   `redirect_uri`, and `code_verifier`. The code index is consumed
+   atomically before redemption, making the code single-use even when a
+   validation or upstream exchange fails. The BE verifies client identity,
+   redirect URI and `S256(code_verifier) == code_challenge` before calling
+   Casdoor. After the upstream exchange, the access-token subject must match
+   the user who approved consent; otherwise the token is not returned.
+
+Redis is mandatory security state for this flow. If the transaction store
+is unavailable the flow fails closed; there is no stateless or in-memory
+fallback.
+
+### End-user login experience (verified 2026-12-10 on the live stack)
+
+The consent screen is a Primebrick page: if the browser has no BE session, an
+embedded login form appears inside the consent page first. After the user
+approves, the browser continues to Casdoor, where a **second login** is
+required unless a Casdoor SSO session cookie is already alive in that browser.
+The two sessions are independent by design (BE session cookie vs Casdoor SSO
+cookie) — the double login on first consent is the expected UX, not a bug.
+Once the Casdoor login completes, the browser lands on the client
+`redirect_uri` with `code` and the client original `state` unchanged. A
+forged or expired `transaction_id` never leaves the consent page: approval
+fails server-side with `MCP_OAUTH_TRANSACTION_INVALID` and no Casdoor redirect
+happens.
 
 ## Discovery
 

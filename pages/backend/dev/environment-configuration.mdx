@@ -28,6 +28,19 @@ hardcoded, never in `config_entries`. Everything else — URLs, ports,
 secrets — lives in the `config_entries` table (`nats_url` included: the
 BE connects inside `startServiceLifecycle()`, after `initDal()`).
 
+**Why the split exists — the platform bootstrap class (FLE era)**: since
+field-level encryption, `config_entries` lives inside the PostgreSQL backup
+perimeter. Any secret that — combined with a database dump — would unlock
+the key-custody chain must never live there, or "backup plus config" would
+suffice to open everything: exactly the scenario the custody architecture
+exists to prevent. The narrow exception class is **platform bootstrap**
+secrets — credentials that can read ciphertext but can never open the
+custody chain by themselves: `DATABASE_URL` is the sanctioned member, and
+the class is closed like the file. Domain code never reads this class
+directly, and no future secret may join it without the same arithmetic: if
+the secret plus a dump opens anything, it does not belong in the platform
+and certainly not in the backup.
+
 ## Quick start
 
 Create `.env` with ONLY `DATABASE_URL`:

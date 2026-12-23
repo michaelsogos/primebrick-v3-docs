@@ -33,6 +33,17 @@ logic added.
 5. **Return** — the US status, body and the response-header allowlist
    are passed back verbatim.
 
+   **Streaming truth** — when the upstream answer carries
+   `Content-Type: text/event-stream` (only routes that declare
+   `streaming: "sse"` in the rpc-router can ever emit it), the proxy pipes
+   the body chunk-per-chunk instead of buffering: the client receives
+   events as the service produces them. The hop adds
+   `X-Accel-Buffering: no`, forwards `Cache-Control`/`X-Conversation-UUID`,
+   and cancels the upstream stream when the client disconnects — a gone
+   user never keeps tokens burning. Everything else stays buffered
+   byte-exact. The proxy never knows which routes stream — it adapts to
+   the response, never to registration-time configuration.
+
 ## Why this shape
 
 - **One auth boundary** — services never see cookies/JWT plumbing; they

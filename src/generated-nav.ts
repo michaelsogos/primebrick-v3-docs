@@ -14,6 +14,8 @@ export const userGuideNav: Navigation = [
       "backend/guide/collaboration",
       "backend/guide/modules",
       "backend/guide/security-and-mfa",
+      "backend/guide/data-protection",
+      "backend/guide/key-custody",
       {
         "type": "category",
         "label": "Generated",
@@ -39,7 +41,8 @@ export const userGuideNav: Navigation = [
           "backend/guide/generated/credentials",
           "backend/guide/generated/migrations",
           "backend/guide/generated/templates",
-          "backend/guide/generated/translations"
+          "backend/guide/generated/translations",
+          "backend/guide/generated/custody"
         ]
       },
       {
@@ -288,6 +291,7 @@ export const developerGuideNav: Navigation = [
         "link": "frontend/dev/components/index"
       },
       "frontend/dev/entity-metadata",
+      "frontend/dev/field-security-display",
       "frontend/dev/elt-case-study-job-schedules",
       "frontend/dev/i18n",
       "frontend/dev/ai-tool-loop",
@@ -362,6 +366,7 @@ export const developerGuideNav: Navigation = [
           "dal/dev/architecture",
           "dal/dev/entities",
           "dal/dev/column-types",
+          "dal/dev/field-security",
           "dal/dev/query-dsl",
           "dal/dev/repository",
           "dal/dev/repository-pattern",
@@ -395,6 +400,7 @@ export const developerGuideNav: Navigation = [
           "sdk/dev/openapi-generation",
           "sdk/dev/docs-pack",
           "sdk/dev/config-tables",
+          "sdk/dev/vault-secrets",
           "sdk/dev/migrations",
           "sdk/dev/migration-degraded-drill",
           "sdk/dev/translations",
@@ -451,7 +457,9 @@ export const developerGuideNav: Navigation = [
           "ui/dev/sequence-pattern-input",
           "ui/dev/state-hero",
           "ui/dev/utilities",
+          "ui/dev/divider",
           "ui/dev/special-icons",
+          "ui/dev/stepper",
           "ui/dev/ai"
         ]
       }
