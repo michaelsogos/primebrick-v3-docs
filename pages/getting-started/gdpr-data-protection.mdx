@@ -27,10 +27,47 @@ Every create, update, delete, and restore operation is recorded in an
 - **When**: ISO 8601 timestamp
 - **What changed**: the diff between old and new values (for updates)
 
-Audit trails are retained indefinitely and cannot be modified by application
-users. This supports GDPR Article 30 (records of processing activities) and
-Article 33 (breach notification — the audit trail shows exactly what was
-accessed or modified).
+Audit partitions are retained **12 months** by default (see "Data retention"
+below) and cannot be modified by application users. This supports GDPR Article
+30 (records of processing activities) and Article 33 (breach notification —
+the audit trail shows exactly what was accessed or modified).
+
+## Data retention
+
+GDPR's storage-limitation principle (Article 5(1)(e)) requires personal data
+to be kept no longer than necessary. Primebrick enforces retention
+**automatically** — no cron jobs to write, no scripts to remember:
+
+| Data surface | Default retention | Why |
+|---|---|---|
+| Audit trails (`*_audit`) | **12 months** | Security-investigation lookback, inside the strictest regulatory disposal bounds |
+| Authentication events (`auth_events`) | **12 months** | Login/security forensics aligned with the audit standard |
+| AI usage telemetry (`ai_telemetry`) | **12 months** | Pseudonymous operational metrics — never prompts or content |
+| Email sender log (`sender_log`) | **3 months** | Interpolated email bodies are recipient personal data in plaintext — the shortest defensible window |
+| AI conversations | **6 months** | Whole-month partition expiry |
+
+Every night at 03:00 each service runs its maintenance job and everything
+older than the policy **stops existing** — rows are deleted, expired
+partitions dropped. The enforcement is durable: if the service is down at
+that time, the job runs at the next boot rather than being silently skipped.
+
+### Tuning retention for your deployment
+
+The defaults are compliance-informed floors, not ceilings. Any row-level
+retention can be tuned — shorter **or** longer — with a governed config
+entry in the owning service's settings:
+
+```
+key:   retention_override_auth_events
+value: 6 months      ← any PostgreSQL interval literal
+```
+
+- The override wins over the platform default; removing it restores the
+  default — the system never ends up without a policy.
+- An invalid value never causes deletion: the sweep for that table is
+  skipped and the error is visible in the maintenance run report.
+- Partitioned tables (audit trails, conversations) are tuned through the
+  partitioning layer instead of the override key.
 
 ## Soft-delete and the right to be forgotten
 
