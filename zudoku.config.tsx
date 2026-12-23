@@ -11,7 +11,12 @@ import "./src/styles.css";
 const version = pkg.version;
 
 const config: ZudokuConfig = {
+  canonicalUrlOrigin: "https://docs.primebrick.dev",
   metadata: {
+    title: "%s | PrimeBrick Docs",
+    defaultTitle: "PrimeBrick Docs — Open-Source Backoffice Framework",
+    description:
+      "PrimeBrick documentation: self-hosted open-source backoffice framework on TypeScript, Express, SvelteKit and PostgreSQL. Guides, API reference and architecture.",
     favicon: "/favicon.svg",
   },
   site: {
@@ -193,9 +198,7 @@ const config: ZudokuConfig = {
       ],
     },
   ],
-  redirects: [
-    { from: "/", to: "/getting-started/introduction" },
-  ],
+  redirects: [],
   sitemap: {
     siteUrl: "https://docs.primebrick.dev",
     changefreq: "weekly",
