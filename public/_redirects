@@ -13,3 +13,32 @@
 /frontend/guide/* /frontend/dev/:splat 301
 /dal/guide/* /dal/dev/:splat 301
 /sdk/guide/* /sdk/dev/:splat 301
+# Upstream-authored links that resolve via redirect (entities-crud lives
+# under backend; generated entity pages live under their service).
+/microservices/dev/entities-crud /backend/dev/entities-crud 301
+/dev-guide/mcp /backend/dev/mcp 301
+/dev-guide/entity-metadata /dal/dev/entities 301
+/microservices/guide/generated/ai_models /microservices/guide/services/ai/generated/ai_models 301
+/microservices/guide/generated/ai_models-create /microservices/guide/services/ai/generated/ai_models-create 301
+/microservices/guide/generated/cerebellum /microservices/guide/services/ai/generated/cerebellum 301
+/microservices/guide/generated/console /microservices/guide/services/ai/generated/console 301
+/microservices/guide/generated/model-import /microservices/guide/services/ai/generated/model-import 301
+/microservices/guide/generated/customer_accounts /microservices/guide/services/crm/generated/customer_accounts 301
+/microservices/guide/generated/customer_accounts-create /microservices/guide/services/crm/generated/customer_accounts-create 301
+/microservices/guide/generated/customer_contacts /microservices/guide/services/crm/generated/customer_contacts 301
+/microservices/guide/generated/customer_contacts-create /microservices/guide/services/crm/generated/customer_contacts-create 301
+/microservices/guide/generated/customers /microservices/guide/services/crm/generated/customers 301
+/microservices/guide/generated/customers-create /microservices/guide/services/crm/generated/customers-create 301
+/microservices/guide/generated/local_addresses /microservices/guide/services/crm/generated/local_addresses 301
+/microservices/guide/generated/local_addresses-create /microservices/guide/services/crm/generated/local_addresses-create 301
+/microservices/guide/generated/email_templates /microservices/guide/services/emailsender/generated/email_templates 301
+/microservices/guide/generated/email_templates-create /microservices/guide/services/emailsender/generated/email_templates-create 301
+/microservices/guide/generated/providers /microservices/dev/services/emailsender/providers 301
+/microservices/guide/generated/providers-create /microservices/guide/services/emailsender/generated/providers-create 301
+/microservices/guide/generated/providers-edit /microservices/guide/services/emailsender/generated/providers-edit 301
+/microservices/guide/generated/templates /microservices/guide/services/emailsender/generated/templates 301
+/microservices/guide/generated/templates-create /microservices/guide/services/emailsender/generated/templates-create 301
+/microservices/guide/generated/templates-edit /microservices/guide/services/emailsender/generated/templates-edit 301
+/microservices/guide/generated/job_triggers /microservices/guide/services/job-handler/generated/job_triggers 301
+/microservices/guide/generated/job_triggers-create /microservices/guide/services/job-handler/generated/job_triggers-create 301
+/microservices/guide/generated/job_triggers-edit /microservices/guide/services/job-handler/generated/job_triggers-edit 301

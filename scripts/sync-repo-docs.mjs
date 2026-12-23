@@ -102,6 +102,89 @@ function rewriteLinks(content, repoSlug) {
   return parts.join('');
 }
 
+// YAML plain scalars cannot start with reserved characters (@, `, etc.).
+// Upstream frontmatter like `description: @primebrick/ui — …` is invalid
+// YAML and fails the Zudoku build; quote such values at copy time.
+function normalizeFrontmatter(content) {
+  if (!content.startsWith('---')) return content;
+  const end = content.indexOf('\n---', 3);
+  if (end === -1) return content;
+  const head = content.slice(0, end).replace(
+    /^([A-Za-z0-9_-]+):[ \t]+([@`!&*?|>%][^\n]*)$/gm,
+    (m, key, value) => `${key}: "${value.replace(/"/g, '\\"')}"`,
+  );
+  return head + content.slice(end);
+}
+
+// Generated upstream MDX can contain constructs MDX cannot parse:
+// raw JSON braces in table cells (parsed as expressions) and blank lines
+// inside a JSX opening tag. Normalize both at copy time.
+function normalizeMdx(content) {
+  // Frontmatter is YAML, not MDX: leave it untouched here.
+  let frontmatter = '';
+  if (content.startsWith('---')) {
+    const end = content.indexOf('\n---', 3);
+    if (end !== -1) {
+      const close = content.indexOf('\n', end + 1);
+      frontmatter = content.slice(0, close + 1);
+      content = content.slice(close + 1);
+    }
+  }
+  // Inline <svg>…</svg> blocks spanning many lines break MDX paragraph
+  // parsing; collapse each block onto a single line.
+  content = content.replace(/<svg[\s\S]*?<\/svg>/g, (block) =>
+    block.split('\n').map((l) => l.trim()).filter(Boolean).join(' '));
+  const parts = content.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~)/g);
+  for (let i = 0; i < parts.length; i += 2) {
+    // Bare `<mask>` in prose parses as an unclosed JSX tag.
+    parts[i] = parts[i].replace(/<mask>/g, '&lt;mask&gt;');
+    // `{deleting,restoring}`-style brace lists in prose parse as MDX
+    // expressions and crash SSR with ReferenceError.
+    parts[i] = parts[i].replace(/(?<!\\)\{([a-z]+(?:,[a-z]+)+)\}/g, '\\{$1\\}');
+    const lines = parts[i].split('\n').map((line) =>
+      line.trimStart().startsWith('|')
+        ? line
+            .replace(/(?<!\\)\{/g, '\\{')
+            .replace(/(?<!\\)\}/g, '\\}')
+            // `<RFC3339>`-style placeholders in table cells parse as JSX.
+            .replace(/<([A-Z][A-Za-z0-9]*)>/g, '&lt;$1&gt;')
+        : line);
+    // Drop blank lines sandwiched between JSX attribute lines.
+    const attr = /^\s+[a-zA-Z-]+="[^"]*">?$/;
+    // Collapse multi-line opening tags onto one line: MDX paragraph
+    // parsing chokes on indented attribute continuations.
+    for (let j = 0; j < lines.length - 1; j++) {
+      let n = j + 1;
+      while (n < lines.length && lines[n].trim() === '') n++;
+      if (n < lines.length && /<[A-Za-z][^>]*$/.test(lines[j]) && attr.test(lines[n])) {
+        lines[j] = `${lines[j]} ${lines[n].trim()}`;
+        lines.splice(j + 1, n - j);
+        j--;
+      }
+    }
+    // A lone `>` closing a multi-line opening tag ends the MDX block;
+    // glue it onto the last attribute line.
+    for (let j = 1; j < lines.length; j++) {
+      if (lines[j].trim() === '>' && (attr.test(lines[j - 1]) || lines[j - 1].trimEnd().endsWith('"'))) {
+        lines[j - 1] += '>';
+        lines[j] = '';
+      }
+    }
+    parts[i] = lines.filter((line, idx) => {
+      if (line.trim() !== '') return true;
+      let p = idx - 1;
+      while (p >= 0 && lines[p].trim() === '') p--;
+      let n = idx + 1;
+      while (n < lines.length && lines[n].trim() === '') n++;
+      const prev = lines[p] ?? '';
+      const next = lines[n] ?? '';
+      const jsxLine = (l) => attr.test(l) || /^\s*<\/?[A-Za-z]/.test(l) || l.trim() === '>';
+      return !(jsxLine(prev) && jsxLine(next));
+    }).join('\n');
+  }
+  return frontmatter + parts.join('');
+}
+
 function addFrontmatter(content, title, repoSlug) {
   if (content.startsWith('---')) {
     return content;
@@ -120,7 +203,7 @@ ${content}`;
 
 function processMarkdownFile(srcPath, destPath, repoSlug) {
   let content = readFileSync(srcPath, 'utf-8');
-  content = rewriteLinks(content, repoSlug);
+  content = normalizeMdx(normalizeFrontmatter(rewriteLinks(content, repoSlug)));
   const filename = basename(srcPath, '.md');
   const title = filename
     .split(/[-_]/)
@@ -167,7 +250,7 @@ function copyDirRecursive(srcDir, destDir, repoSlug) {
         if (content.startsWith('---')) {
           content = content.replace(/^(---[\s\S]*?---\s*\n)#\s+.+\r?\n?/, '$1');
         }
-        content = rewriteLinks(content, repoSlug);
+        content = normalizeMdx(normalizeFrontmatter(rewriteLinks(content, repoSlug)));
         mkdirSync(dirname(destPath), { recursive: true });
         writeFileSync(destPath, content, 'utf-8');
       } else {
