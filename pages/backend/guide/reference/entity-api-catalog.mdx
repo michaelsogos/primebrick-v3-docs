@@ -38,19 +38,14 @@ the authoritative live source.
 
 | Module | Entity | Label | Supported operations |
 |--------|--------|-------|----------------------|
-| `be` | `customer` | Customer | list, get, create, update, delete, restore, audit, meta |
 | `be` | `organization` | Organization | list, get, create, update, delete, restore, audit, meta |
 | `be` | `user_profile` | User Profile | list, get, update, restore, audit, meta |
 | `be` | `auth_event` | Auth Events | list, aggregate, meta |
 
 ## Writable fields per entity
 
-### be.customer
-
-`code (text)`, `first_name (text)`, `last_name (text)`, `company_name (text)`, `email (text)`, `phone (text)`, `status (badge)`, `onboarding_at (datetime)`, `status_reason (text)`, `local_address (text)`, `local_city (text)`, `local_state (text)`, `local_country (text)`, `local_zip (text)`, `onboarding_time_zone (text)`
-
 ### be.organization
 
-`display_name (text)`, `idp_code (text)`, `website_url (text)`, `user_count (number)`
+`display_name (text)`, `idp_code (text)`, `website_url (text)`, `user_count (number)`, `idp_owner (text)`, `idp_name (text)`, `avatar (text)`
 
 <!-- END -->

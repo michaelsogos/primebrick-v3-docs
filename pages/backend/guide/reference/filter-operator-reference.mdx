@@ -25,7 +25,7 @@ and a `value`. This document lists every supported operator.
 | `LIKE` | Case-sensitive pattern match. Use % and _ wildcards. | string / number |
 | `IN` | Membership in a set. Value is an array; matches rows where the field equals any element. | array |
 | `NOT IN` | Exclusion from a set. Value is an array; matches rows where the field is not any element. | array |
-| `BETWEEN` | Range check. Value is an object &#123; start, end &#125;; matches rows where start &#60;= field &#60;= end. | `{ start, end }` |
+| `BETWEEN` | Range check. Value is an object &#123; start, end &#125;; matches rows where start &#60;= field &#60;= end. | `\{ start, end \}` |
 | `IS` | Null/boolean check. Use value: null for IS NULL, true/false for boolean. | null / boolean |
 | `IS NOT` | Negated null/boolean check. Use value: null for IS NOT NULL. | null / boolean |
 | `<=>` | Custom operator. | string / number |

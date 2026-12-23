@@ -118,7 +118,7 @@ re-authenticate without losing context.
 
 | Member | Purpose |
 |--------|---------|
-| `enqueue(input, init)` | Enqueues a failed request and opens the dialog; returns a `Promise<Response>` that resolves after re-login |
+| `enqueue(input, init)` | Enqueues a failed request and opens the dialog; returns a `Promise&lt;Response&gt;` that resolves after re-login |
 | `drainPending()` | Returns and clears the queued requests (called after successful re-login) |
 | `setFailed()` | Marks the last login attempt as failed (shows the error alert + "Go to login" button) |
 | `close()` | Closes the dialog and resets state |
@@ -214,7 +214,7 @@ screen at `/mcp/consent`:
 | Function | Purpose |
 |----------|---------|
 | `parseConsentParams(searchParams)` | Parses OAuth params from the URL query string |
-| `parseScopes(scopeString)` | Splits the scope string into `{ name, description }` entries |
+| `parseScopes(scopeString)` | Splits the scope string into `\{ name, description \}` entries |
 | `buildApproveUrl(params, beBaseUrl)` | Builds the backend authorize URL with `consent_approved=true` |
 | `buildDenyUrl(params)` | Builds the deny redirect URL per RFC 6749 §4.1.2.1 |
 

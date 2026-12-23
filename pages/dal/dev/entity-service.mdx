@@ -22,7 +22,6 @@ copying a line.
 const service = dal.entityService<CustomerEntity>({
   entity: CustomerEntity,
   actor: requireActor,                 // SDK — the resolved caller
-  userEntity: UserProfileEntity,       // optional display-name join
   list: {
     searchableKeys: ["name", "email"],
     filterableKeys: new Set(["status", "country", "created_at"]),
@@ -32,7 +31,10 @@ const service = dal.entityService<CustomerEntity>({
 ```
 
 `dal.entityService(cfg)` injects the gateway's own (schema-domain-guarded)
-`Repository` and defaults `auditPort` to `makeTableAuditPort(repo)`.
+`Repository` and defaults `auditPort` to `makeTableAuditPort(repo)` when the
+entity declares `@AuditTrail` — entities with auditable columns but no
+trail table get no port (writing `{table}_audit` would target a table that
+does not exist).
 The free `makeEntityService(cfg)` function is the internal machinery the
 method delegates to — it requires `cfg.repo` explicitly and throws
 `ValidationError` without it; call it directly only from tests or when
@@ -53,7 +55,7 @@ export class CustomersService extends DomainService<CustomerEntity> {
   // domain queries are methods on the service itself — no *Dal/*Repo
   // wrapper layer, no separate DTO:
   async findByVat(vat: string) {
-    return this.dal.find(CustomerEntity, null, {
+    return this.svc.find(null, {
       filters: [Filter.fieldValue(field(CustomerEntity, "vat"), "=", vat)],
     });
   }
@@ -70,13 +72,20 @@ Three design guarantees make it the only legal shape:
 - **IS an `EntityService`** — a subclass can be handed to an entity-router
   unchanged; domain rules override whichever methods need them.
 - **`buildConfig()` seam** — override to inject extra `EntityServiceConfig`
-  fields (`auditPort`, `actor`, `userEntity`) at resolution time; it runs
+  fields (`auditPort`, `actor`) at resolution time; it runs
   inside the lazy path so it may itself use `this.dal`.
 
 Collaborator services may still be constructor-injected for tests; the DAL
 never is. Per-entity `*Dal`/`*Repo` wrapper classes are banned — custom
-queries are methods on the owning service, using the `this.dal.*` proxies
-(`find`, `add`, `update`, `findByPage`, `transaction`, …).
+queries are methods on the owning service, using the `this.svc` doors
+(`get`/`exists`/`find`/`query`/`list`, `transaction`/`beginTransaction`).
+`this.dal`/`this._dal` member access (and aliases like
+`const dal = this.dal`) is lint-banned outright (`dal-member-access`,
+unsuppressible): entity access goes through `this.svc` for the own entity
+or `this.svcFor(OtherEntity)` for foreign ones, so hooks, actor
+resolution, audit and marker publish cannot be skipped. Infra seams
+(health probes, config adapters) use `dalInfra()` — the named infra door
+exported by the consumer's `db/dal.ts`.
 
 ## The EntityService contract
 
@@ -85,13 +94,19 @@ The returned object covers the full `EntityAction` surface:
 | Method | Action | What it guarantees |
 |---|---|---|
 | `list(q)` | list | paged rows; search, declared filters, sort, aggregates |
-| `get(uuid)` | get | full row (pk excluded); `NotFoundError` if absent |
+| `get(uuid, options?)` | get | full row (pk excluded) + display-name joins; `NotFoundError` if absent. `EntityGetOptions`: `throwIfNotFound:false` → `null`, `deletedRecords:"INCLUDED"` → soft-deleted rows, `displayJoins:false` → lean entity-only read |
+| `exists(options?)` | — | boolean `SELECT EXISTS(SELECT 1 …)` probe — filters/joins/deletedRecords/tableName/groupBy/having, no row materialized |
+| `find(fields?, options?)` | — | ONE row, code-authored `FindOptions` — `LIMIT 1` + `NotFoundError` unless `throwIfNotFound:false`; projections via `Project.field`/`Project.expr` |
+| `query(fields?, options?)` | — | multi-row code-authored `FindOptions` — aggregates, `groupBy`/`having`, joins, `IN`, `Filter.expr`; internal reads only, never wire input |
+| `transaction(fn, options?)` | — | atomic multi-statement work — `fn` receives a tx-scoped `Repository`; COMMIT on return, ROLLBACK on throw |
+| `beginTransaction(options?)` | — | deferred tx for CTE/callable workflows — `Deferred.ref()` placeholder binding |
 | `create(body, tx?)` | create | `RETURNING` row, caller `uuid` respected, `beforeCreate` hook |
 | `update(uuid, body, tx?)` | update | `version` in body = optimistic lock; `beforeUpdate` hook |
-| `delete` / `restore` / `purge` | delete / restore / purge | matched by `{uuid, version}`; the row is returned |
-| `duplicate(uuids)` | duplicate | per-item clone → `{uuids, errors}` (partial success) |
-| `bulkDelete` / `bulkRestore` | bulkDelete / bulkRestore | `{uuid, version}`[] via `deleteMany`/`restoreMany` |
-| `audit(uuid, page, limit)` | audit | paged `{table}_audit` rows with `changed_by_name` |
+| `delete` / `restore` / `purge` | delete / restore / purge | matched by `\{uuid, version\}`; the row is returned |
+| `duplicate(uuids)` | duplicate | per-item clone → `\{uuids, errors\}` (partial success) |
+| `bulkDelete` / `bulkRestore` | bulkDelete / bulkRestore | `\{uuid, version\}`[] via `deleteMany`/`restoreMany` |
+| `bulkUpdate` / `bulkPurge` | — | `BulkUpdateItem[]` (`\{uuid, version, …fields\}`) via `updateMany`; `\{uuid, version\}[]` via `hardDeleteMany` — atomic TEMP-TABLE ops, service-level only (no wire action) |
+| `audit(uuid, page, limit)` | audit | paged `\{table\}_audit` rows with `changed_by_name` |
 | `stream(q)` | export | async generator over the list shape (`stream: true`) |
 
 **Every write returns the real row** produced by `RETURNING` — there is
@@ -117,14 +132,22 @@ no code path that yields `{uuid}` or `{success: true}`.
 ## Transactions and hooks
 
 `create`/`update` accept an optional tx-scoped `Repository` — pass the one
-`dal.transaction(txRepo => …)` gives the callback (the BE's `runEntityWrite`
-envelope does exactly this when the write body carries
-`{entity, translations}` piggyback rows). Raw `PoolClient` is never part
-of the contract.
+`svc.transaction(txRepo => …)` gives the callback (it delegates to
+`dal.transaction`; the BE's `runEntityWrite` envelope does exactly this
+when the write body carries `{entity, translations}` piggyback rows).
+Deferred transaction/CTE workflows go through `svc.beginTransaction` —
+its buffered ops emit the same entity lifecycle events as direct writes,
+drained after the merged statement commits (never at buffer time; a
+failed commit emits nothing).
+Raw `PoolClient` is never part of the contract.
 `afterWrite` hooks fire **only outside a tx** — inside one, commit is
 the caller's job, so notifications can't precede the durable write.
-`beforeCreate`/`beforeUpdate` may rewrite the body before it reaches the
-repository.
+`beforeCreate(body, ctx)`/`beforeUpdate(uuid, body, ctx)` receive a
+`WriteHookContext` carrying `{actor}` — the identity the service resolved
+for THIS write (ambient `actor()` or the session it established), the same
+one stamped on audit columns and trail rows. Hooks judge that actor —
+never a second `getSession()` lookup that could diverge from what gets
+persisted — and may rewrite the body before it reaches the repository.
 
 ## Audit wiring
 
@@ -135,9 +158,33 @@ omits the BE's Redis/NATS `entity-changed` markers — those are gateway
 collaboration infra, not persistence concern; a service that needs them
 wraps the port itself.
 
-`userEntity` enables the auditable display-name joins (`created_by_name`,
-`updated_by_name`, `deleted_by_name`) — without it audit rows carry the
-raw `changed_by` uuid.
+`auditPort` accepts the port object **or a factory `(repo) => port`** —
+the factory form resolves against the *active* repository per operation,
+so a write inside `dal.transaction` audits on the tx repository instead of
+escaping to the gateway repo (the BE's `EntityAuditPort` binding uses the
+factory for exactly this).
+
+Auditable entities get the display-name joins (`created_by_name`,
+`updated_by_name`, `deleted_by_name`) **automatically** — `joinsFor()` emits
+`buildAuditableJoinsSelective` against the hardcoded `UserProfileRefEntity`
+projection (`public.user_profiles`), with `COALESCE(creator.display_name,
+t.<actor col>)` so raw values like `"system"` stay readable. It is a platform
+invariant, not a config knob — there is no `userEntity` option.
+
+`@Ref` columns get the same treatment through `refDisplayJoinsFor()`: every
+ref whose target entity is registered (same schema or a platform-shared
+table) emits a `LEFT JOIN` projecting `{key}_name` off the target's own
+materialized display template — `trigger_uuid` → `trigger_uuid_name` shows
+the trigger's name, not the raw uuid. The join is skipped silently for
+unregistered, cross-domain, or display-less targets — the cell falls back
+to the raw value by construction, never to a wrong join. Actor and clone
+columns stay on their dedicated joins and never enter this path.
+
+The `*_name` surface is part of the wire contract end-to-end: `sort_key` on
+the base column orders by the joined display alias (the surface the FE
+shows), and `search_in` auto-admits every name-join key on top of the
+authored `searchableKeys` — resolving `COALESCE(display_sql, col::text)`
+so a single needle matches the rendered name AND the raw uuid together.
 
 ## What it deliberately does not do
 

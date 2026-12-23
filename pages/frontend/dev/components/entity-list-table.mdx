@@ -86,7 +86,7 @@ functions, individual `$derived` getters).
 | `useScrollPreservation` | Preserves scroll position across re-renders |
 | `useSheetPanels` | Orchestrates columns/filters/search-in panels (wraps `useSheetPanelManagement`) |
 | `useDialogs` | Centralized dialog open/close state |
-| `useBulkActions` | Bulk delete/restore/duplicate; dispatch on `meta.actions[].endpoint` with `/api/v1/entities/{entity}` fallback |
+| `useBulkActions` | Bulk delete/restore/duplicate; dispatch on `meta.actions[].endpoint` with `/api/v1/entities/\{entity\}` fallback |
 | `useRowActions` | Single-row edit/preview/delete/restore/duplicate; declared-endpoint dispatch + purge detection |
 | `useExport` | XLSX/CSV export with HTML preview via the declared `export` endpoint |
 | `usePreviewPanel` | Preview row, inline edit mode, prev/next navigation |
@@ -104,6 +104,33 @@ is stored in sessionStorage under `{columnOrderStorageKey}:viewMode`
 (fallback `pb.entityList:{uid}:viewMode`). The toolbar's `ViewModeToggle`
 switches between them. Rendering is handled by `EntityListTableTableView`
 and `EntityListTableCardView`.
+
+## Reload UX
+
+An `h-0.5` slot under the toolbar (`data-testid="elt-reload-strip"`)
+always reserves its height — the table never reflows when the indicator
+appears. Inside it the [LoadingBar](/frontend/dev/components/loading-bar)
+renders the KITT scanner comet. The contract is **stale-while-revalidate
+with a render barrier**:
+
+- Old rows stay mounted during every reload — no empty flash, no layout
+  jump.
+- The strip holds for a minimum perceptible duration (~250ms) so even a
+  sub-frame localhost response produces a visible signal.
+- Release is deferred past `loading=false`: the strip stays up through
+  `tick()` + two animation frames, i.e. until the **new** row set is
+  committed and painted — the old rows never sit there under a vanished
+  indicator.
+
+Two guards live in `useEntityList` behind the same lifecycle:
+
+- **`PAGE_OUT_OF_RANGE` self-heal** — when stale state points past the
+  last page (e.g. another writer deleted rows), the API answers a
+  hard `400` with `{page, last_page, total}` in `extra`; the composable
+  clamps to `last_page` and retries once, silently for the user.
+- **`pageSize` ceiling 100** — persisted restores, `default_page_size`
+  from meta, the page-size setter and the wire emission all clamp;
+  the API rejects `>250` regardless.
 
 ## Selection model
 
@@ -154,7 +181,7 @@ by `useSheetPanels`:
 | `entity.filters` | `FiltersPanel` | Basic filters + advanced filter builder with operators (`=`, `!=`, `>`, `<`, `>=`, `<=`, `contains`, `startsWith`, `endsWith`, `BETWEEN`) and AND/OR connector |
 | `entity.searchIn` | `SearchInPanel` | Toggles which columns are included in search |
 | preview | `PreviewPanel` | Full row preview with inline editing and prev/next navigation |
-| version history | `VersionHistoryPanel` | Audit trail from `/api/v1/entities/{entity}/{uuid}/audit` with a timeline UI |
+| version history | `VersionHistoryPanel` | Audit trail from `/api/v1/entities/\{entity\}/\{uuid\}/audit` with a timeline UI |
 
 ## Column types
 
@@ -171,10 +198,12 @@ shared by table, form, and preview pages. All fields are snake_case:
 | `audited` | System audit column — rendered last |
 | `sortable`, `searchable`, `filterable`, `hideable` | Capability flags |
 | `default_visible` | `false` = selectable but hidden by default (e.g. `uuid`) |
-| `badge` | Per-value `{ label_key, label_text, color }` mapping |
-| `datetime_iana_toggle` | `{ record_iana_field }` for IANA timezone toggle |
+| `badge` | Per-value `\{ label_key, label_text, color \}` mapping |
+| `datetime_iana_toggle` | `\{ record_iana_field \}` for IANA timezone toggle |
 | `tooltip`, `tooltip_priority`, `tooltip_title` | Tooltip configuration |
 | `show_form_tooltip`, `show_list_tooltip` | Tooltip visibility per context |
+| `format` | Semantic renderer discriminator — `TableCell` switches on it **before** `type` (`schedule_spec`, `nats_subject`, `json`, `identifier`, …) |
+| `uom` | Unit-of-measure semantics for `type:"number"` — see below |
 
 Utility functions in `src/lib/entity-list/types.ts`:
 `orderedColumns()` (sticky → normal → audited, each by `order`),
@@ -184,6 +213,48 @@ Utility functions in `src/lib/entity-list/types.ts`:
 The default "all fields" search covers **visible ∩ searchable ∩ `text`
 columns**: hidden-by-default columns (e.g. `uuid`) are excluded until the
 user shows them or picks them explicitly in the search-scope selector.
+
+## Cell anatomy
+
+Cell rendering follows fixed standards no page may bypass:
+
+- **Sheet-opening cells share `CellAffordance`.** Every cell whose click
+  opens a sheet uses the same two-affordance anatomy
+  (`table/CellAffordance.svelte`): the **text** is a `font-medium` button that
+  underlines on hover and opens the cell's canonical sheet; the
+  **trailing icon** sits at the cell's right edge (`opacity-0` →
+  `group-hover:opacity-100`) and carries the SECOND action — a `_blank`
+  `href` on ref cells, or the same sheet again via `oniconclick`. Never
+  invent per-cell button anatomy — `ref` (default `presentation:"link"`),
+  `MapperCellViewer` and `JsonCellViewer` all ride this component.
+- **`format:"json"` dispatch order:** mapper widgets
+  (`widget:"payload_map"` → `MapperCellViewer` + `entity.mapperViewer`)
+  → condition arrays (`[{field, op, value}]` → prose chips + per-chip
+  canonical tooltip) → **generic fallback** (`JsonCellViewer` → a
+  text-only "View" link opening the registered `entity.jsonViewer`
+  sheet). No icon in the cell — the braces glyph lives in the sheet
+  header only.
+- **`type:"number"` cells are locale-formatted + right-aligned** by
+  construction — `formatListCellValue`/`formatListNumberValue`
+  (`@primebrick/ui`) renders through `Intl` with `useGrouping:true`
+  (explicit: `auto` skips 4-digit groups in `it-IT`), so `1234` is
+  `1.234` / `1,234` in every locale. The fraction-digit budget derives
+  from `numericKindOf(col)` — `int8`/`bigint` always renders zero
+  decimals. `uom` adds unit semantics (see `entity-metadata.mdx`):
+  percent → `style:"percent"`, currency → `style:"currency"` from the
+  sibling ISO field, fixed `unit` → `style:"unit"` (`"24 ms"`), fixed
+  `symbol` → decimal + suffix, `field`+`source` → per-row code. Cells
+  carry `text-right tabular-nums`; **headers stay left-aligned** —
+  never mirror data alignment into `th`.
+- `boolean` columns render `CircleCheck`/`CircleX` icons **centered**;
+  arbitrary wire values convert via `toDisplayString`
+  (`@primebrick/ui`), never `String()` — wire JSON parses to
+  null-prototype objects and implicit coercion throws
+  (`@typescript-eslint/no-base-to-string` enforces this).
+
+## Built-in cell drifts
+
+Two cell behaviors are **by construction**, not authored per table:
 
 ## Route-level usage — EntityTablePage
 
@@ -216,14 +287,14 @@ route-level host for the table archetype. A page is ~50 lines: config props
 
 | Group | Props |
 |-------|-------|
-| Data | `basePath` (entity API base; `/ws/<svc>/api/v1/entities/…` for module entities), `fixedFilters`, `onRowsLoaded` |
-| List behavior | `deletionFilter={false}` (no `deleted_records` param — e.g. `role_mapping`), `searchGate`, `searchDebounceMs` |
+| Data | `basePath` (entity API base; `/svc/<svc>/api/v1/entities/…` for module entities), `fixedFilters`, `onRowsLoaded` |
+| List behavior | `deletionFilter=\{false\}` (no `deleted_records` param — e.g. `role_mapping`), `searchGate`, `searchDebounceMs` |
 | Persistence | `storageKeyPrefix`, `persist` (`'session'` default) + `legacyPersist` (read-only legacy medium, `'local'` default) |
 | Errors | `errorScopeKey`, `errorScopeKeyInit` |
 | Sync | `syncChannel` — legacy BroadcastChannel name (receiver mode; child form pages post `refresh`) |
 | Navigation | `navStrategy` (`'goto'` default or `'popup'` — new tab + focus), `createPath`, `editPath` (`:uuid` placeholder), `onCreateAction`/`onEditAction` overrides |
 | Create CTA | Derived automatically: `EntityTablePage` matches the route census `kind:"create"` route for the current entity and forwards `createPath` + `create_cta` (`label_key`/`icon` from the census route) to the toolbar `entity-create-cta`. Pass `createPath` only to override the census-derived route. |
-| Row actions | `customActionHandlers` keyed by `meta.table.row_custom_actions[].action_name`, `rowActions={false}` hides the column |
+| Row actions | `customActionHandlers` keyed by `meta.table.row_custom_actions[].action_name`, `rowActions=\{false\}` hides the column |
 | Selection labels | `selectionLabelKey` / `selectionLabelSingularKey` / `selectionLabelText` / `selectionLabelSingularText` |
 | Snippets | `breadcrumb`, `headerExtras`, `headerActions(meta)` (non-entity page CTAs — entity create belongs to the census-derived toolbar CTA), `cell`, `extraDialogs(uid)`, `metaLoadingView`, `rowsLoadingView`, `emptyView`, `errorView` |
 
@@ -243,6 +314,7 @@ then orphaned — never rewritten.
 
 ## Next steps
 
+- [ELT case study: job_schedule](/frontend/dev/elt-case-study-job-schedules) — the canonical worked example: every declaration → wire → chrome feature on the richest list in the system
 - [Component catalog](/frontend/dev/components) — every custom/wrapped component
 - [System settings](/frontend/dev/settings) — where `EntityListTable` is used for the users list
 - [UI components](/frontend/dev/ui-components) — custom components on top of Shadcn-Svelte™

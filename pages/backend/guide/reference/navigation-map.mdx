@@ -23,7 +23,6 @@ root membership `/{other-root}/{code}` (e.g. crm → `/system/crm/pipeline`).
 
 | Route | Module | Kind | Entity |
 |-------|--------|------|--------|
-| `/system/settings` | settings | page | — |
 | `/system/settings/profile` | settings | page | — |
 | `/system/settings/credentials` | settings | page | — |
 | `/system/settings/organizations` | settings | list | organization |
@@ -37,17 +36,14 @@ root membership `/{other-root}/{code}` (e.g. crm → `/system/crm/pipeline`).
 | `/system/settings/roles/create` | settings | create | role_mapping |
 | `/system/settings/configurations` | settings | list | config_entry |
 | `/system/settings/configurations/create` | settings | create | config_entry |
-| `/system/settings/ai` | settings | page | — |
-| `/system/settings/docs-index` | settings | page | — |
 | `/system/settings/modules` | settings | list | service_registry |
 | `/system/settings/modules/[code]` | settings | detail | service_registry |
 | `/system/settings/clients` | settings | list | client_registry |
 | `/system/settings/clients/[uuid]` | settings | detail | client_registry |
 | `/system/settings/clients/create` | settings | create | client_registry |
-| `/system/settings/templates` | settings | list | template |
 | `/system/settings/translations` | settings | page | — |
-| `/system/settings/email-providers` | settings | list | email_provider |
 | `/system/settings/migrations` | settings | page | — |
+| `/system/settings/templates` | settings | page | — |
 
 ## Routes grouped by entity
 
@@ -59,9 +55,6 @@ root membership `/{other-root}/{code}` (e.g. crm → `/system/crm/pipeline`).
 ### config_entry
 - `/system/settings/configurations`
 - `/system/settings/configurations/create`
-
-### email_provider
-- `/system/settings/email-providers`
 
 ### organization
 - `/system/settings/organizations`
@@ -76,9 +69,6 @@ root membership `/{other-root}/{code}` (e.g. crm → `/system/crm/pipeline`).
 ### service_registry
 - `/system/settings/modules`
 - `/system/settings/modules/[code]`
-
-### template
-- `/system/settings/templates`
 
 ### user_profile
 - `/system/settings/users`
