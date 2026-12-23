@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "overview",
+    "numeric-input",
+    "sequence-input",
+    "sequence-pattern-input",
+    "state-hero",
+    "utilities",
+    "divider",
+    "special-icons",
+    "stepper",
+    "ai"
+  ]
+}

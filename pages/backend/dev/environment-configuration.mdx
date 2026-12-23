@@ -15,9 +15,11 @@ admin API without restarting.
 
 ## The env contract — read this first (CRITICAL)
 
-The `.env` file is a **closed set**: it may contain ONLY the database
-bootstrap pair `DATABASE_URL` + `DATABASE_SCHEMA`. `assertDbEnv()`
-crashes the boot on ANY other key in the file — including a misspelled
+The `.env` file is a **closed set**: it may contain ONLY
+`DATABASE_URL`. `assertDbEnv()`
+crashes the boot on ANY other key in the file — including `DATABASE_SCHEMA`
+(a **reserved violation**: schema identity is code — `OWNED_SCHEMAS` in
+`src/db/owned-schemas.ts` — never an env var) or a misspelled
 `DB_*`/`DATABASE_*` name (fail-loud, never silently ignored).
 
 A closed set of **platform variables** (`NODE_ENV`, E2E/debug knobs) is
@@ -26,14 +28,26 @@ hardcoded, never in `config_entries`. Everything else — URLs, ports,
 secrets — lives in the `config_entries` table (`nats_url` included: the
 BE connects inside `startServiceLifecycle()`, after `initDal()`).
 
+**Why the split exists — the platform bootstrap class (FLE era)**: since
+field-level encryption, `config_entries` lives inside the PostgreSQL backup
+perimeter. Any secret that — combined with a database dump — would unlock
+the key-custody chain must never live there, or "backup plus config" would
+suffice to open everything: exactly the scenario the custody architecture
+exists to prevent. The narrow exception class is **platform bootstrap**
+secrets — credentials that can read ciphertext but can never open the
+custody chain by themselves: `DATABASE_URL` is the sanctioned member, and
+the class is closed like the file. Domain code never reads this class
+directly, and no future secret may join it without the same arithmetic: if
+the secret plus a dump opens anything, it does not belong in the platform
+and certainly not in the backup.
+
 ## Quick start
 
-Create `.env` with ONLY the DB pair:
+Create `.env` with ONLY `DATABASE_URL`:
 
 ```bash
-# .env — the ONLY two keys allowed in this file
+# .env — the ONLY key allowed in this file
 DATABASE_URL=postgres://primebrick:primebrick_dev@127.0.0.1:5432/primebrick
-DATABASE_SCHEMA=public
 ```
 
 The defaults work out-of-the-box with the dockerized infrastructure from
@@ -44,10 +58,12 @@ The defaults work out-of-the-box with the dockerized infrastructure from
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `DATABASE_URL` | PostgreSQL connection string | **(none — required)** |
-| `DATABASE_SCHEMA` | Declared schema domain — CSV or JSON array (`public,system,custom`). `[0]` is the owned schema | **(none — required)** |
 
-The backend crashes on startup if either is missing or empty, or if the
-`.env` file contains any other key.
+The backend crashes on startup if `DATABASE_URL` is missing or empty, or
+if the `.env` file contains any other key. The schema domain is declared
+in code — `OWNED_SCHEMAS = ["public","system","custom"]` in
+`src/db/owned-schemas.ts`, `[0]` = primary — and `DATABASE_SCHEMA` in env
+is a reserved violation.
 
 ## Platform variables (process env — never `.env`, never config)
 
@@ -68,7 +84,6 @@ consumed by `DomainService.list` to force empty/error states for E2E.
 `E2E_ADMIN_USERNAME` / `E2E_ADMIN_PASSWORD` carry the ephemeral test
 actor minted per run by the FE E2E harness. Do not enable in production.
 
-(Demo customers seed via `pnpm run db:seed:customers`, not an env flag.)
 
 ## Database-stored configuration
 
@@ -135,10 +150,9 @@ curl -X PUT http://localhost:3001/api/v1/entities/config_entry/<uuid> \
 
 ### Steps
 
-1. Create `.env` with ONLY the DB pair (see "The env contract" above):
+1. Create `.env` with ONLY `DATABASE_URL` (see "The env contract" above):
    ```bash
    DATABASE_URL=postgres://primebrick:primebrick_dev@127.0.0.1:5432/primebrick
-   DATABASE_SCHEMA=public
    ```
 
 2. Apply database migrations:
@@ -164,6 +178,6 @@ curl -X PUT http://localhost:3001/api/v1/entities/config_entry/<uuid> \
 ## Production checklist
 
 - [ ] `NODE_ENV=production` via Docker `ENV` (image) or process launch — never `.env`
-- [ ] Set `DATABASE_URL` + `DATABASE_SCHEMA` in `.env` (the only keys allowed there)
+- [ ] Set `DATABASE_URL` in `.env` (the only key allowed there)
 - [ ] Update `config_entries` with production values: `nats_url`, `idp_*`/`oidc_*` (production Casdoor), `frontend_url`, Redis, and gateway settings
 - [ ] Remove or disable all debug toggles

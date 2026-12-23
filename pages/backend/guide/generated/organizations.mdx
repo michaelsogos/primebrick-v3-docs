@@ -8,24 +8,26 @@ List, search and manage all organizations.
 
 Each row shows the Display Name, the Website URL, the User Count.
 
-This organization is backed by the identity provider (Casdoor) — its identity fields are managed there.
+This organization is backed by the identity provider — its identity fields are managed there.
+
+The page is visible with the `access.system.settings.organizations` grant.
 
 ## Pages routes
 
 - `/system/settings/organizations` — List, search and manage all organizations. *(this page)*
-- `/system/settings/organizations/create` — Create a new organization.
 - `/system/settings/organizations/{uuid}` — View and edit an existing organization.
+- `/system/settings/organizations/create` — Create a new organization.
 
 ## What you can do here
 
 ### How to create a new organization
 1. Click **New** in the toolbar.
-2. Fill in the form — required: **Display name**, **Identity Name**.
+2. Fill in the form — required: **display name**, **name**.
 3. Click **Save** — the new organization is created.
 
 ### How to edit an organization
 1. Open the row actions menu on the organization and click **Edit**.
-2. Update the fields — required: **Display name**, **Identity Owner**, **Identity Name**.
+2. Update the fields — required: **display name**, **owner**, **name**.
 3. Click **Save** — the changes to the organization are saved.
 
 ### How to delete an organization
@@ -47,15 +49,21 @@ This organization is backed by the identity provider (Casdoor) — its identity 
 |--------|---------|----------|------------|-------|
 | **Display Name** | yes | yes | yes |  |
 | **UUID** | no | yes | yes |  |
-| **IDP Code** | no | yes | yes | the record's identifier code in Casdoor — the link between this row and the IDP record |
+| **IDP Code** | no | yes | yes | the record's identifier code in the identity provider — the link between this row and the IDP record |
 | **Website URL** | yes | yes | yes |  |
-| **User Count** | yes | no | no |  |
+| **User Count** | yes | no | yes |  |
+| **idp owner** | no | yes | yes |  |
+| **idp name** | no | yes | yes |  |
+| **avatar** | no | yes | yes |  |
 
 - The Display Name column is shown by default and can be sorted and filtered.
 - The UUID column is hidden by default and can be sorted and filtered.
-- The IDP Code column is hidden by default and can be sorted and filtered — the record's identifier code in Casdoor — the link between this row and the IDP record.
+- The IDP Code column is hidden by default and can be sorted and filtered — the record's identifier code in the identity provider — the link between this row and the IDP record.
 - The Website URL column is shown by default and can be sorted and filtered.
-- The User Count column is shown by default and cannot be sorted or filtered.
+- The User Count column is shown by default and can be filtered but not sorted.
+- The idp owner column is hidden by default and can be sorted and filtered.
+- The idp name column is hidden by default and can be sorted and filtered.
+- The avatar column is hidden by default and can be sorted and filtered.
 
 ## Actions
 
@@ -70,8 +78,8 @@ This organization is backed by the identity provider (Casdoor) — its identity 
 | **purge** | DISABLED | — | Removes the organization forever | no |
 | **audit history** | ENABLED | `organization.read.audit` | Shows the change history of the organization | no |
 
-- Creating a new organization is available on this page — the create action opens the create form in a new browser tab and it requires the `organization.create.single` permission.
-- Editing an organization is available on this page — the row action opens the record in a new browser tab and it requires the `organization.update.single` permission.
+- Creating a new organization is available on this page — the create action opens the create form in the same tab and it requires the `organization.create.single` permission.
+- Editing an organization is available on this page — the row action opens the record in the same tab and it requires the `organization.update.single` permission.
 - Soft-deleting an organization is available on this page — marks the organization as deleted but keeps it so it can be restored and it requires the `organization.delete.single` permission, and step-up authentication is required.
 - Restoring a soft-deleted organization is available on this page — brings a soft-deleted organization back and it requires the `organization.restore.single` permission.
 - Permanently deleting an organization is not available on this page — no permission is declared for it on organizations.

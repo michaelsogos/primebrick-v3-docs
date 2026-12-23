@@ -14,19 +14,19 @@ Frontend (FE) never calls microservices directly.
 
 <Mermaid chart={`flowchart LR
   FE[Frontend] -->|HTTP /api/v1/...| BE[Backend]
-  BE -->|HTTP /ws/emailsender/api/v1/...| ES[EmailSender]
+  BE -->|HTTP /svc/emailsender/api/v1/...| ES[EmailSender]
   BE -->|OpenAPI aggregation| ES
 `} />
 
-- **HTTP proxy:** The BE proxies requests via `/ws/:serviceCode/*`. A
-  request to `GET /ws/emailsender/api/v1/entities/provider/list` is
+- **HTTP proxy:** The BE proxies requests via `/svc/:serviceCode/*`. A
+  request to `GET /svc/emailsender/api/v1/entities/provider/list` is
   forwarded to the EmailSender microservice at
   `GET /api/v1/entities/provider/list`.
 
   ```bash
   # From the FE (or any JWT-authenticated client) through the BE proxy:
   curl -H "Authorization: Bearer <jwt>" \
-    http://localhost:3001/ws/emailsender/api/v1/entities/provider/list
+    http://localhost:3001/svc/emailsender/api/v1/entities/provider/list
   # → { "rows": [...], "total": 0, "page": 1, "page_size": 20 }
 
   # Direct to the microservice (bypassing the BE, for debugging):
@@ -74,8 +74,9 @@ them with `verifyNatsMessage()`.
 Every microservice uses `@primebrick/sdk` for its lifecycle:
 
 1. **Environment validation** — `requireEnv()` validates the bootstrap env
-   vars at startup (`DATABASE_URL`, `DATABASE_SCHEMA` — the only env-sourced
-   settings, validated closed-set by `assertDbEnv()`; all runtime config
+   at startup (`DATABASE_URL` — the only env-sourced setting, closed-set
+   validated by `assertDbEnv()`; `DATABASE_SCHEMA` is a reserved violation —
+   schema identity is the `OWNED_SCHEMAS` const in code; all runtime config
    lives in the service's `config_entries` table)
 2. **Config loading** — `ConfigLoader` reads the `config_entries` table for
    service-specific settings (NATS™ URL, HTTP port, service code)

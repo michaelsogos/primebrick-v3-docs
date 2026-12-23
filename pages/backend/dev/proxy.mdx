@@ -1,6 +1,6 @@
 ---
 title: The Service Proxy
-description: "How /ws/:serviceCode/* forwards requests to registered microservices — registry lookup, verbatim path forwarding, GATEWAY-RESOLVED auth headers, and the strict header allowlist."
+description: "How /svc/:serviceCode/* forwards requests to registered microservices — registry lookup, verbatim path forwarding, GATEWAY-RESOLVED auth headers, and the strict header allowlist."
 ---
 
 
@@ -9,11 +9,11 @@ microservices. Microservices never expose public HTTP — they sit behind the
 BE, which forwards:
 
 ```
-FE → GET /ws/ai/api/v1/conversations
+FE → GET /svc/ai/api/v1/conversations
 BE → GET {ai.base_url}/api/v1/conversations   (path forwarded verbatim)
 ```
 
-`/ws/:serviceCode/...` → `{base_url}/...`: everything after the service
+`/svc/:serviceCode/...` → `{base_url}/...`: everything after the service
 code is passed through untouched — no path rewriting, no BE-side business
 logic added.
 
@@ -32,6 +32,17 @@ logic added.
 4. **Forward** — method + path + body + resolved headers.
 5. **Return** — the US status, body and the response-header allowlist
    are passed back verbatim.
+
+   **Streaming truth** — when the upstream answer carries
+   `Content-Type: text/event-stream` (only routes that declare
+   `streaming: "sse"` in the rpc-router can ever emit it), the proxy pipes
+   the body chunk-per-chunk instead of buffering: the client receives
+   events as the service produces them. The hop adds
+   `X-Accel-Buffering: no`, forwards `Cache-Control`/`X-Conversation-UUID`,
+   and cancels the upstream stream when the client disconnects — a gone
+   user never keeps tokens burning. Everything else stays buffered
+   byte-exact. The proxy never knows which routes stream — it adapts to
+   the response, never to registration-time configuration.
 
 ## Why this shape
 

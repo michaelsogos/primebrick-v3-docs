@@ -84,17 +84,25 @@ pnpm install
 1. **`sync-repo-docs.mjs`** — shallow-clones the upstream repos listed in
    `scripts/repos.mjs`, copies `docs/user-guide/**` → `pages/<repo>/guide/**`
    and `docs/dev-guide/**` → `pages/<repo>/dev/**` (recursive, preserves
-   subdirectories; `_extracted/` is skipped).
+   subdirectories; `_extracted/` is skipped). Umbrella-repo templates in
+   `EXCLUDED_SERVICES` (boilerplate) are never published.
 2. **`sync-vpat-data.mjs`** — copies `public/vpat/vpat-data.json` from the
    shallow-cloned FE repo (`.tmp-repo-sync/frontend/`) to `public/vpat/`.
    Skips gracefully if the FE repo doesn't have it yet.
-3. **`fetch-openapi.mjs`** — extracts OpenAPI specs from the shallow-cloned
-   repos: BE's `src/openapi/openapi.ts` → `apis/system.json` + `apis/mcp.json`,
-   and each microservice's `src/server/openapi-route.ts` → `apis/<service>.json`.
-   Also generates `src/generated-apis.ts` for Zudoku's API Catalog config.
-4. **`generate-nav.mjs`** — reads `_order.json` from each `pages/<repo>/guide/`
-   and `pages/<repo>/dev/` directory and generates `src/generated-nav.ts` with
-   the sidebar navigation in logical reading order.
+3. **`fetch-openapi.mjs`** — builds the API catalog from each brick's
+   committed OpenAPI artifact: backend `docs/openapi.json` →
+   `apis/system.json` + `apis/mcp.json` (MCP paths split out), each
+   microservice brick's `<svc>/docs/openapi.json` → `apis/<svc>.json`.
+   Bricks are discovered generically (`primebrick-*` packages minus
+   `EXCLUDED_SERVICES`); a brick without its artifact is reported in a
+   loud error banner (`REQUIRE_BRICK_SPECS=1` fails the build). Also
+   generates `src/generated-apis.ts` for Zudoku's API Catalog config.
+4. **`generate-nav.mjs`** — generates `src/generated-nav.ts` with the two
+   audience sidebar trees (`userGuideNav`, `developerGuideNav`). Which
+   world a synced tier belongs to is declared in `scripts/repos.mjs`
+   (`tiers.guide` → users, `tiers.dev` → developers); reading order comes
+   from upstream `_order.json` manifests. Orphan gate: any synced page
+   not referenced by the nav fails the build.
 5. **`generate-vpat-pdf.mjs`** — generates `public/vpat/vpat-2.5.pdf` using
    pdfkit (pure Node.js®, no browser). Reads `public/vpat/vpat-data.json`
    (synced in step 2) and produces a formal VPAT 2.5 INT PDF document.

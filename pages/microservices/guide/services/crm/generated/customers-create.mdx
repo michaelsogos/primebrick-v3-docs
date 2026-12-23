@@ -1,0 +1,63 @@
+---
+title: Create Customer
+description: Create a new customer.
+entity: customer
+---
+
+Create a new customer.
+
+The page is visible with the `access.crm.create` grant.
+
+## Pages routes
+
+- `/crm/customers` — List, search and manage all customers.
+- `/crm/customers/create` — Create a new customer. *(this page)*
+
+## What you can do here
+
+### How to create a new customer
+1. On the **Customers** list page, click **New** in the toolbar.
+2. Fill in the fields below — required: **Display Name**, **Status**.
+3. Click **Save** — the new customer is created.
+
+## Fields
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| **Display Name** | required | max 255; min 5 |
+| **Code** | optional | generated automatically when you save; max 20 |
+| **Status** | required | — |
+| **Onboarded At** | optional | — |
+| **Onboarding time zone** | optional | max 100 |
+| **Preferred locale** | optional | max 35 |
+| **Customer type** | optional | — |
+| **Qualification** | optional | — |
+| **Marketing qualification** | optional | — |
+| **Company dimension** | optional | — |
+
+- The **Display Name** field is a required field that allows up to 255 characters and requires at least 5 characters.
+- The **Code** field is an optional field that allows up to 20 characters — generated automatically when you save.
+- The **Status** field is a required field.
+- The **Onboarded At** field is an optional field.
+- The **Onboarding time zone** field is an optional field that allows up to 100 characters.
+- The **Preferred locale** field is an optional field that allows up to 35 characters.
+- The **Customer type** field is an optional field.
+- The **Qualification** field is an optional field.
+- The **Marketing qualification** field is an optional field.
+- The **Company dimension** field is an optional field.
+
+## Actions
+
+| Action | Status | Permission | What it does | Require Step-Up Auth |
+|--------|--------|------------|--------------|----------------------|
+| **Save** | ENABLED | `customer.create.single` | Validates the form and creates the customer | no |
+| **Cancel** | ENABLED | — | Discards changes and returns to the previous page | no |
+
+- The **Save** action is available on this page — validates the form and creates the customer and it requires the `customer.create.single` permission.
+- The **Cancel** action is available on this page — discards changes and returns to the previous page.
+
+## Doc references
+
+- [Customers](/microservices/guide/generated/customers)
+- [Entities Crud](/microservices/dev/entities-crud)
+

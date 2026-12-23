@@ -33,12 +33,15 @@ So "secondary button with the primary gradient border" is
 ## Tones
 
 `tone` selects the semantic gradient: `primary` (default), `destructive`,
-`warning`, `success`, `info`.
+`warning`, `success`, `info`, `violet`.
 
 - `outline` + tone → `border-{tone}-gradient` (solid gradient border, neutral bg)
 - `soft` + tone → `border-{tone}-gradient-soft` (soft gradient border + tinted bg)
 - The solid- gradient-bg semantic roles are standalone **variants**
-  (`destructive`, `warning`, `success`, `info`) — they already carry their tone.
+  (`destructive`, `warning`, `success`, `info`, `violet`) — they already carry their tone.
+- **`violet` is the clone/duplicate semantic** (`ActionColor` contract in
+  `@primebrick/core`): `duplicate.bulk` CTAs and the duplicate confirm
+  button carry it — never reuse it for unrelated actions.
 
 ## Recipes
 
@@ -70,6 +73,11 @@ So "secondary button with the primary gradient border" is
 - Icon-only buttons: `size="icon-xs" | "icon-sm" | "icon" | "icon-lg"`.
   **Sheet header CTAs are exempt** — they use the shared `size-8` chrome from
   `docs/ai/sheets.md`, not `Button`.
+- **Toolbar/list chrome**: `soft` is forbidden there. Action CTAs use
+  solid variants, emphasized secondary CTAs use `outline` + `tone`,
+  muted utility controls (clear-all, sort/mode/dropdown triggers,
+  refresh) use `ghost`. `soft` is reserved for Layout-1 in-card
+  secondary CTAs.
 
 ## Sizes
 

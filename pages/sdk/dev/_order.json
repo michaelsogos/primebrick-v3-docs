@@ -11,16 +11,20 @@
     "openapi-generation",
     "docs-pack",
     "config-tables",
+    "vault-secrets",
     "migrations",
+    "migration-degraded-drill",
     "translations",
     "currency",
     "nats-client",
+    "entity-events",
     "service-registration",
     "sse-standard",
     "presence",
     "ext-json",
     "cache-layer",
     "telemetry-logging",
+    "error-mapping",
     "api-reference"
   ]
 }
