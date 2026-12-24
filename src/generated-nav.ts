@@ -76,7 +76,7 @@ export const userGuideNav: Navigation = [
     "items": [
       {
         "type": "category",
-        "label": "AI",
+        "label": "Avalon",
         "collapsed": true,
         "items": [
           {
@@ -84,19 +84,85 @@ export const userGuideNav: Navigation = [
             "label": "Generated",
             "collapsed": true,
             "items": [
-              "microservices/guide/services/ai/generated/cerebellum",
-              "microservices/guide/services/ai/generated/console",
-              "microservices/guide/services/ai/generated/model-cache",
-              "microservices/guide/services/ai/generated/model-import",
-              "microservices/guide/services/ai/generated/model-test-report",
-              "microservices/guide/services/ai/generated/docs-index",
-              "microservices/guide/services/ai/generated/sequences",
-              "microservices/guide/services/ai/generated/ai_models",
-              "microservices/guide/services/ai/generated/ai_models-create"
+              "microservices/guide/services/avalon/generated/access_tickets",
+              "microservices/guide/services/avalon/generated/access_tickets-create",
+              "microservices/guide/services/avalon/generated/multipart_uploads",
+              "microservices/guide/services/avalon/generated/multipart_uploads-create",
+              "microservices/guide/services/avalon/generated/namespaces",
+              "microservices/guide/services/avalon/generated/namespaces-create",
+              "microservices/guide/services/avalon/generated/namespaces-edit",
+              "microservices/guide/services/avalon/generated/notification_rules",
+              "microservices/guide/services/avalon/generated/notification_rules-create",
+              "microservices/guide/services/avalon/generated/notification_rules-edit",
+              "microservices/guide/services/avalon/generated/object_grants",
+              "microservices/guide/services/avalon/generated/object_grants-create",
+              "microservices/guide/services/avalon/generated/object_versions",
+              "microservices/guide/services/avalon/generated/object_versions-create",
+              "microservices/guide/services/avalon/generated/objects",
+              "microservices/guide/services/avalon/generated/objects-create",
+              "microservices/guide/services/avalon/generated/objects-edit",
+              "microservices/guide/services/avalon/generated/public_assets",
+              "microservices/guide/services/avalon/generated/public_assets-create",
+              "microservices/guide/services/avalon/generated/public_assets-edit",
+              "microservices/guide/services/avalon/generated/quarantine_cases",
+              "microservices/guide/services/avalon/generated/quarantine_cases-create",
+              "microservices/guide/services/avalon/generated/quarantine_cases-edit",
+              "microservices/guide/services/avalon/generated/s3_credentials",
+              "microservices/guide/services/avalon/generated/s3_credentials-create",
+              "microservices/guide/services/avalon/generated/s3_credentials-edit",
+              "microservices/guide/services/avalon/generated/scan_events",
+              "microservices/guide/services/avalon/generated/scan_events-create",
+              "microservices/guide/services/avalon/generated/sequences",
+              "microservices/guide/services/avalon/generated/credential_secret",
+              "microservices/guide/services/avalon/generated/vault_entries",
+              "microservices/guide/services/avalon/generated/vault_entries-create",
+              "microservices/guide/services/avalon/generated/vault_entries-edit",
+              "microservices/guide/services/avalon/generated/personal"
             ]
           }
-        ],
-        "link": "microservices/guide/services/ai/index"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Blaise",
+        "collapsed": true,
+        "items": [
+          {
+            "type": "category",
+            "label": "Generated",
+            "collapsed": true,
+            "items": [
+              "microservices/guide/services/blaise/generated/document_templates",
+              "microservices/guide/services/blaise/generated/document_templates-create",
+              "microservices/guide/services/blaise/generated/generation_logs",
+              "microservices/guide/services/blaise/generated/generation_logs-create",
+              "microservices/guide/services/blaise/generated/generation_requests",
+              "microservices/guide/services/blaise/generated/generation_requests-create",
+              "microservices/guide/services/blaise/generated/sequences"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Chancellor",
+        "collapsed": true,
+        "items": [
+          {
+            "type": "category",
+            "label": "Generated",
+            "collapsed": true,
+            "items": [
+              "microservices/guide/services/chancellor/generated/run-detail",
+              "microservices/guide/services/chancellor/generated/sequences",
+              "microservices/guide/services/chancellor/generated/job_runs",
+              "microservices/guide/services/chancellor/generated/job_schedules",
+              "microservices/guide/services/chancellor/generated/job_triggers",
+              "microservices/guide/services/chancellor/generated/job_triggers-create",
+              "microservices/guide/services/chancellor/generated/job_triggers-edit"
+            ]
+          }
+        ]
       },
       {
         "type": "category",
@@ -112,7 +178,6 @@ export const userGuideNav: Navigation = [
               "microservices/guide/services/crm/generated/customer_types",
               "microservices/guide/services/crm/generated/customers-create",
               "microservices/guide/services/crm/generated/customer_link_types",
-              "microservices/guide/services/crm/generated/sequences",
               "microservices/guide/services/crm/generated/account_kinds",
               "microservices/guide/services/crm/generated/company_dimensions",
               "microservices/guide/services/crm/generated/consent_types",
@@ -129,14 +194,15 @@ export const userGuideNav: Navigation = [
               "microservices/guide/services/crm/generated/marketing_qualifications",
               "microservices/guide/services/crm/generated/qualifications",
               "microservices/guide/services/crm/generated/customers_deleted_at_reason_graphs",
-              "microservices/guide/services/crm/generated/customers_deleted_at_reasons"
+              "microservices/guide/services/crm/generated/customers_deleted_at_reasons",
+              "microservices/guide/services/crm/generated/sequences"
             ]
           }
         ]
       },
       {
         "type": "category",
-        "label": "EmailSender",
+        "label": "Herald",
         "collapsed": true,
         "items": [
           {
@@ -144,22 +210,86 @@ export const userGuideNav: Navigation = [
             "label": "Generated",
             "collapsed": true,
             "items": [
-              "microservices/guide/services/emailsender/generated/providers",
-              "microservices/guide/services/emailsender/generated/providers-create",
-              "microservices/guide/services/emailsender/generated/providers-edit",
-              "microservices/guide/services/emailsender/generated/templates",
-              "microservices/guide/services/emailsender/generated/templates-create",
-              "microservices/guide/services/emailsender/generated/templates-edit",
-              "microservices/guide/services/emailsender/generated/sequences",
-              "microservices/guide/services/emailsender/generated/email_templates",
-              "microservices/guide/services/emailsender/generated/email_templates-create"
+              "microservices/guide/services/herald/generated/providers",
+              "microservices/guide/services/herald/generated/providers-create",
+              "microservices/guide/services/herald/generated/providers-edit",
+              "microservices/guide/services/herald/generated/templates",
+              "microservices/guide/services/herald/generated/templates-create",
+              "microservices/guide/services/herald/generated/templates-edit",
+              "microservices/guide/services/herald/generated/sequences",
+              "microservices/guide/services/herald/generated/rules",
+              "microservices/guide/services/herald/generated/rules-create",
+              "microservices/guide/services/herald/generated/rules-edit"
             ]
           }
         ]
       },
       {
         "type": "category",
-        "label": "Job Handler",
+        "label": "Lancelot",
+        "collapsed": true,
+        "items": [
+          "microservices/guide/services/lancelot/rbac",
+          "microservices/guide/services/lancelot/collaboration",
+          "microservices/guide/services/lancelot/modules",
+          "microservices/guide/services/lancelot/security-and-mfa",
+          "microservices/guide/services/lancelot/data-protection",
+          "microservices/guide/services/lancelot/key-custody",
+          {
+            "type": "category",
+            "label": "Generated",
+            "collapsed": true,
+            "items": [
+              "microservices/guide/services/lancelot/generated/users",
+              "microservices/guide/services/lancelot/generated/users-create",
+              "microservices/guide/services/lancelot/generated/users-edit",
+              "microservices/guide/services/lancelot/generated/roles",
+              "microservices/guide/services/lancelot/generated/roles-create",
+              "microservices/guide/services/lancelot/generated/roles-edit",
+              "microservices/guide/services/lancelot/generated/organizations",
+              "microservices/guide/services/lancelot/generated/organizations-create",
+              "microservices/guide/services/lancelot/generated/organizations-edit",
+              "microservices/guide/services/lancelot/generated/configurations",
+              "microservices/guide/services/lancelot/generated/configurations-create",
+              "microservices/guide/services/lancelot/generated/modules",
+              "microservices/guide/services/lancelot/generated/modules-edit",
+              "microservices/guide/services/lancelot/generated/profile",
+              "microservices/guide/services/lancelot/generated/clients-create",
+              "microservices/guide/services/lancelot/generated/clients-edit",
+              "microservices/guide/services/lancelot/generated/clients",
+              "microservices/guide/services/lancelot/generated/credentials",
+              "microservices/guide/services/lancelot/generated/migrations",
+              "microservices/guide/services/lancelot/generated/templates",
+              "microservices/guide/services/lancelot/generated/translations",
+              "microservices/guide/services/lancelot/generated/custody"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Manual",
+            "collapsed": true,
+            "items": [
+              "microservices/guide/services/lancelot/manual/migrations"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Reference",
+            "collapsed": true,
+            "items": [
+              "microservices/guide/services/lancelot/reference/entity-api-catalog",
+              "microservices/guide/services/lancelot/reference/entity-field-reference",
+              "microservices/guide/services/lancelot/reference/filter-operator-reference",
+              "microservices/guide/services/lancelot/reference/filter-syntax-guide",
+              "microservices/guide/services/lancelot/reference/navigation-map"
+            ]
+          },
+          "microservices/guide/services/lancelot/audit-trail"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Nimue",
         "collapsed": true,
         "items": [
           {
@@ -167,16 +297,18 @@ export const userGuideNav: Navigation = [
             "label": "Generated",
             "collapsed": true,
             "items": [
-              "microservices/guide/services/job-handler/generated/run-detail",
-              "microservices/guide/services/job-handler/generated/sequences",
-              "microservices/guide/services/job-handler/generated/job_runs",
-              "microservices/guide/services/job-handler/generated/job_schedules",
-              "microservices/guide/services/job-handler/generated/job_triggers",
-              "microservices/guide/services/job-handler/generated/job_triggers-create",
-              "microservices/guide/services/job-handler/generated/job_triggers-edit"
+              "microservices/guide/services/nimue/generated/cerebellum",
+              "microservices/guide/services/nimue/generated/console",
+              "microservices/guide/services/nimue/generated/model-cache",
+              "microservices/guide/services/nimue/generated/model-import",
+              "microservices/guide/services/nimue/generated/model-test-report",
+              "microservices/guide/services/nimue/generated/docs-index",
+              "microservices/guide/services/nimue/generated/sequences",
+              "microservices/guide/services/nimue/generated/assistant"
             ]
           }
-        ]
+        ],
+        "link": "microservices/guide/services/nimue/index"
       }
     ]
   }
@@ -309,6 +441,10 @@ export const developerGuideNav: Navigation = [
       "microservices/dev/architecture",
       "microservices/dev/conventions",
       "microservices/dev/adding-a-service",
+      "microservices/dev/docker-images",
+      "microservices/dev/kms",
+      "microservices/dev/job-failure-budget",
+      "microservices/dev/email-authoring",
       {
         "type": "category",
         "label": "Services",
@@ -316,12 +452,27 @@ export const developerGuideNav: Navigation = [
         "items": [
           {
             "type": "category",
-            "label": "AI",
+            "label": "Avalon",
             "collapsed": true,
             "items": [
-              "microservices/dev/services/ai/docs-kb"
+              "microservices/dev/services/avalon/public-assets-dev-exposure"
             ],
-            "link": "microservices/dev/services/ai/index"
+            "link": "microservices/dev/services/avalon/index"
+          },
+          {
+            "type": "link",
+            "label": "Bedivere",
+            "to": "/microservices/dev/services/bedivere/index"
+          },
+          {
+            "type": "link",
+            "label": "Blaise",
+            "to": "/microservices/dev/services/blaise/index"
+          },
+          {
+            "type": "link",
+            "label": "Chancellor",
+            "to": "/microservices/dev/services/chancellor/index"
           },
           {
             "type": "link",
@@ -330,22 +481,50 @@ export const developerGuideNav: Navigation = [
           },
           {
             "type": "category",
-            "label": "EmailSender",
+            "label": "Herald",
             "collapsed": true,
             "items": [
-              "microservices/dev/services/emailsender/providers"
+              "microservices/dev/services/herald/providers"
             ],
-            "link": "microservices/dev/services/emailsender/index"
+            "link": "microservices/dev/services/herald/index"
           },
           {
             "type": "link",
-            "label": "Job Handler",
-            "to": "/microservices/dev/services/job-handler/index"
+            "label": "Kay",
+            "to": "/microservices/dev/services/kay/index"
           },
           {
-            "type": "link",
-            "label": "Webhook",
-            "to": "/microservices/dev/services/webhook/index"
+            "type": "category",
+            "label": "Lancelot",
+            "collapsed": true,
+            "items": [
+              "microservices/dev/services/lancelot/overview",
+              "microservices/dev/services/lancelot/architecture",
+              "microservices/dev/services/lancelot/api-conventions",
+              "microservices/dev/services/lancelot/entity-metadata",
+              "microservices/dev/services/lancelot/entity-crud-pipeline",
+              "microservices/dev/services/lancelot/entities-crud",
+              "microservices/dev/services/lancelot/module-navigation",
+              "microservices/dev/services/lancelot/service-registry",
+              "microservices/dev/services/lancelot/mcp",
+              "microservices/dev/services/lancelot/oauth-dcr",
+              "microservices/dev/services/lancelot/proxy",
+              "microservices/dev/services/lancelot/secrets-engine",
+              "microservices/dev/services/lancelot/translations",
+              "microservices/dev/services/lancelot/authentication",
+              "microservices/dev/services/lancelot/rbac",
+              "microservices/dev/services/lancelot/environment-configuration",
+              "microservices/dev/services/lancelot/collaboration"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Nimue",
+            "collapsed": true,
+            "items": [
+              "microservices/dev/services/nimue/docs-kb"
+            ],
+            "link": "microservices/dev/services/nimue/index"
           }
         ]
       }
