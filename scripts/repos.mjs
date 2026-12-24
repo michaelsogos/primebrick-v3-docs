@@ -80,4 +80,6 @@ export const REPOS = [
  * reach the site (sync) or the API catalog (fetch-openapi). `boilerplate`
  * is the template new bricks are copied from.
  */
-export const EXCLUDED_SERVICES = ['boilerplate', 'py-boilerplate'];
+// Templates and infrastructure (avscan/waker are not bricks: no
+// OpenAPI artifact, no catalog entry, no synced guide).
+export const EXCLUDED_SERVICES = ['boilerplate', 'py-boilerplate', 'avscan', 'waker'];
