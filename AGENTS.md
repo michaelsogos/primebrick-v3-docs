@@ -54,7 +54,13 @@ This repo only handles `docs.primebrick.dev`.
 | Lint | `pnpm run lint` |
 | Full sync + build | `pnpm run build:full` (wraps the full chain below) |
 
-## CI build chain (Cloudflare® build agent on push to main)
+## CI build chain (Cloudflare® build agent on push to main; preview lane on develop)
+
+**Preview lane**: pushes to `develop` build a Worker Preview at
+`https://develop-primebrick-v3-docs.michael-sogos.workers.dev` (noindex),
+same lane as the website. Dashboard build command guards on
+`WORKERS_CI_BRANCH` (main|develop build, others skip); the Version command
+runs `wrangler preview` only for develop. Production stays main-only.
 
 The Cloudflare® build agent build command is the single wrapped script:
 
