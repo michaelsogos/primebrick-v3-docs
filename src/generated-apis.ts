@@ -7,9 +7,9 @@ import type { ZudokuConfig } from "zudoku";
 export const generatedApis: ZudokuConfig["apis"] = [
   {
     type: "file",
-    input: "./apis/system.json",
-    path: "/catalog/system",
-    label: "System Brick",
+    input: "./apis/lancelot.json",
+    path: "/catalog/lancelot",
+    label: "Lancelot",
     options: {
       disableSecurity: false,
       expandAllTags: true,
@@ -17,14 +17,230 @@ export const generatedApis: ZudokuConfig["apis"] = [
       examplesLanguage: "js",
       schemaDownload: {
         enabled: true,
-        fileName: "primebrick-system",
+        fileName: "primebrick-lancelot",
       },
     },
     categories: [
           {
                 "label": "System Brick",
                 "tags": [
-                      "System Brick"
+                      "Lancelot"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/nimue.json",
+    path: "/catalog/nimue",
+    label: "AI",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-nimue",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "AI"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/avalon.json",
+    path: "/catalog/avalon",
+    label: "Avalon",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-avalon",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "Avalon"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/bedivere.json",
+    path: "/catalog/bedivere",
+    label: "Bedivere Security",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-bedivere",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "Bedivere Security"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/blaise.json",
+    path: "/catalog/blaise",
+    label: "Blaise",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-blaise",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "Blaise"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/crm.json",
+    path: "/catalog/crm",
+    label: "CRM",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-crm",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "CRM"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/herald.json",
+    path: "/catalog/herald",
+    label: "Herald",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-herald",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "Herald"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/chancellor.json",
+    path: "/catalog/chancellor",
+    label: "Job Handler",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-chancellor",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "Job Handler"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/galahad.json",
+    path: "/catalog/galahad",
+    label: "KMS",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-galahad",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "KMS"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/kay.json",
+    path: "/catalog/kay",
+    label: "Webhook Ingress",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-kay",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "Webhook Ingress"
                 ]
           }
     ],
