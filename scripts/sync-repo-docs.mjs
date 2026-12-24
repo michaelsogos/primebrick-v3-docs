@@ -60,6 +60,9 @@ const LINK_SLUGS = [...KNOWN_SLUGS, ...Object.keys(SLUG_ALIASES)];
 const canonSlug = (s) => SLUG_ALIASES[s] ?? s;
 // Brick renames: upstream pages still link the old service names.
 const SERVICE_RENAMES = { ai: 'nimue', emailsender: 'herald', 'job-handler': 'chancellor', webhook: 'kay' };
+// entity page name -> owning brick, scanned from the umbrella clone so
+// guide-root generated links resolve even across bricks (roles = lancelot).
+const ENTITY_SERVICE = {};
 
 function stripDocExt(rest) {
   return rest.replace(/\.(md|mdx)$/, '').replace(/\/index$/, '');
@@ -75,18 +78,21 @@ function rewriteLinkTarget(target, repoSlug, service) {
   //    (../)+…/(user-guide|dev-guide)/…  (cross-tier relative from docs/<other>/…)
   let t = path.match(/^(?:\/)?docs\/(user-guide|dev-guide)\/(.+)$/);
   if (!t) t = path.match(/^(?:\.\.\/)+(?:[^/]+\/)*(user-guide|dev-guide)\/(.+)$/);
-  if (t) return `/${repoSlug}/${TIER_FOR_SRC[t[1]]}/${stripDocExt(t[2])}${suffix}`;
+  if (t) {
+    const rest = stripDocExt(t[2]);
+    // Brick generated-entity links are authored at user-guide root;
+    // on the site they live under the owning brick.
+    const gen = rest.match(/^generated\/(.+)$/);
+    if (gen && service) {
+      return `/microservices/guide/services/${ENTITY_SERVICE[gen[1]] ?? service}/generated/${gen[1]}${suffix}`;
+    }
+    return `/${repoSlug}/${TIER_FOR_SRC[t[1]]}/${rest}${suffix}`;
+  }
 
   // 2) Legacy inverted site scheme: /dev/<slug>/… or /guide/<slug>/…
   t = path.match(/^\/(dev|guide)\/([^/]+)\/(.+)$/);
   if (t && LINK_SLUGS.includes(t[2])) {
     return `/${canonSlug(t[2])}/${t[1]}/${stripDocExt(t[3])}${suffix}`;
-  }
-
-  // 3) Repo-relative cross-repo links: [../]<slug-or-alias>/(guide|dev)/…
-  t = path.match(/^(?:\.\.\/)*([^/]+)\/(guide|dev)\/(.+)$/);
-  if (t && LINK_SLUGS.includes(t[1])) {
-    return `/${canonSlug(t[1])}/${t[2]}/${stripDocExt(t[3])}${suffix}`;
   }
 
   // 4) Brick renames + generated-entity links authored at guide root:
@@ -102,7 +108,15 @@ function rewriteLinkTarget(target, repoSlug, service) {
   }
   t = path.match(/^\/microservices\/guide\/generated\/(.+)$/);
   if (t && service) {
-    return `/microservices/guide/services/${service}/generated/${stripDocExt(t[1])}${suffix}`;
+    const entity = stripDocExt(t[1]);
+    return `/microservices/guide/services/${ENTITY_SERVICE[entity] ?? service}/generated/${entity}${suffix}`;
+  }
+
+
+  // 3) Repo-relative cross-repo links: [../]<slug-or-alias>/(guide|dev)/…
+  t = path.match(/^(?:\.\.\/)*([^/]+)\/(guide|dev)\/(.+)$/);
+  if (t && LINK_SLUGS.includes(t[1])) {
+    return `/${canonSlug(t[1])}/${t[2]}/${stripDocExt(t[3])}${suffix}`;
   }
 
   return target;
@@ -299,6 +313,16 @@ function syncRepo(repo) {
   } catch (err) {
     console.error(`  Failed to clone ${repo.git} (branch main): ${err.message}`);
     return;
+  }
+
+  if (repo.serviceDocs) {
+    for (const entry of readdirSync(cloneDir)) {
+      const genDir = join(cloneDir, entry, 'docs', 'user-guide', 'generated');
+      if (!existsSync(genDir)) continue;
+      for (const f of readdirSync(genDir)) {
+        if (f.endsWith('.mdx')) ENTITY_SERVICE[f.replace(/\.mdx$/, '')] ??= entry;
+      }
+    }
   }
 
   for (const tier of TIERS) {
