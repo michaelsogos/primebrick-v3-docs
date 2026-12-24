@@ -1,14 +1,34 @@
 ---
 title: "Primebrick Docs"
-description: "Primebrick documentation home — getting started, API reference, and deep technical guides."
+description: "Primebrick documentation home — user guide, developer guide, API catalog and MCP server for the open-source backoffice framework."
 ---
 
 Primebrick is an opinionated, open-source backoffice framework built with TypeScript®, Express, SvelteKit™, PostgreSQL®, Casdoor™, and NATS™. It is MIT-licensed, multi-cloud, and designed to avoid vendor lock-in.
 
-## Quick links
+The documentation is organized by who is reading. Pick your world:
+
+## I use Primebrick
+
+Day-to-day work in the backoffice: modules, entities, roles, and the
+guides for each brick (CRM, AI, EmailSender, Job Handler).
 
 - [Introduction](./getting-started/introduction) — What Primebrick is and why it exists.
+- [Using Primebrick](./microservices/guide/services/lancelot/modules) — Modules, RBAC, security and the entity reference.
+- [Brick Guides](./microservices/guide/services/crm/generated/customers) — Per-brick user guides, generated from each brick's own declarations.
+- [Admin & Compliance](./getting-started/compliance-assessment) — Security posture, GDPR, ISO 27001, accessibility.
+
+## I build with Primebrick
+
+Architecture, backend, frontend and UI components, microservice bricks,
+and the SDK, DAL, Core and Decimal libraries.
+
 - [Quick Start](./getting-started/quick-start) — Clone, install, and run Primebrick locally.
 - [Architecture](./getting-started/architecture) — The layered architecture and how the pieces fit together.
-- [API Overview](./api/introduction) — Base URLs, OpenAPI spec, and error format.
-- [API Catalog](/catalog) — Interactive OpenAPI explorer with live try-it.
+- [Microservices](./microservices/dev/overview) — The brick catalog and how to add a new brick.
+- [SDK](./sdk/dev/overview) — Build a brick with the Primebrick SDK.
+
+## I integrate with the API
+
+- [API Catalog](/catalog) — Interactive OpenAPI explorer, one spec per brick, with live try-it.
+- [API Overview](./api/introduction) — Base URLs, authentication, and error format.
+- [MCP Server](./api/mcp-server) — Connect AI clients to Primebrick entities through the Model Context Protocol.

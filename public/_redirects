@@ -1,11 +1,7 @@
 # Legacy docs paths (pre-restructure guide -> dev), 301 to current locations.
 # Specific mappings first, then splats for sections whose guide/ tree is gone.
-/backend/guide/manual/entities-crud /backend/dev/entities-crud 301
-/backend/guide/overview /backend/dev/overview 301
 /microservices/guide/conventions /microservices/dev/conventions 301
 /microservices/guide/overview /microservices/dev/overview 301
-/catalog/system/mcp /catalog/mcp 301
-/catalog/system/config-entries /catalog/system 301
 /catalog/emailsender /microservices/dev/services/emailsender 301
 /catalog/emailsender/* /microservices/dev/services/emailsender 301
 /user-guide/components/* /frontend/dev/components/:splat 301
@@ -15,8 +11,8 @@
 /sdk/guide/* /sdk/dev/:splat 301
 # Upstream-authored links that resolve via redirect (entities-crud lives
 # under backend; generated entity pages live under their service).
-/microservices/dev/entities-crud /backend/dev/entities-crud 301
-/dev-guide/mcp /backend/dev/mcp 301
+/microservices/dev/entities-crud /microservices/dev/services/lancelot/entities-crud 301
+/dev-guide/mcp /microservices/dev/services/lancelot/mcp 301
 /dev-guide/entity-metadata /dal/dev/entities 301
 /microservices/guide/generated/ai_models /microservices/guide/services/ai/generated/ai_models 301
 /microservices/guide/generated/ai_models-create /microservices/guide/services/ai/generated/ai_models-create 301
@@ -42,3 +38,85 @@
 /microservices/guide/generated/job_triggers /microservices/guide/services/job-handler/generated/job_triggers 301
 /microservices/guide/generated/job_triggers-create /microservices/guide/services/job-handler/generated/job_triggers-create 301
 /microservices/guide/generated/job_triggers-edit /microservices/guide/services/job-handler/generated/job_triggers-edit 301
+# Backend standalone deprecated: Lancelot is the system brick.
+# Guide/dev trees moved under microservices services/lancelot.
+/backend/guide/* /microservices/guide/services/lancelot/:splat 301
+/backend/dev/* /microservices/dev/services/lancelot/:splat 301
+/catalog/system /catalog/lancelot 301
+/catalog/system/* /catalog/lancelot/:splat 301
+
+# Brick renames (ai->nimue, emailsender->herald, job-handler->chancellor,
+# webhook->kay) and upstream generated-entity links authored at guide root.
+/microservices/guide/services/ai /microservices/guide/services/nimue 301
+/microservices/guide/services/ai/* /microservices/guide/services/nimue/:splat 301
+/microservices/dev/services/ai /microservices/dev/services/nimue 301
+/microservices/dev/services/ai/* /microservices/dev/services/nimue/:splat 301
+/microservices/guide/services/emailsender /microservices/guide/services/herald 301
+/microservices/guide/services/emailsender/* /microservices/guide/services/herald/:splat 301
+/microservices/dev/services/emailsender /microservices/dev/services/herald 301
+/microservices/dev/services/emailsender/* /microservices/dev/services/herald/:splat 301
+/microservices/guide/services/job-handler /microservices/guide/services/chancellor 301
+/microservices/guide/services/job-handler/* /microservices/guide/services/chancellor/:splat 301
+/microservices/dev/services/job-handler /microservices/dev/services/chancellor 301
+/microservices/dev/services/job-handler/* /microservices/dev/services/chancellor/:splat 301
+/microservices/guide/services/webhook /microservices/guide/services/kay 301
+/microservices/guide/services/webhook/* /microservices/guide/services/kay/:splat 301
+/microservices/dev/services/webhook /microservices/dev/services/kay 301
+/microservices/dev/services/webhook/* /microservices/dev/services/kay/:splat 301
+/microservices/guide/generated/access_tickets /microservices/guide/services/avalon/generated/access_tickets 301
+/microservices/guide/generated/access_tickets-create /microservices/guide/services/avalon/generated/access_tickets-create 301
+/microservices/guide/generated/clients /microservices/guide/services/lancelot/generated/clients 301
+/microservices/guide/generated/clients-create /microservices/guide/services/lancelot/generated/clients-create 301
+/microservices/guide/generated/clients-edit /microservices/guide/services/lancelot/generated/clients-edit 301
+/microservices/guide/generated/configurations /microservices/guide/services/lancelot/generated/configurations 301
+/microservices/guide/generated/configurations-create /microservices/guide/services/lancelot/generated/configurations-create 301
+/microservices/guide/generated/document_templates /microservices/guide/services/blaise/generated/document_templates 301
+/microservices/guide/generated/document_templates-create /microservices/guide/services/blaise/generated/document_templates-create 301
+/microservices/guide/generated/generation_logs /microservices/guide/services/blaise/generated/generation_logs 301
+/microservices/guide/generated/generation_logs-create /microservices/guide/services/blaise/generated/generation_logs-create 301
+/microservices/guide/generated/generation_requests /microservices/guide/services/blaise/generated/generation_requests 301
+/microservices/guide/generated/generation_requests-create /microservices/guide/services/blaise/generated/generation_requests-create 301
+/microservices/guide/generated/modules /microservices/guide/services/lancelot/generated/modules 301
+/microservices/guide/generated/modules-edit /microservices/guide/services/lancelot/generated/modules-edit 301
+/microservices/guide/generated/multipart_uploads /microservices/guide/services/avalon/generated/multipart_uploads 301
+/microservices/guide/generated/multipart_uploads-create /microservices/guide/services/avalon/generated/multipart_uploads-create 301
+/microservices/guide/generated/namespaces /microservices/guide/services/avalon/generated/namespaces 301
+/microservices/guide/generated/namespaces-create /microservices/guide/services/avalon/generated/namespaces-create 301
+/microservices/guide/generated/namespaces-edit /microservices/guide/services/avalon/generated/namespaces-edit 301
+/microservices/guide/generated/notification_rules /microservices/guide/services/avalon/generated/notification_rules 301
+/microservices/guide/generated/notification_rules-create /microservices/guide/services/avalon/generated/notification_rules-create 301
+/microservices/guide/generated/notification_rules-edit /microservices/guide/services/avalon/generated/notification_rules-edit 301
+/microservices/guide/generated/object_grants /microservices/guide/services/avalon/generated/object_grants 301
+/microservices/guide/generated/object_grants-create /microservices/guide/services/avalon/generated/object_grants-create 301
+/microservices/guide/generated/object_versions /microservices/guide/services/avalon/generated/object_versions 301
+/microservices/guide/generated/object_versions-create /microservices/guide/services/avalon/generated/object_versions-create 301
+/microservices/guide/generated/objects /microservices/guide/services/avalon/generated/objects 301
+/microservices/guide/generated/objects-create /microservices/guide/services/avalon/generated/objects-create 301
+/microservices/guide/generated/objects-edit /microservices/guide/services/avalon/generated/objects-edit 301
+/microservices/guide/generated/organizations /microservices/guide/services/lancelot/generated/organizations 301
+/microservices/guide/generated/organizations-create /microservices/guide/services/lancelot/generated/organizations-create 301
+/microservices/guide/generated/organizations-edit /microservices/guide/services/lancelot/generated/organizations-edit 301
+/microservices/guide/generated/public_assets /microservices/guide/services/avalon/generated/public_assets 301
+/microservices/guide/generated/public_assets-create /microservices/guide/services/avalon/generated/public_assets-create 301
+/microservices/guide/generated/public_assets-edit /microservices/guide/services/avalon/generated/public_assets-edit 301
+/microservices/guide/generated/quarantine_cases /microservices/guide/services/avalon/generated/quarantine_cases 301
+/microservices/guide/generated/quarantine_cases-create /microservices/guide/services/avalon/generated/quarantine_cases-create 301
+/microservices/guide/generated/quarantine_cases-edit /microservices/guide/services/avalon/generated/quarantine_cases-edit 301
+/microservices/guide/generated/roles /microservices/guide/services/lancelot/generated/roles 301
+/microservices/guide/generated/roles-create /microservices/guide/services/lancelot/generated/roles-create 301
+/microservices/guide/generated/roles-edit /microservices/guide/services/lancelot/generated/roles-edit 301
+/microservices/guide/generated/rules /microservices/guide/services/herald/generated/rules 301
+/microservices/guide/generated/rules-create /microservices/guide/services/herald/generated/rules-create 301
+/microservices/guide/generated/rules-edit /microservices/guide/services/herald/generated/rules-edit 301
+/microservices/guide/generated/s3_credentials /microservices/guide/services/avalon/generated/s3_credentials 301
+/microservices/guide/generated/s3_credentials-create /microservices/guide/services/avalon/generated/s3_credentials-create 301
+/microservices/guide/generated/s3_credentials-edit /microservices/guide/services/avalon/generated/s3_credentials-edit 301
+/microservices/guide/generated/scan_events /microservices/guide/services/avalon/generated/scan_events 301
+/microservices/guide/generated/scan_events-create /microservices/guide/services/avalon/generated/scan_events-create 301
+/microservices/guide/generated/users /microservices/guide/services/lancelot/generated/users 301
+/microservices/guide/generated/users-create /microservices/guide/services/lancelot/generated/users-create 301
+/microservices/guide/generated/users-edit /microservices/guide/services/lancelot/generated/users-edit 301
+/microservices/guide/generated/vault_entries /microservices/guide/services/avalon/generated/vault_entries 301
+/microservices/guide/generated/vault_entries-create /microservices/guide/services/avalon/generated/vault_entries-create 301
+/microservices/guide/generated/vault_entries-edit /microservices/guide/services/avalon/generated/vault_entries-edit 301
+/microservices/dev/entities /microservices/dev/services/lancelot/entities-crud 301

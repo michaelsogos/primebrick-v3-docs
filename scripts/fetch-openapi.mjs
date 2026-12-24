@@ -1,19 +1,38 @@
 #!/usr/bin/env node
 /**
- * Extract OpenAPI specs from shallow-cloned repos in .tmp-repo-sync/
- * and write them as JSON files to apis/.
+ * Build the API catalog specs from the bricks' own OpenAPI artifacts.
  *
- * Also generates src/generated-apis.ts with Zudoku API Catalog config.
+ * Source of truth, in order:
+ *   1. Committed artifact: `docs/openapi.json` in the brick's repo
+ *      (microservices: `<svc>/docs/openapi.json`; Lancelot is the system
+ *      brick — the standalone backend repo is deprecated, its artifact /
+ *      legacy const is only a transitional fallback),
+ *      emitted upstream from the same route declaration that serves
+ *      `/api/v1/openapi.json` at runtime (`handler.spec` via
+ *      makeServiceRoutes; backend: mergedOpenApiSpec). The docs build
+ *      steals the artifact exactly like it steals MDX — no dependency
+ *      installation, no live instance, spec == released `main`.
+ *   2. Legacy extraction (transitional): backend `src/openapi/openapi.ts`
+ *      const. This is a hand-written subset — it misses the generated
+ *      entity-CRUD paths — so every fallback is reported as an error.
+ *
+ * A brick without an artifact is NEVER silent: it is listed in a loud
+ * error banner at the end, and with REQUIRE_BRICK_SPECS=1 the build
+ * fails. Flip that to the default once every brick's artifact is on
+ * upstream `main`.
+ *
+ * Brick discovery is generic: every microservices subdirectory with a
+ * `primebrick-*` package is a brick, except EXCLUDED_SERVICES
+ * (boilerplate is a template). New bricks enter the catalog by
+ * committing their artifact — no docs-side list to maintain.
  *
  * MUST run AFTER sync-repo-docs.mjs (which clones repos to .tmp-repo-sync/).
- * This script leaves .tmp-repo-sync/ intact for downstream scripts (compliance scanner).
- *
- * Usage: node scripts/fetch-openapi.mjs
  *
  * Output:
- *   apis/system.json       — BE (system brick) OpenAPI spec
- *   apis/<service>.json    — One per microservice with an exported OpenAPI spec
- *   src/generated-apis.ts  — Zudoku apis config array for API Catalog
+ *   apis/lancelot.json     — System brick (Lancelot), MCP paths split out
+ *   apis/mcp.json          — MCP + MCP OAuth paths from the system spec
+ *   apis/<brick>.json      — One per microservice brick
+ *   src/generated-apis.ts  — Zudoku apis config for the API Catalog
  */
 import { execSync } from 'node:child_process';
 import {
@@ -26,6 +45,7 @@ import {
 } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EXCLUDED_SERVICES } from './repos.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -33,26 +53,44 @@ const tmpDir = join(projectRoot, '.tmp-repo-sync');
 const apisDir = join(projectRoot, 'apis');
 const generatedDir = join(projectRoot, 'src');
 
-// ─── Helpers ───────────────────────────────────────────────
+// Catalog labels by brick code — spec info.titles are inconsistent
+// ("AI Catalog", "CRM", "EmailSender Catalog", ...), the catalog is not.
+const BRICK_LABELS = {
+  system: 'System Brick',
+  lancelot: 'Lancelot',
+  ai: 'AI',
+  crm: 'CRM',
+  emailsender: 'EmailSender',
+  'job-handler': 'Job Handler',
+  webhook: 'Webhook',
+  mcp: 'MCP',
+};
 
-/**
- * Use tsx to import a TypeScript file and extract an exported value as JSON.
- * Writes a temp .ts extractor, runs it with npx tsx, captures stdout.
- *
- * @param {string} tsFilePath — Absolute path to the .ts file
- * @param {string} exportName — Name of the exported const
- * @returns {object|null} — Parsed JSON or null if extraction failed
- */
+function brickLabel(code, spec) {
+  if (BRICK_LABELS[code]) return BRICK_LABELS[code];
+  const title = spec?.info?.title?.replace(/\s+Catalog$/, '');
+  return title || code;
+}
+
+function readArtifact(path) {
+  if (!existsSync(path)) return null;
+  try {
+    return JSON.parse(readFileSync(path, 'utf-8'));
+  } catch (err) {
+    console.error(`  ERROR: unparseable OpenAPI artifact ${path}: ${err.message}`);
+    return null;
+  }
+}
+
+/** Transitional fallback: import a TS const via tsx and read it as JSON. */
 function extractSpecViaTsx(tsFilePath, exportName) {
-  // Write extractor to project root (not .tmp-repo-sync/) so relative imports work
   const extractorPath = join(projectRoot, '_extract-spec.ts');
-  // Use relative path from project root for the import
   const relativePath = tsFilePath.replace(projectRoot, '.').replace(/\\/g, '/');
-  const helperCode = `import { ${exportName} } from "${relativePath}";
-console.log(JSON.stringify(${exportName}));
-`;
-  writeFileSync(extractorPath, helperCode, 'utf-8');
-
+  writeFileSync(
+    extractorPath,
+    `import { ${exportName} } from "${relativePath}";\nconsole.log(JSON.stringify(${exportName}));\n`,
+    'utf-8',
+  );
   try {
     const stdout = execSync(`npx tsx "${extractorPath}"`, {
       encoding: 'utf-8',
@@ -63,214 +101,185 @@ console.log(JSON.stringify(${exportName}));
     return JSON.parse(stdout.trim());
   } catch (err) {
     const stderr = err.stderr?.toString() || err.message;
-    if (stderr.includes('does not provide an export named')) {
-      console.warn(`  WARNING: "${exportName}" is not exported from ${tsFilePath}`);
-      console.warn('           Add "export" to the const in the source repo.');
-    } else {
-      // Log first 3 lines of stderr for debugging
-      const lines = stderr.split('\n').filter((l) => l.trim()).slice(0, 3);
-      console.warn(`  WARNING: Failed to extract spec from ${tsFilePath}`);
-      lines.forEach((l) => console.warn(`           ${l}`));
-    }
+    console.warn(`  WARNING: legacy extraction failed for ${tsFilePath}`);
+    stderr
+      .split('\n')
+      .filter((l) => l.trim())
+      .slice(0, 3)
+      .forEach((l) => console.warn(`           ${l}`));
     return null;
   } finally {
     rmSync(extractorPath, { force: true });
   }
 }
 
-/**
- * Scan microservices repo for subdirectories with openapi-route.ts files.
- */
-function findMicroserviceSpecs() {
+/** Discover microservice bricks: primebrick-* packages, minus templates. */
+function discoverBricks() {
   const microservicesDir = join(tmpDir, 'microservices');
   if (!existsSync(microservicesDir)) return [];
-
-  const specs = [];
-  const entries = readdirSync(microservicesDir, { withFileTypes: true });
-
-  for (const entry of entries) {
+  const bricks = [];
+  for (const entry of readdirSync(microservicesDir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-
-    const openapiRoutePath = join(microservicesDir, entry.name, 'src', 'server', 'openapi-route.ts');
-    if (!existsSync(openapiRoutePath)) continue;
-
-    specs.push({ serviceCode: entry.name, routePath: openapiRoutePath });
+    if (EXCLUDED_SERVICES.includes(entry.name)) continue;
+    const pkgPath = join(microservicesDir, entry.name, 'package.json');
+    if (!existsSync(pkgPath)) continue;
+    try {
+      const pkg = JSON.parse(readFileSync(pkgPath, 'utf-8'));
+      const name = String(pkg.name || '');
+      if (!name.startsWith('primebrick-') && !name.startsWith('@primebrick/')) continue;
+    } catch {
+      continue;
+    }
+    bricks.push(entry.name);
   }
-
-  return specs;
+  return bricks.sort();
 }
 
-// ─── Main ──────────────────────────────────────────────────
+/** Split MCP / MCP OAuth paths out of the system spec into their own. */
+function splitMcpSpec(spec) {
+  const mcpPaths = {};
+  const systemPaths = {};
+  const mcpSchemaNames = new Set();
+  for (const [path, methods] of Object.entries(spec.paths || {})) {
+    let isMcp = false;
+    for (const op of Object.values(methods)) {
+      if (op.tags?.includes('MCP') || op.tags?.includes('MCP OAuth')) {
+        isMcp = true;
+        for (const holder of [op.requestBody, ...Object.values(op.responses || {})]) {
+          for (const ct of Object.values(holder?.content || {})) {
+            if (ct.schema?.$ref) mcpSchemaNames.add(ct.schema.$ref.split('/').pop());
+          }
+        }
+      }
+    }
+    (isMcp ? mcpPaths : systemPaths)[path] = methods;
+  }
 
-console.log('=== OpenAPI spec extraction started ===');
+  const mcpSchemas = {};
+  for (const name of mcpSchemaNames) {
+    if (spec.components?.schemas?.[name]) mcpSchemas[name] = spec.components.schemas[name];
+  }
+
+  const systemSpec = {
+    ...spec,
+    paths: systemPaths,
+    tags: (spec.tags || []).filter((t) => t.name !== 'MCP' && t.name !== 'MCP OAuth'),
+    components: {
+      ...spec.components,
+      schemas: Object.fromEntries(
+        Object.entries(spec.components?.schemas || {}).filter(
+          ([name]) => !mcpSchemaNames.has(name),
+        ),
+      ),
+    },
+  };
+
+  const mcpSpec = {
+    openapi: spec.openapi,
+    info: {
+      title: 'MCP',
+      version: spec.info?.version || '1.0.0',
+      description:
+        'Model Context Protocol (MCP) server for PrimeBrick. AI clients (Claude, ChatGPT, Cursor, VS Code) connect to the MCP endpoint to access PrimeBrick tools for entity CRUD, discovery, and service management. OAuth 2.1 authentication with RFC 9728, RFC 8414, and RFC 7591 support.',
+    },
+    servers: spec.servers,
+    security: spec.security,
+    tags: [
+      { name: 'MCP', description: 'Model Context Protocol server endpoint for AI client integration' },
+      { name: 'MCP OAuth', description: 'OAuth 2.1 endpoints for MCP server authentication (RFC 9728, RFC 8414, RFC 7591)' },
+    ],
+    paths: mcpPaths,
+    components: {
+      securitySchemes: spec.components?.securitySchemes || {},
+      schemas: mcpSchemas,
+    },
+  };
+
+  return { systemSpec, mcpSpec };
+}
+
+console.log('=== OpenAPI catalog extraction started ===');
 
 if (!existsSync(tmpDir)) {
   console.error('ERROR: .tmp-repo-sync/ not found. Run sync-repo-docs.mjs first.');
-  console.log('=== OpenAPI spec extraction aborted ===');
   process.exit(1);
 }
 
-// Prepare apis/ directory
 rmSync(apisDir, { recursive: true, force: true });
 mkdirSync(apisDir, { recursive: true });
 
 const extractedApis = [];
+const missingArtifacts = [];
 
-// ── 1. Extract BE (system brick) spec ──
-console.log('Extracting BE (system) OpenAPI spec...');
-const beOpenapiPath = join(tmpDir, 'backend', 'src', 'openapi', 'openapi.ts');
-
-if (existsSync(beOpenapiPath)) {
-  const spec = extractSpecViaTsx(beOpenapiPath, 'openapi');
-  if (spec) {
-    // Split MCP endpoints into a separate spec
-    const mcpPaths = {};
-    const systemPaths = {};
-    const mcpSchemaNames = new Set();
-    for (const [path, methods] of Object.entries(spec.paths)) {
-      let isMcp = false;
-      for (const [method, op] of Object.entries(methods)) {
-        if (op.tags && (op.tags.includes('MCP') || op.tags.includes('MCP OAuth'))) {
-          isMcp = true;
-          if (op.requestBody?.content) {
-            for (const ct of Object.values(op.requestBody.content)) {
-              if (ct.schema?.$ref) mcpSchemaNames.add(ct.schema.$ref.split('/').pop());
-            }
-          }
-          if (op.responses) {
-            for (const resp of Object.values(op.responses)) {
-              if (resp.content) {
-                for (const ct of Object.values(resp.content)) {
-                  if (ct.schema?.$ref) mcpSchemaNames.add(ct.schema.$ref.split('/').pop());
-                }
-              }
-            }
-          }
-        }
-      }
-      if (isMcp) {
-        mcpPaths[path] = methods;
-      } else {
-        systemPaths[path] = methods;
-      }
-    }
-
-    // Build MCP-specific schemas
-    const mcpSchemas = {};
-    for (const name of mcpSchemaNames) {
-      if (spec.components?.schemas?.[name]) {
-        mcpSchemas[name] = spec.components.schemas[name];
-      }
-    }
-
-    // Write system.json (without MCP endpoints)
-    spec.paths = systemPaths;
-    spec.tags = (spec.tags || []).filter(t => t.name !== 'MCP' && t.name !== 'MCP OAuth');
-    if (spec.components?.schemas) {
-      for (const name of mcpSchemaNames) {
-        delete spec.components.schemas[name];
-      }
-    }
-    const systemFile = join(apisDir, 'system.json');
-    writeFileSync(systemFile, JSON.stringify(spec, null, 2), 'utf-8');
-    console.log(`  Wrote ${systemFile} (${JSON.stringify(spec).length} bytes)`);
-    extractedApis.push({
-      file: './apis/system.json',
-      path: '/catalog/system',
-      label: spec.info.title,
-      categories: [{ label: 'System Brick', tags: ['Backend', 'Core'] }],
-    });
-
-    // Write mcp.json (MCP endpoints only)
-    const mcpSpec = {
-      openapi: spec.openapi,
-      info: {
-        title: 'MCP Catalog',
-        version: '1.0.0',
-        description: 'Model Context Protocol (MCP) server for Primebrick. AI clients (Claude, ChatGPT, Cursor, VS Code) connect to the MCP endpoint to access Primebrick tools for entity CRUD, discovery, and service management. OAuth 2.1 authentication with RFC 9728, RFC 8414, and RFC 7591 support.'
-      },
-      servers: spec.servers,
-      security: spec.security,
-      tags: [
-        { name: 'MCP', description: 'Model Context Protocol server endpoint for AI client integration' },
-        { name: 'MCP OAuth', description: 'OAuth 2.1 endpoints for MCP server authentication (RFC 9728, RFC 8414, RFC 7591)' }
-      ],
-      paths: mcpPaths,
-      components: {
-        securitySchemes: spec.components?.securitySchemes || {},
-        schemas: mcpSchemas
-      }
-    };
-    const mcpFile = join(apisDir, 'mcp.json');
-    writeFileSync(mcpFile, JSON.stringify(mcpSpec, null, 2), 'utf-8');
-    console.log(`  Wrote ${mcpFile} (${JSON.stringify(mcpSpec).length} bytes)`);
-    extractedApis.push({
-      file: './apis/mcp.json',
-      path: '/catalog/mcp',
-      label: mcpSpec.info.title,
-      categories: [{ label: 'System Brick', tags: ['MCP', 'AI'] }],
-    });
-  }
-} else {
-  console.warn('  WARNING: BE openapi.ts not found at expected path');
-}
-
-// ── 2. Extract microservice specs ──
-console.log('Scanning microservices for OpenAPI specs...');
-const microserviceSpecs = findMicroserviceSpecs();
-
-if (microserviceSpecs.length === 0) {
-  console.warn('  No microservices with openapi-route.ts found');
-}
-
-for (const { serviceCode, routePath } of microserviceSpecs) {
-  console.log(`Extracting spec for microservice: ${serviceCode}...`);
-
-  // Try to import OPENAPI_SPEC (requires export to be added in the source repo)
-  const spec = extractSpecViaTsx(routePath, 'OPENAPI_SPEC');
-  if (spec) {
-    const outFile = join(apisDir, `${serviceCode}.json`);
-    writeFileSync(outFile, JSON.stringify(spec, null, 2), 'utf-8');
-    console.log(`  Wrote ${outFile} (${JSON.stringify(spec).length} bytes)`);
-
-    // Use the spec's info.title as the label (same source as catalog card)
-    const label = spec.info?.title || serviceCode;
-
-    extractedApis.push({
-      file: `./apis/${serviceCode}.json`,
-      path: `/catalog/${serviceCode}`,
-      label,
-      categories: [{ label: 'Microservices', tags: [label, 'Brick'] }],
-    });
-  }
-}
-
-// ── 3. Fallback: write placeholder if nothing was extracted ──
-if (extractedApis.length === 0) {
-  console.warn('WARNING: No specs extracted. Writing placeholder.');
-  const placeholder = {
-    openapi: '3.0.0',
-    info: {
-      title: 'Primebrick API (placeholder)',
-      version: '0.0.0',
-      description: 'No OpenAPI specs could be extracted. Ensure repos are accessible and exports are added.',
-    },
-    paths: {},
-  };
-  writeFileSync(join(apisDir, 'system.json'), JSON.stringify(placeholder, null, 2), 'utf-8');
+function writeSpec(code, spec, categoryLabel) {
+  const outFile = join(apisDir, `${code}.json`);
+  writeFileSync(outFile, JSON.stringify(spec, null, 2), 'utf-8');
+  const label = brickLabel(code, spec);
+  const paths = Object.keys(spec.paths || {}).length;
+  console.log(`  ${label}: apis/${code}.json (${paths} paths)`);
   extractedApis.push({
-    file: './apis/system.json',
-    path: '/catalog/system',
-    label: placeholder.info.title,
-    categories: [{ label: 'System Brick', tags: ['Backend', 'Core'] }],
+    file: `./apis/${code}.json`,
+    path: `/catalog/${code}`,
+    label,
+    categories: [{ label: categoryLabel, tags: [label] }],
   });
 }
 
-// ── 4. Generate src/generated-apis.ts ──
-console.log('Generating src/generated-apis.ts...');
+// ── 1. System brick (Lancelot; deprecated backend repo as fallback) ──
+console.log('System brick (Lancelot)...');
+let systemCode = 'lancelot';
+let systemSpec = readArtifact(
+  join(tmpDir, 'microservices', 'lancelot', 'docs', 'openapi.json'),
+);
+if (!systemSpec) {
+  missingArtifacts.push('lancelot (system brick) — lancelot/docs/openapi.json');
+  systemCode = 'system';
+  systemSpec = readArtifact(join(tmpDir, 'backend', 'docs', 'openapi.json'));
+  if (!systemSpec) {
+    const legacy = join(tmpDir, 'backend', 'src', 'openapi', 'openapi.ts');
+    systemSpec = existsSync(legacy) ? extractSpecViaTsx(legacy, 'openapi') : null;
+  }
+}
 
+if (systemSpec) {
+  const { systemSpec: systemOnly, mcpSpec } = splitMcpSpec(systemSpec);
+  writeSpec(systemCode, systemOnly, 'System Brick');
+  writeSpec('mcp', mcpSpec, 'MCP');
+} else {
+  missingArtifacts.push('lancelot (system brick) — no spec at all');
+}
+
+// ── 2. Microservice bricks ──
+const bricks = discoverBricks();
+console.log(`Discovered bricks: ${bricks.join(', ') || '(none)'}`);
+for (const code of bricks.filter((c) => c !== 'lancelot')) {
+  const artifact = join(tmpDir, 'microservices', code, 'docs', 'openapi.json');
+  const spec = readArtifact(artifact);
+  if (spec) {
+    writeSpec(code, spec, 'Bricks');
+  } else {
+    missingArtifacts.push(`${code} — ${code}/docs/openapi.json`);
+  }
+}
+
+// Catalog order: system first, bricks alphabetical, MCP last.
+const order = (api) =>
+  api.path === '/catalog/system' || api.path === '/catalog/lancelot'
+    ? 0
+    : api.path === '/catalog/mcp'
+      ? 2
+      : 1;
+extractedApis.sort((a, b) => order(a) - order(b) || a.label.localeCompare(b.label));
+
+if (extractedApis.length === 0) {
+  console.error('ERROR: no OpenAPI specs extracted at all. Refusing to build an empty catalog.');
+  process.exit(1);
+}
+
+// ── 3. Generate src/generated-apis.ts ──
 const apisCode = `// AUTO-GENERATED by scripts/fetch-openapi.mjs — DO NOT EDIT MANUALLY.
-// Regenerated on every build via: node scripts/fetch-openapi.mjs
+// Regenerated on every build from the bricks' committed docs/openapi.json
+// artifacts (see scripts/fetch-openapi.mjs for the source-of-truth rules).
 
 import type { ZudokuConfig } from "zudoku";
 
@@ -301,13 +310,20 @@ ${extractedApis
 
 mkdirSync(generatedDir, { recursive: true });
 writeFileSync(join(generatedDir, 'generated-apis.ts'), apisCode, 'utf-8');
-console.log(`  Wrote src/generated-apis.ts (${extractedApis.length} API entries)`);
+console.log(`Wrote src/generated-apis.ts (${extractedApis.length} API entries)`);
 
-// ── 5. Leave .tmp-repo-sync/ for the compliance scanner ──
-// Previously cleaned up here, but the compliance scanner runs after this
-// script and needs the shallow-cloned repos. Cleanup is handled by the
-// CI workflow's final step or by sync-repo-docs.mjs on its next run
-// (it does a fresh clone anyway).
-console.log('Left .tmp-repo-sync/ for downstream scripts (compliance scanner)');
+if (missingArtifacts.length > 0) {
+  console.error('\n================================================================');
+  console.error('ERROR: bricks missing their committed OpenAPI artifact.');
+  console.error('The API catalog is INCOMPLETE until these land upstream:');
+  for (const missing of missingArtifacts) console.error(`  - ${missing}`);
+  console.error('Each brick must emit docs/openapi.json from its route');
+  console.error('declaration (handler.spec) in generate:docs and commit it.');
+  console.error('================================================================\n');
+  if (process.env.REQUIRE_BRICK_SPECS !== '0') {
+    console.error('Failing the build (set REQUIRE_BRICK_SPECS=0 to override).');
+    process.exit(1);
+  }
+}
 
-console.log(`=== OpenAPI spec extraction complete (${extractedApis.length} specs) ===`);
+console.log(`=== OpenAPI catalog extraction complete (${extractedApis.length} specs) ===`);

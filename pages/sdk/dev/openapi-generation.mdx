@@ -15,7 +15,7 @@ by construction.
 |---|---|---|
 | `rpcSpec(routes)` | `RpcRoute[]` — reads each route's `openapi` field | `paths` entries for RPC-style routes |
 | `entityCrudSpec(entity, opts)` | entity code + declared ops | the canonical 8-op CRUD path set (`meta`, `list`, `get`, `create`, `update`, `delete`, `restore`, `audit`) |
-| `buildOpenApiSpec({info, serverUrl, tags, paths})` | merged paths + metadata | the full `{ openapi: "3.0.x", ... }` spec object |
+| `buildOpenApiSpec(\{info, serverUrl, tags, paths\})` | merged paths + metadata | the full `\{ openapi: "3.0.x", ... \}` spec object |
 
 Routes declare their docs inline — `openapi` is a field on `RpcRoute`:
 

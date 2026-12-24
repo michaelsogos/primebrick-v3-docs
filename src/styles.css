@@ -115,3 +115,25 @@ nav [data-slot="input-group"] {
 .dark .bg-primary:hover {
   background-image: linear-gradient(to bottom right, #0ea5e9, #6366f1) !important;
 }
+
+/* Line numbers on every code block.
+   Zudoku only numbers a block when its fence carries the `showLineNumbers`
+   meta — there is no global config switch, and synced pages are authored
+   upstream, so per-fence meta cannot be the mechanism. The native rendering
+   is a CSS counter on Shiki's `.line` spans (counter-reset already ships in
+   Zudoku's stylesheet); this extends that same counter from the opt-in
+   `.line-numbers` container to every `.code-block`, covering MDX snippets
+   and OpenAPI examples alike. Numbers are pseudo-elements: not selectable
+   and never picked up by the copy button. */
+.code-block .shiki.not-inline .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  min-width: 2ch;
+  margin-inline-end: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, currentColor 30%, transparent);
+  user-select: none;
+}

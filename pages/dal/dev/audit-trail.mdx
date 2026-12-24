@@ -15,6 +15,74 @@ This page covers the `@AuditTrailEntity()` side: the generic `AuditLogEntity`,
 the `tableName` override, automatic audit log writing in write ops, and the
 `buildAuditTrailJoins()` helper.
 
+## Why audit works this way — intent and compliance
+
+The audit trail is **operational memory of work**: who did what, when, on which
+record. The GDPR is not its purpose — it is the **constraint** the design is
+built to satisfy, and every seemingly odd choice below exists because of that
+constraint.
+
+### Frozen write-time attribution
+
+The actor columns and audit rows store the actor reference (a user uuid or a
+system writer name). At write time the DAL **also resolves and freezes the
+actor's display name into the row itself** (`changed_by_name`). This is
+deliberate, and it is the single most important design decision in this
+subsystem:
+
+- A person can be **erased** — their profile, credentials and preferences must
+  be deletable — **without erasing the history of the work they performed**.
+  Erasure removes the person, never their operational signature.
+- The frozen name is **minimal** (a display name string, nothing else) and
+  **attribution-only** — it is never joined back to a live identity, so a
+  renamed or deleted profile cannot rewrite history.
+- Reading the audit trail **prefers the frozen snapshot** and falls back to the
+  live profile join only for legacy rows written before the snapshot existed
+  (and for nothing else — a live resolution must never rewrite history).
+
+### The legal basis — why this is defensible
+
+This design is not a loophole; it is the shape the regulation itself suggests:
+
+- **GDPR art. 17(3)(b)(e)** — the right to erasure yields to compliance with
+  legal obligations and to the establishment, exercise or defence of legal
+  claims.
+- **CGUE C-484/24** — the Court confirms that erasure obligations are
+  conditional, not absolute, where other legal purposes persist.
+- Operational attribution inside a work tool is a **legitimate by-product of
+  employment**, not surveillance: the record of who did the work belongs to
+  the organization's operational continuity.
+- **art. 5(2) accountability** — the controller must be able to *demonstrate*
+  compliance; a history that rewrites itself would be worthless as evidence.
+
+**Canonical art. 30 phrasing** — for records of processing activities, cite
+the audit trail as:
+
+> "Operational attribution records: for each business record, the system
+> retains the identity of the user who performed each significant operation
+> (creation, modification, deletion), the timestamp and the field-level
+> changes. The display name is frozen at the time of the operation and is
+> retained for 12 months for purposes of operational continuity, legal
+> defence and compliance demonstration (art. 6(1)(f) legitimate interest;
+> art. 17(3)(b)(e) exceptions to erasure)."
+
+### Retention — bounded by construction
+
+Audit tables are partitioned and **retentioned: 12 months by default, then
+the data is physically dropped** — automatically, by the platform's partition
+maintenance. The duration is declared in entity metadata through the
+`@AuditTrail({ retention })` decorator (default `"12 months"`); changing it
+is a governed schema change, never a hidden database edit. The retention
+applies even to non-partitioned legacy audit tables through a row-level sweep —
+retention never depends on physical shape.
+
+### What erasure means here
+
+When a user exercises the right to erasure (the future GDPR lifecycle system
+orchestrates it): profile, credentials and preferences are deleted — and the
+frozen display name on their past work **survives, by design and by law**.
+What does NOT survive is anything beyond that minimal attribution string.
+
 ## How audit fits together
 
 <Mermaid chart={`sequenceDiagram
@@ -43,7 +111,7 @@ slow audit writer never blocks the main write.
 | Decorator | Marks the entity as… | Effect |
 |-----------|----------------------|--------|
 | `@AuditTrail()` | **having** an audit trail table | Write ops emit field-level deltas via `AuditPort` when injected; enables optimistic locking (version guard) |
-| `@AuditTrailEntity({ changedByColumn })` | **being** an audit trail table | Records the `changed_by` column name so `buildAuditTrailJoins()` can resolve it; the class is a read-only view over an audit table |
+| `@AuditTrailEntity(\{ changedByColumn \})` | **being** an audit trail table | Records the `changed_by` column name so `buildAuditTrailJoins()` can resolve it; the class is a read-only view over an audit table |
 
 A typical setup uses both: a `CustomerEntity` decorated with `@AuditTrail()`
 (the source of truth), and the generic `AuditLogEntity` decorated with
@@ -63,6 +131,7 @@ CREATE TABLE customers_audit (
   action       TEXT        NOT NULL,  -- INSERT | UPDATE | SOFT_DELETE | HARD_DELETE | RESTORE
   changed_at   TIMESTAMPTZ NOT NULL,
   changed_by   TEXT        NOT NULL,  -- actor UUID or "system"
+  changed_by_name TEXT             -- frozen write-time display name (NULL only on pre-snapshot legacy rows)
   version      INTEGER     NOT NULL,
   delta        JSONB
 );
@@ -93,7 +162,7 @@ All audit tables share this column structure:
 | `changed_at` | `timestamptz` | When the change occurred |
 | `changed_by` | `text` | Actor UUID or `"system"` |
 | `version` | `integer` | Entity version at time of change |
-| `delta` | `jsonb` | Field-level `{ old, new }` diff |
+| `delta` | `jsonb` | Field-level `\{ old, new \}` diff |
 <!-- END -->
 
 ```typescript
@@ -172,16 +241,24 @@ table.
 
 ## buildAuditTrailJoins()
 
-`buildAuditTrailJoins(auditEntity, userEntity)` returns `{ joins, projections }`
-that LEFT JOIN the user entity to resolve `changed_by` into `display_name` and
-`idp_code`. It uses `castRightTo: "uuid"` + `castLeftTo: "uuid"` which triggers
-the regex guardrail — rows where `changed_by` is not a UUID (e.g. `"system"`)
-are safely excluded from the join rather than causing a cast error.
+`buildAuditTrailJoins(auditEntity, userEntity, baseTableRef)` returns
+`{ joins, projections }` that LEFT JOIN the user entity to resolve `changed_by`
+into `display_name` and `idp_code`. It uses `castRightTo: "uuid"` +
+`castLeftTo: "uuid"` which triggers the regex guardrail — rows where
+`changed_by` is not a UUID (e.g. `"system"`) are safely excluded from the join
+rather than causing a cast error. `baseTableRef` is the quoted
+`"schema"."table"` ref of the audit table actually queried (callers use the
+`tableName` override) — the `COALESCE` fallback qualifies `changed_by` on the
+right table so non-UUID actors still render.
 
 ```typescript
-import { Repository, AuditLogEntity, buildAuditTrailJoins, Project, Sort, field } from "@primebrick/dal-pg";
+import { Repository, AuditLogEntity, UserProfileRefEntity, buildAuditTrailJoins, Project, Sort, field } from "@primebrick/dal-pg";
 
-const { joins, projections } = buildAuditTrailJoins(AuditLogEntity, UserProfileEntity);
+const { joins, projections } = buildAuditTrailJoins(
+  AuditLogEntity,
+  UserProfileRefEntity,
+  '"public"."customers_audit"',
+);
 
 const rows = await dal.findAll(
   AuditLogEntity,
@@ -208,7 +285,7 @@ logs:
 
 | Operation | Audit action | Delta |
 |-----------|-------------|-------|
-| `add()` | `INSERT` | `{}` → new record |
+| `add()` | `INSERT` | `\{\}` → new record |
 | `upsert()` | `INSERT` (new) or `UPDATE` (conflict) | old record → upserted record |
 | `update()` | `UPDATE` | old record → updated record (forced `updated_at`, `updated_by`) |
 | `delete()` (soft) | `SOFT_DELETE` | old record → deleted record (forced `deleted_at`, `deleted_by`, `updated_at`, `updated_by`) |
@@ -219,6 +296,22 @@ The delta is computed with `calculateDeltaWithForcedFields()` — unchanged audi
 columns (`updated_at`, `updated_by`, `deleted_at`, `deleted_by`) are force-
 included so the audit trail records who performed the change even when no
 business fields changed.
+
+### Secured and write-only columns in deltas
+
+Two column lifecycles constrain what may persist at-rest in a delta:
+
+- **`@FieldSecured` (FLE)** — the delta carries the CIPHERTEXT representation
+  of secured values, never plaintext: the change is evidence, granted viewers
+  with a live key can still read the history, and crypto-shredding erases the
+  whole history simultaneously.
+- **`@Column({ writeMode: "only" })`** — strictly stronger: the delta keeps
+  only the fact-of-change. The column KEY is present with both sides empty
+  (`{}` over the wire), and the values never persist — not even ciphertext:
+  a never-readable column has no legitimate viewer ever, so preserving any
+  representation would be pure risk surface. This applies uniformly to
+  INSERT, UPDATE, HARD_DELETE and CLONE deltas, and it is enforced in the
+  repository audit funnel — never a consumer responsibility.
 
 ```typescript
 import { Repository } from "@primebrick/dal-pg";
