@@ -58,12 +58,14 @@ const KNOWN_SLUGS = REPOS.map((r) => r.slug);
 const SLUG_ALIASES = { be: 'backend', fe: 'frontend', us: 'microservices' };
 const LINK_SLUGS = [...KNOWN_SLUGS, ...Object.keys(SLUG_ALIASES)];
 const canonSlug = (s) => SLUG_ALIASES[s] ?? s;
+// Brick renames: upstream pages still link the old service names.
+const SERVICE_RENAMES = { ai: 'nimue', emailsender: 'herald', 'job-handler': 'chancellor', webhook: 'kay' };
 
 function stripDocExt(rest) {
   return rest.replace(/\.(md|mdx)$/, '').replace(/\/index$/, '');
 }
 
-function rewriteLinkTarget(target, repoSlug) {
+function rewriteLinkTarget(target, repoSlug, service) {
   // Split off anchor/query — never part of path mapping.
   const m = target.match(/^([^#?]*)([#?].*)?$/);
   let path = m[1];
@@ -87,16 +89,32 @@ function rewriteLinkTarget(target, repoSlug) {
     return `/${canonSlug(t[1])}/${t[2]}/${stripDocExt(t[3])}${suffix}`;
   }
 
+  // 4) Brick renames + generated-entity links authored at guide root:
+  //    /microservices/guide/generated/<entity> belongs to the linking
+  //    brick's own generated/ tree.
+  t = path.match(/^\/microservices\/(guide|dev)\/services\/([^/]+)(\/.*)?$/);
+  if (t && SERVICE_RENAMES[t[2]]) {
+    return `/microservices/${t[1]}/services/${SERVICE_RENAMES[t[2]]}${t[3] ?? ''}${suffix}`;
+  }
+  t = path.match(/^\.\.\/([^/]+)(\/.*)?$/);
+  if (t && SERVICE_RENAMES[t[1]]) {
+    return `../${SERVICE_RENAMES[t[1]]}${t[2] ?? ''}${suffix}`;
+  }
+  t = path.match(/^\/microservices\/guide\/generated\/(.+)$/);
+  if (t && service) {
+    return `/microservices/guide/services/${service}/generated/${stripDocExt(t[1])}${suffix}`;
+  }
+
   return target;
 }
 
-function rewriteLinks(content, repoSlug) {
+function rewriteLinks(content, repoSlug, service) {
   // Skip fenced code blocks and inline code spans (odd parts = code).
   const parts = content.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]+`)/g);
   for (let i = 0; i < parts.length; i += 2) {
     parts[i] = parts[i].replace(/\]\(([^)\s]+)\)/g, (match, target) => {
       if (/^(https?:|mailto:|tel:|#)/.test(target)) return match;
-      return `](${rewriteLinkTarget(target, repoSlug)})`;
+      return `](${rewriteLinkTarget(target, repoSlug, service)})`;
     });
   }
   return parts.join('');
@@ -203,7 +221,7 @@ ${content}`;
 
 function processMarkdownFile(srcPath, destPath, repoSlug) {
   let content = readFileSync(srcPath, 'utf-8');
-  content = normalizeMdx(normalizeFrontmatter(rewriteLinks(content, repoSlug)));
+  content = normalizeMdx(normalizeFrontmatter(rewriteLinks(content, repoSlug, destDir.match(/services[/\\]([^/\\]+)/)?.[1])));
   const filename = basename(srcPath, '.md');
   const title = filename
     .split(/[-_]/)
@@ -250,7 +268,7 @@ function copyDirRecursive(srcDir, destDir, repoSlug) {
         if (content.startsWith('---')) {
           content = content.replace(/^(---[\s\S]*?---\s*\n)#\s+.+\r?\n?/, '$1');
         }
-        content = normalizeMdx(normalizeFrontmatter(rewriteLinks(content, repoSlug)));
+        content = normalizeMdx(normalizeFrontmatter(rewriteLinks(content, repoSlug, destDir.match(/services[/\\]([^/\\]+)/)?.[1])));
         mkdirSync(dirname(destPath), { recursive: true });
         writeFileSync(destPath, content, 'utf-8');
       } else {

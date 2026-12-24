@@ -208,7 +208,7 @@ const config: ZudokuConfig = {
         {
           type: "link",
           label: "Entity API & Tool Catalog",
-          to: "/backend/guide/reference/entity-api-catalog",
+          to: "/microservices/guide/services/lancelot/reference/entity-api-catalog",
           icon: "wrench",
         },
         {
@@ -220,7 +220,7 @@ const config: ZudokuConfig = {
         {
           type: "link",
           label: "MCP Developer Guide",
-          to: "/backend/dev/mcp",
+          to: "/microservices/dev/services/lancelot/mcp",
           icon: "code",
         },
       ],
