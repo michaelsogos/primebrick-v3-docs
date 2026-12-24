@@ -143,9 +143,9 @@ flowchart TD
 `} />
 
 - **Where roles are created:** in the *Roles* administration screen — see
-  [Roles](/microservices/guide/generated/roles) for the step-by-step procedure.
+  [Roles](/microservices/guide/services/lancelot/generated/roles) for the step-by-step procedure.
 - **Where assignments happen:** on the user's profile — see
-  [Users](/microservices/guide/generated/users).
+  [Users](/microservices/guide/services/lancelot/generated/users).
 - **Where permissions come from:** they are part of the product itself.
   Each area of the application declares what can be done there (view,
   create, edit, delete, restore, audit…). Administrators compose them
@@ -156,12 +156,12 @@ flowchart TD
 1. Open the **Roles** page and create or edit a role mapping: pick the
    **IDP Role**, the **Organization**, a **Label** and the **Permissions**
    patterns to grant (e.g. `customer.*`, `customer.read.single`). See
-   [Create a role](/microservices/guide/generated/roles-create) and
-   [Edit a role](/microservices/guide/generated/roles-edit).
+   [Create a role](/microservices/guide/services/lancelot/generated/roles-create) and
+   [Edit a role](/microservices/guide/services/lancelot/generated/roles-edit).
 2. Open the user from **Users** and, in the edit form, select the role in
    **Application Roles** — administrator roles show a
    **System Administrator** badge next to their name. See
-   [Edit a user](/microservices/guide/generated/users-edit).
+   [Edit a user](/microservices/guide/services/lancelot/generated/users-edit).
 3. Click **Save** — the user now holds the union of all permissions
    granted by the assigned roles.
 
@@ -195,7 +195,7 @@ receive task-oriented roles instead.
 
 ## Where to go next
 
-- [Roles](/microservices/guide/generated/roles) — create, edit and delete roles
-- [Users](/microservices/guide/generated/users) — assign roles to a person
-- [Organizations](/microservices/guide/generated/organizations) — roles can be
+- [Roles](/microservices/guide/services/lancelot/generated/roles) — create, edit and delete roles
+- [Users](/microservices/guide/services/lancelot/generated/users) — assign roles to a person
+- [Organizations](/microservices/guide/services/lancelot/generated/organizations) — roles can be
   scoped per organisation
