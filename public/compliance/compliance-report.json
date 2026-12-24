@@ -1,54 +1,53 @@
 {
-  "scanDate": "2026-12-24T13:44:36.941Z",
+  "scanDate": "2026-12-24T17:37:59.124Z",
   "scannerVersion": "1.0.0",
   "reposScanned": [
-    "backend",
     "frontend",
     "microservices",
     "dal",
     "sdk"
   ],
-  "overallScore": 94.1,
+  "overallScore": 79.4,
   "frameworkScores": {
     "ISO 27001": {
       "totalControls": 17,
-      "compliant": 16,
-      "partiallyCompliant": 0,
-      "notFound": 0,
+      "compliant": 13,
+      "partiallyCompliant": 1,
+      "notFound": 2,
       "nonCompliant": 1,
-      "score": 94.1
+      "score": 79.4
     },
     "NIS2": {
       "totalControls": 14,
-      "compliant": 13,
-      "partiallyCompliant": 0,
-      "notFound": 0,
+      "compliant": 11,
+      "partiallyCompliant": 1,
+      "notFound": 1,
       "nonCompliant": 1,
-      "score": 92.9
+      "score": 82.1
     },
     "GDPR": {
       "totalControls": 10,
-      "compliant": 10,
-      "partiallyCompliant": 0,
+      "compliant": 9,
+      "partiallyCompliant": 1,
       "notFound": 0,
       "nonCompliant": 0,
-      "score": 100
+      "score": 95
     },
     "CCPA": {
       "totalControls": 6,
-      "compliant": 6,
-      "partiallyCompliant": 0,
+      "compliant": 5,
+      "partiallyCompliant": 1,
       "notFound": 0,
       "nonCompliant": 0,
-      "score": 100
+      "score": 91.7
     },
     "OWASP": {
       "totalControls": 7,
-      "compliant": 6,
+      "compliant": 4,
       "partiallyCompliant": 0,
-      "notFound": 0,
+      "notFound": 2,
       "nonCompliant": 1,
-      "score": 85.7
+      "score": 57.1
     }
   },
   "controls": [
@@ -64,133 +63,132 @@
         "CCPA": "§1798.150(a)(1)"
       },
       "status": "compliant",
-      "evidenceCount": 990,
+      "evidenceCount": 306,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
-        "frontend",
-        "microservices"
+        "microservices",
+        "frontend"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/collaboration.router.test.ts",
-          "line": 10,
-          "snippet": "PERMISSION_DECLARED_TEST: Symbol.for(\"primebrick.permission_declared\"),"
+          "repo": "frontend",
+          "file": "src/e2e/access-filtering.spec.ts",
+          "line": 15,
+          "snippet": "* illegal, `is_admin` inherits nothing (administrators role carries the"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/collaboration.router.test.ts",
-          "line": 30,
-          "snippet": "vi.mock(\"../../../modules/auth/rbac.middleware.js\", () => ({"
+          "repo": "frontend",
+          "file": "src/e2e/access-filtering.spec.ts",
+          "line": 180,
+          "snippet": "// inherited by is_admin; the grants are explicit rows."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/collaboration.router.test.ts",
-          "line": 31,
-          "snippet": "PERMISSION_DECLARED: mocks.PERMISSION_DECLARED_TEST,"
+          "repo": "frontend",
+          "file": "src/e2e/agentic-assistant.spec.ts",
+          "line": 15,
+          "snippet": "* the axes that hurt real users: RBAC grants, denial honesty, regressions"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/collaboration.router.test.ts",
+          "repo": "frontend",
+          "file": "src/e2e/agentic-assistant.spec.ts",
+          "line": 126,
+          "snippet": "test.describe(\"agentic assistant — RBAC access axis\", () => {"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-conversations-ownership.spec.ts",
           "line": 34,
-          "snippet": "req.user = { id: \"user-1\", name: \"U\", permissions: new Set([\"*\"]) };"
+          "snippet": "* role permissions on purpose — protection must come from ownership alone,"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/collaboration.router.test.ts",
-          "line": 37,
-          "snippet": "h[mocks.PERMISSION_DECLARED_TEST] = true;"
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
+          "line": 85,
+          "snippet": "prompt: \"come funzionano i permessi e la RBAC?\","
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
+          "line": 86,
+          "snippet": "expected: \"Wildcard-based RBAC permission system with roles and admin bypass\","
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
+          "line": 88,
+          "snippet": "expected_sources: [[\"rbac\", \"authentication\", \"generated/roles\"]],"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/harness.ts",
-          "line": 6,
-          "snippet": "* Express routing, mocked domain dependencies (services, rbac, pool)."
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
+          "line": 95,
+          "snippet": "expected_sources: [[\"generated/users\", \"generated/roles\", \"rbac\", \"generated/entity-field-reference\"]],"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 6,
-          "snippet": "* of the service result (RBAC denial → 403, unknown tool → 404)."
+          "repo": "frontend",
+          "file": "src/e2e/ai-translation-powered.spec.ts",
+          "line": 217,
+          "snippet": "// permission store — both resolve client-side and can lag well past"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 11,
-          "snippet": "PERMISSION_DECLARED_TEST: Symbol.for(\"primebrick.permission_declared\"),"
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-anonymize.spec.ts",
+          "line": 8,
+          "snippet": "*   TRISTATE RENDERING (permission-free, uniform across table/form surfaces):"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 26,
-          "snippet": "vi.mock(\"../../../modules/auth/rbac.middleware.js\", () => ({"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 27,
-          "snippet": "PERMISSION_DECLARED: mocks.PERMISSION_DECLARED_TEST,"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 30,
-          "snippet": "req.user = { id: \"user-1\", permissions: new Set([\"*\"]), isAdmin: true };"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 34,
-          "snippet": "h[mocks.PERMISSION_DECLARED_TEST] = { declared: [\"test.perm\"] };"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 115,
-          "snippet": "it(\"RBAC denial from the tool → status passthrough (403)\", async () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 116,
-          "snippet": "mocks.service.call.mockResolvedValue({ ok: false, error: \"Permission denied\", status: 403 });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 125,
-          "snippet": "expect(body.error).toBe(\"Permission denied\");"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/role-mappings.router.test.ts",
-          "line": 10,
-          "snippet": "PERMISSION_DECLARED_TEST: Symbol.for(\"primebrick.permission_declared\"),"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/role-mappings.router.test.ts",
-          "line": 31,
-          "snippet": "vi.mock(\"../../../modules/auth/rbac.middleware.js\", () => ({"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/role-mappings.router.test.ts",
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-anonymize.spec.ts",
           "line": 32,
-          "snippet": "PERMISSION_DECLARED: mocks.PERMISSION_DECLARED_TEST,"
+          "snippet": "*       not permission, for every viewer"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-anonymize.spec.ts",
+          "line": 65,
+          "snippet": "/** The operator holds the CRM admin surface + the anonymize permission + the"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-anonymize.spec.ts",
+          "line": 245,
+          "snippet": "\"email renders the ERASED shield for the granted operator — physics, not permission\","
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-anonymize.spec.ts",
+          "line": 278,
+          "snippet": "\"detail: the email widget renders the erased shield — physics, not a permission gap\","
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-fieldsecurity-audit.spec.ts",
+          "line": 17,
+          "snippet": "*     → values absent for anyone — physics, not permission. NOT exercised"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-fieldsecurity-audit.spec.ts",
+          "line": 27,
+          "snippet": "* permission decides\"): `customer.export` is the entity-level ACTION grant;"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-fieldsecurity-audit.spec.ts",
+          "line": 164,
+          "snippet": "// Deterministic permission state regardless of serial ordering accidents."
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-fieldsecurity-audit.spec.ts",
+          "line": 276,
+          "snippet": "expect(csvNoLeaf.status(), \"the action permission alone already entitles the export file\").toBe(200);"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-fieldsecurity.spec.ts",
+          "line": 11,
+          "snippet": "* The FE render rule is deterministic and permission-free — it never"
         }
       ],
       "violations": []
@@ -207,133 +205,133 @@
         "CCPA": "§1798.150(a)(1)"
       },
       "status": "compliant",
-      "evidenceCount": 1310,
+      "evidenceCount": 705,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
+        "microservices",
         "frontend",
         "sdk"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 18,
-          "snippet": "*  4. WEBAUTHN begin uniformity — unknown user and existing-no-passkey user"
+          "repo": "frontend",
+          "file": "src/e2e/agentic-assistant-brain-entities.spec.ts",
+          "line": 60,
+          "snippet": "// handshake, real login with MFA — is legitimately slower than that box"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 20,
-          "snippet": "*     indistinguishable from a real passkey user's: 200 + options.publicKey"
+          "repo": "frontend",
+          "file": "src/e2e/agentic-assistant-sessions.spec.ts",
+          "line": 5,
+          "snippet": "import { installVirtualAuthenticator } from \"./helpers/webauthn\";"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
+          "repo": "frontend",
+          "file": "src/e2e/agentic-assistant-tools.spec.ts",
+          "line": 5,
+          "snippet": "import { installVirtualAuthenticator } from \"./helpers/webauthn\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/agentic-assistant-wire.spec.ts",
+          "line": 5,
+          "snippet": "import { installVirtualAuthenticator } from \"./helpers/webauthn\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/agentic-assistant-wire.spec.ts",
+          "line": 176,
+          "snippet": "// Dev posture truth (2026-12-17): passkey_required=true — the auth-method"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/agentic-assistant-wire.spec.ts",
+          "line": 177,
+          "snippet": "// enforcer is mandatory (no dismiss) and covers every page until a passkey"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/agentic-assistant-wire.spec.ts",
+          "line": 184,
+          "snippet": "// The default 30s test budget cannot contain this journey: passkey"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-action-cta.spec.ts",
+          "line": 68,
+          "snippet": "log(\"MFA enforcer dismissed\");"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
+          "line": 27,
+          "snippet": "* E2E test-actor login. Test actor MFA factors are deleted via DB in"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
+          "line": 462,
+          "snippet": "// MFA-enforcer prompt (\"Proteggi il tuo account\") blocks the topbar —"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
           "line": 469,
-          "snippet": "// ─── 5. webauthn uniformity ─────────────────────────────────────────────────"
+          "snippet": "log(\"MFA enforcer dismissed\");"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 471,
-          "snippet": "describe(\"webauthn signin/begin uniformity (live)\", () => {"
+          "repo": "frontend",
+          "file": "src/e2e/ai-json-schema-quality.spec.ts",
+          "line": 28,
+          "snippet": "*   E2E test-actor (e2e_test_admin) login. Same convention as auth-mfa.spec.ts: test actor MFA"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 472,
-          "snippet": "it(\"unknown user and existing-no-passkey user both receive well-formed fake publicKey options\", async () => {"
+          "repo": "frontend",
+          "file": "src/e2e/ai-json-schema-quality.spec.ts",
+          "line": 30,
+          "snippet": "*   stall on an MFA challenge."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 475,
-          "snippet": "const ghost = await post(\"/api/v1/auth/webauthn/signin/begin\", {"
+          "repo": "frontend",
+          "file": "src/e2e/ai-json-schema-quality.spec.ts",
+          "line": 336,
+          "snippet": "// Same convention as auth-mfa.spec.ts: strip test actor MFA factors via DB so"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 480,
-          "snippet": "const noPasskey = await post(\"/api/v1/auth/webauthn/signin/begin\", {"
+          "repo": "frontend",
+          "file": "src/e2e/ai-json-schema-quality.spec.ts",
+          "line": 431,
+          "snippet": "// MFA-enforcer prompt (\"Proteggi il tuo account\") can survive the DB"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 495,
-          "snippet": "if (!pk) throw new Error(\"publicKey missing in passkey options response\");"
+          "repo": "frontend",
+          "file": "src/e2e/ai-json-schema-quality.spec.ts",
+          "line": 441,
+          "snippet": "log(\"MFA enforcer dismissed\");"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 6,
-          "snippet": "* Routes under migration (7): login, refresh, logout, webauthn signin/begin,"
+          "repo": "frontend",
+          "file": "src/e2e/ai-regex-quality.spec.ts",
+          "line": 33,
+          "snippet": "*   E2E test-actor (e2e_test_admin) login. Test actor MFA factors are deleted via DB in beforeAll so"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 7,
-          "snippet": "* webauthn signin/finish, mfa/verify, mfa/challenge/refresh."
+          "repo": "frontend",
+          "file": "src/e2e/ai-regex-quality.spec.ts",
+          "line": 34,
+          "snippet": "*   the password login cannot stall on an MFA challenge."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 24,
-          "snippet": "*  6. mfa/verify challenge-bound keying — structurally valid fake JWTs sharing"
+          "repo": "frontend",
+          "file": "src/e2e/ai-regex-quality.spec.ts",
+          "line": 432,
+          "snippet": "// MFA-enforcer prompt (\"Proteggi il tuo account\") can survive the DB"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 81,
-          "snippet": "{ key: \"webauthn_begin_unknown_user\", method: \"POST\", path: \"/api/v1/auth/webauthn/signin/begin\", body: { username: fake"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 82,
-          "snippet": "{ key: \"webauthn_finish_garbage\", method: \"POST\", path: \"/api/v1/auth/webauthn/signin/finish\", body: { nonce: \"garbage-n"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 83,
-          "snippet": "{ key: \"mfa_verify_garbage\", method: \"POST\", path: \"/api/v1/auth/mfa/verify\", body: { mfa_challenge_token: \"garbage\", fa"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 84,
-          "snippet": "{ key: \"mfa_challenge_refresh_garbage\", method: \"POST\", path: \"/api/v1/auth/mfa/challenge/refresh\", body: { mfa_challeng"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 302,
-          "snippet": "// ─── Contract 6 — mfa/verify challenge-bound keying ─────────────────────────"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 304,
-          "snippet": "describe.skipIf(CAPTURE)(\"contract 6 — mfa/verify account keying\", () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 308,
-          "snippet": "const subject = `s3spec-mfa-${RUN}`;"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 316,
-          "snippet": "const res = await fetch(`${BASE_URL}/api/v1/auth/mfa/verify`, {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 328,
-          "snippet": "const other = await fetch(`${BASE_URL}/api/v1/auth/mfa/verify`, {"
+          "repo": "frontend",
+          "file": "src/e2e/ai-regex-quality.spec.ts",
+          "line": 442,
+          "snippet": "log(\"MFA enforcer dismissed\");"
         }
       ],
       "violations": []
@@ -350,132 +348,132 @@
         "CCPA": "§1798.130(a)(5)(A)"
       },
       "status": "compliant",
-      "evidenceCount": 181,
+      "evidenceCount": 115,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
+        "microservices",
         "dal"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
+          "repo": "dal",
+          "file": "src/audit/audit-log-entity.ts",
+          "line": 11,
+          "snippet": "* AuditLogEntity — generic audit trail entity."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
+          "repo": "dal",
+          "file": "src/audit/audit-log-entity.ts",
+          "line": 33,
+          "snippet": "* This entity has NO @AuditTrail() → add() does not write audit-of-audit."
         },
         {
-          "repo": "backend",
-          "file": "src/db/__tests__/user-locked-seeds.integration.test.ts",
-          "line": 106,
-          "snippet": "it(\"retires the audit twin of the mistaken SQL-seeded config entry\", () => {"
+          "repo": "dal",
+          "file": "src/audit/audit-log-entity.ts",
+          "line": 37,
+          "snippet": "*   repo.add(AuditLogEntity, { entity_uuid, action, ... }, { tableName: \"customers_audit\" })"
         },
         {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
+          "repo": "dal",
+          "file": "src/audit/audit-log-entity.ts",
+          "line": 38,
+          "snippet": "*   repo.findByPage(AuditLogEntity, projections, { tableName: \"organizations_audit\", filters, ... })"
+        },
+        {
+          "repo": "dal",
+          "file": "src/audit/audit-log-entity.ts",
+          "line": 40,
+          "snippet": "@Entity(\"audit_log\")"
+        },
+        {
+          "repo": "dal",
+          "file": "src/audit/audit-log-entity.ts",
+          "line": 42,
+          "snippet": "export class AuditLogEntity {"
+        },
+        {
+          "repo": "dal",
+          "file": "src/audit/auditable-joins.ts",
+          "line": 167,
+          "snippet": "* Build LEFT JOIN + projections for audit trail entities (AuditLogEntity)."
+        },
+        {
+          "repo": "dal",
+          "file": "src/audit/auditable-joins.ts",
+          "line": 179,
+          "snippet": "* @param auditEntity - The audit trail entity class (e.g., AuditLogEntity)"
+        },
+        {
+          "repo": "dal",
+          "file": "src/audit/auditable-joins.ts",
+          "line": 187,
+          "snippet": "auditEntity: EntityClass,"
+        },
+        {
+          "repo": "dal",
+          "file": "src/audit/auditable-joins.ts",
+          "line": 191,
+          "snippet": "const meta = getEntityPersistenceMeta(auditEntity);"
+        },
+        {
+          "repo": "dal",
+          "file": "src/audit/auditable-joins.ts",
+          "line": 208,
+          "snippet": "field(auditEntity, changedByCol as any),"
+        },
+        {
+          "repo": "dal",
+          "file": "src/audit/delta-calculator.ts",
           "line": 2,
-          "snippet": "import { AuditLogEntity, Project, Filter, Sort, field, buildAuditTrailJoins, enrichAuditDeltaRefs, type EntityClass, typ"
+          "snippet": "* Delta calculator — computes field-level old/new diffs for audit trail."
         },
         {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
+          "repo": "dal",
+          "file": "src/audit/delta-calculator.ts",
+          "line": 5,
+          "snippet": "* produce the `delta` object passed to `AuditPort.writeAudit()`."
+        },
+        {
+          "repo": "dal",
+          "file": "src/audit/delta-calculator.ts",
           "line": 50,
-          "snippet": "Project.field(field(AuditLogEntity, \"uuid\")),"
+          "snippet": "const delta = calculateDelta(oldEntity, newEntity);"
         },
         {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 51,
-          "snippet": "Project.field(field(AuditLogEntity, \"entity_uuid\")),"
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 643,
+          "snippet": "* Injects `tableAuditPort()` when the entity carries `@AuditTrail()`"
         },
         {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 52,
-          "snippet": "Project.field(field(AuditLogEntity, \"action\")),"
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 646,
+          "snippet": "* Entities with auditable columns but no `@AuditTrail()` keep"
         },
         {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 53,
-          "snippet": "Project.field(field(AuditLogEntity, \"changed_at\")),"
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 799,
+          "snippet": "*   `{table}_audit` parents for `@AuditTrail` entities, `@Retention`"
         },
         {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 54,
-          "snippet": "Project.field(field(AuditLogEntity, \"changed_by\")),"
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 864,
+          "snippet": "* gate (`needsPartitionMaintenance`: any `@Partition` / `@AuditTrail` /"
         },
         {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 55,
-          "snippet": "Project.field(field(AuditLogEntity, \"version\")),"
+          "repo": "dal",
+          "file": "src/dal/partition-maintenance.ts",
+          "line": 75,
+          "snippet": "* - `{table}_audit` parents synthesized from `@AuditTrail()` entities —"
         },
         {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 56,
-          "snippet": "Project.field(field(AuditLogEntity, \"delta\")),"
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 62,
-          "snippet": "return buildAuditTrailJoins(AuditLogEntity, UserProfileEntity, tableName);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 67,
-          "snippet": "* Uses AuditLogEntity + tableName override + buildAuditTrailJoins."
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 72,
-          "snippet": "const countResult = await repo.find<AuditLogEntity, { total: bigint }>("
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 73,
-          "snippet": "AuditLogEntity,"
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 77,
-          "snippet": "filters: [Filter.fieldValue(field(AuditLogEntity, \"entity_uuid\"), \"=\", opts.entityUuid)],"
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 84,
-          "snippet": "const page = await repo.findByPage<AuditLogEntity>("
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 85,
-          "snippet": "AuditLogEntity,"
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 92,
-          "snippet": "filters: [Filter.fieldValue(field(AuditLogEntity, \"entity_uuid\"), \"=\", opts.entityUuid)],"
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 94,
-          "snippet": "Sort.by(field(AuditLogEntity, \"changed_at\"), \"DESC\"),"
+          "repo": "dal",
+          "file": "src/dal/partition-maintenance.ts",
+          "line": 89,
+          "snippet": "* parent, an `@AuditTrail()` entity (its `{table}_audit` is a maintained"
         }
       ],
       "violations": []
@@ -491,57 +489,15 @@
         "GDPR": "Art. 5(1)(c), Art. 32",
         "CCPA": "§1798.150(a)(1)"
       },
-      "status": "compliant",
-      "evidenceCount": 8,
+      "status": "partially-compliant",
+      "evidenceCount": 1,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
+        "microservices",
         "dal",
         "sdk"
       ],
       "evidence": [
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 207,
-          "snippet": "WHERE key IN ('idp_endpoint','idp_client_id','idp_client_secret','idp_organization','redis_url')`,"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 91,
-          "snippet": "WHERE key IN ('idp_endpoint', 'idp_client_id', 'idp_client_secret', 'idp_organization')`,"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-success-path.spec.ts",
-          "line": 78,
-          "snippet": "WHERE key IN ('idp_endpoint', 'idp_client_id', 'idp_client_secret', 'idp_organization')`,"
-        },
-        {
-          "repo": "backend",
-          "file": "src/modules/auth/__tests__/boundary-integration.test.ts",
-          "line": 53,
-          "snippet": "WHERE key IN ('idp_endpoint', 'idp_client_id', 'idp_client_secret', 'idp_organization')`,"
-        },
-        {
-          "repo": "backend",
-          "file": "src/modules/auth/organization_entity.ts",
-          "line": 71,
-          "snippet": "`(SELECT count(*)::int FROM public.user_profiles u WHERE u.idp_org = {self}.idp_code AND u.deleted_at IS NULL AND u.susp"
-        },
         {
           "repo": "sdk",
           "file": "src/auth/session-context.ts",
@@ -562,132 +518,132 @@
         "NIS2": "Art. 21(2)(c)"
       },
       "status": "compliant",
-      "evidenceCount": 211,
+      "evidenceCount": 118,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
+        "microservices",
         "dal"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
+          "repo": "dal",
+          "file": "src/audit/audit-log-entity.ts",
           "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
+          "snippet": "*   action      text    (INSERT, UPDATE, SOFT_DELETE, HARD_DELETE, RESTORE)"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
+          "repo": "dal",
+          "file": "src/builtin/sequence-decl.ts",
+          "line": 164,
+          "snippet": "// Soft-delete reads as \"disable\" on sequences — same semantics as"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 117,
-          "snippet": "isDeleted: false,"
+          "repo": "dal",
+          "file": "src/builtin/sequence-decl.ts",
+          "line": 167,
+          "snippet": "// soft-delete/restore."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-success-path.spec.ts",
-          "line": 105,
-          "snippet": "isDeleted: false,"
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 745,
+          "snippet": "* schema-domain guarded). For auditable tables prefer soft-delete; TRUNCATE"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/role-mappings.router.test.ts",
-          "line": 3,
-          "snippet": "* the hard-delete-only entity. Verifies the purge contract: soft DELETE"
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 818,
+          "snippet": "* owns now), phase B soft-deletes rows whose `switch_at` passed."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/role-mappings.router.test.ts",
-          "line": 82,
-          "snippet": "it(\"DELETE /:uuid → 404 (no soft-delete route)\", async () => {"
+          "repo": "dal",
+          "file": "src/dal/deferred-transaction.ts",
+          "line": 521,
+          "snippet": "/** Buffer a soft-delete — see `Repository.delete`. `options.audit` is rejected. */"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/config-entries.router.ts",
-          "line": 13,
-          "snippet": "*   DELETE /api/v1/entities/config_entry/:uuid             → soft-delete (reserved rejected, step-up MFA)"
+          "repo": "dal",
+          "file": "src/dal/partition-maintenance.ts",
+          "line": 118,
+          "snippet": "`SELECT value FROM ${quoteIdent(configSchema)}.config_entries WHERE key = $1 AND deleted_at IS NULL LIMIT 1`,"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/config-entries.router.ts",
-          "line": 14,
-          "snippet": "*   POST   /api/v1/entities/config_entry/bulk-delete       → bulk soft-delete (reserved rejected, step-up MFA)"
+          "repo": "dal",
+          "file": "src/entities/config-entity-base.ts",
+          "line": 28,
+          "snippet": "* Plus standard audit columns (created_at/by, updated_at/by, version, deleted_at/by)."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/config-entries.router.ts",
-          "line": 15,
-          "snippet": "*   POST   /api/v1/entities/config_entry/:uuid/restore     → restore soft-deleted row"
+          "repo": "dal",
+          "file": "src/entities/entity-base.ts",
+          "line": 20,
+          "snippet": "*   - both (soft delete):        `class Customer extends Deletable(Auditable(EntityBase))`"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/config-entries.router.ts",
-          "line": 205,
-          "snippet": "const softDelete: RequestHandler = asyncHandler(async (req, res) => {"
+          "repo": "dal",
+          "file": "src/entities/entity-base.ts",
+          "line": 40,
+          "snippet": "* (optimistic-lock column). Does NOT add soft-delete — compose `Deletable`"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/config-entries.router.ts",
-          "line": 209,
-          "snippet": "const row = await service.softDelete(uuid, version, requireUserUuid(req));"
+          "repo": "dal",
+          "file": "src/entities/entity-base.ts",
+          "line": 65,
+          "snippet": "/** Adds deleted_at / deleted_by — soft-delete markers. */"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/config-entries.router.ts",
-          "line": 278,
-          "snippet": "handler: softDelete,"
+          "repo": "dal",
+          "file": "src/entities/entity-base.ts",
+          "line": 68,
+          "snippet": "@DeletableField(DeletableFieldType.DELETED_AT)"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/role-mappings.router.ts",
-          "line": 129,
-          "snippet": "// (same optimistic-concurrency contract as soft-delete entities; the FE"
+          "repo": "dal",
+          "file": "src/entities/entity-base.ts",
+          "line": 69,
+          "snippet": "deleted_at?: Date;"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/users.router.ts",
-          "line": 7,
-          "snippet": "*   DELETE /api/v1/auth/users/:uuid?version=N        → soft-delete user (Casdoor disable FIRST — critical)"
+          "repo": "dal",
+          "file": "src/entities/sequence-entity.ts",
+          "line": 47,
+          "snippet": "where: \"deleted_at IS NULL\","
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/translations.router.ts",
-          "line": 196,
-          "snippet": "await service.softDelete(writeModule(req), req.params.uuid as string);"
+          "repo": "dal",
+          "file": "src/entities/sequence-entity.ts",
+          "line": 138,
+          "snippet": "*  soft-deletes the row here. Recomputed on `revive_grace` edits. */"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/service-lifecycle-subscriber.ts",
-          "line": 476,
-          "snippet": "// Re-registration after a soft-delete: restore the tombstone row —"
+          "repo": "dal",
+          "file": "src/entities/translation-entity-base.ts",
+          "line": 40,
+          "snippet": "* Composite unique: (key, language) — non-partial index: a soft-deleted row"
         },
         {
-          "repo": "backend",
-          "file": "src/db/__tests__/user-locked-seeds.integration.test.ts",
-          "line": 53,
-          "snippet": "created_by, updated_by, version, deleted_at"
+          "repo": "dal",
+          "file": "src/entities/translation-entity-base.ts",
+          "line": 44,
+          "snippet": "* Plus standard audit columns (created_at/by, updated_at/by, version, deleted_at/by)."
         },
         {
-          "repo": "backend",
-          "file": "src/db/__tests__/user-locked-seeds.integration.test.ts",
-          "line": 70,
-          "snippet": "`SELECT key, language, value, created_by, updated_by, version, deleted_at"
+          "repo": "dal",
+          "file": "src/entities/translation-entity-base.ts",
+          "line": 67,
+          "snippet": "@Index({ where: \"deleted_at IS NULL\" })"
         },
         {
-          "repo": "backend",
-          "file": "src/db/__tests__/user-locked-seeds.integration.test.ts",
-          "line": 78,
-          "snippet": "`SELECT key, language, value, created_by, updated_by, version, deleted_at"
+          "repo": "dal",
+          "file": "src/entity/domain-service.ts",
+          "line": 200,
+          "snippet": "restore(uuid: string, version: bigint, reasons?: Record<string, string>): Promise<TEntity> {"
         },
         {
-          "repo": "backend",
-          "file": "src/db/__tests__/user-locked-seeds.integration.test.ts",
-          "line": 120,
-          "snippet": "deleted_at: null,"
+          "repo": "dal",
+          "file": "src/entity/entity-service.ts",
+          "line": 289,
+          "snippet": "*  reaches soft-deleted rows; `displayJoins:false` skips the display-name"
         }
       ],
       "violations": []
@@ -704,134 +660,133 @@
         "OWASP": "A03:2021 — Injection"
       },
       "status": "compliant",
-      "evidenceCount": 154,
+      "evidenceCount": 51,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
         "microservices",
         "sdk",
         "dal"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 155,
-          "snippet": "return JSON.parse(readFileSync(FIXTURE_PATH, \"utf-8\")) as GoldenFixture;"
+          "repo": "sdk",
+          "file": "src/config/config-validator.ts",
+          "line": 8,
+          "snippet": "* The FE has its own JSON-to-Zod builder that reads the same `type_config.validation`"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 359,
-          "snippet": "const body = JSON.parse(await res.text()) as Record<string, unknown>;"
+          "repo": "sdk",
+          "file": "src/config/config-validator.ts",
+          "line": 70,
+          "snippet": "* Used by both SDK (validateType for `email` type) and FE (Zod refine)."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 360,
-          "snippet": "expect(body.type).toBe(\"https://primebrick.io/errors/VALIDATION_ERROR\");"
+          "repo": "sdk",
+          "file": "src/config/iconfig-entity.ts",
+          "line": 103,
+          "snippet": "* the `validation` key. This is the shared schema used by SDK consumers (BE,"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 361,
-          "snippet": "expect(body.title).toBe(\"Validation Error\");"
+          "repo": "sdk",
+          "file": "src/config/iconfig-entity.ts",
+          "line": 104,
+          "snippet": "* microservices) and the FE JSON-to-Zod builder."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 363,
-          "snippet": "expect(body.internal_code).toBe(\"VALIDATION_ERROR\");"
+          "repo": "sdk",
+          "file": "src/docs-gen/__tests__/emit-openapi-artifact.test.ts",
+          "line": 36,
+          "snippet": "expect(JSON.parse(readFileSync(artifact, \"utf-8\"))).toEqual(SPEC);"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 400,
-          "snippet": "const problem = JSON.parse(await res.text());"
+          "repo": "sdk",
+          "file": "src/docs-gen/__tests__/extract-svelte.test.ts",
+          "line": 33,
+          "snippet": "import { z } from 'zod';"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 11,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"https://primebrick.io/errors/VALIDATION_ERROR\\\",\\\"title\\\":\\\"Validation Error\\\",\\\"status\\\":400,\\\"det"
+          "repo": "sdk",
+          "file": "src/docs-gen/__tests__/extract-svelte.test.ts",
+          "line": 98,
+          "snippet": "it(\"extracts host facts: zod fields, endpoints, navigations, entity decl, i18n\", async () => {"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 6,
-          "snippet": "\"body\": \"{\\\"policy\\\":\\\"letter_number_special\\\",\\\"errorLabelKey\\\":\\\"app.common.validation.password_policy_letter_number_s"
+          "repo": "sdk",
+          "file": "src/docs-gen/__tests__/extract-svelte.test.ts",
+          "line": 106,
+          "snippet": "// zod schema wins over $state guesses (parity with legacy extractor)"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
+          "repo": "sdk",
+          "file": "src/docs-gen/__tests__/render.test.ts",
+          "line": 9,
+          "snippet": "// A synthetic job_rule-shaped input — validates the new legs: form-decl"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 56,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/validation-error\\\",\\\"title\\\":\\\"Validation error\\\",\\\"status\\\":400,\\\"detail\\\":\\\"Invalid langu"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 4,
-          "snippet": "* transport contract: zod body validation, authenticated-user gate, single"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/mcp-call.router.test.ts",
-          "line": 61,
-          "snippet": "it(\"missing tool → 400 (zod body schema)\", async () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 139,
-          "snippet": "return JSON.parse(readFileSync(FIXTURE_PATH, \"utf-8\")) as GoldenFixture;"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 245,
-          "snippet": "const problem = JSON.parse(r.body);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 344,
-          "snippet": "const problem = JSON.parse(await res.text());"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/welcome-migration.spec.ts",
-          "line": 124,
-          "snippet": "return JSON.parse(readFileSync(FIXTURE_PATH, \"utf-8\")) as GoldenFixture;"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/welcome-migration.spec.ts",
+          "repo": "sdk",
+          "file": "src/docs-gen/extract-svelte.ts",
           "line": 226,
-          "snippet": "const body = JSON.parse(await res.text()) as Record<string, unknown>;"
+          "snippet": "const ast = deps.svelte.parse(raw, { modern: true }) as {"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/welcome-migration.spec.ts",
-          "line": 227,
-          "snippet": "expect(body.type).toBe(\"https://primebrick.io/errors/VALIDATION_ERROR\");"
+          "repo": "sdk",
+          "file": "src/docs-gen/extract-svelte.ts",
+          "line": 257,
+          "snippet": "// when a zod schema exists it is the source of truth — drop $state guesses;"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/welcome-migration.spec.ts",
-          "line": 228,
-          "snippet": "expect(body.internal_code).toBe(\"VALIDATION_ERROR\");"
+          "repo": "sdk",
+          "file": "src/docs-gen/render.ts",
+          "line": 220,
+          "snippet": "TextInput: \"text input\", ComboSelect: \"select\", AsyncValidatedInput: \"validated input\","
+        },
+        {
+          "repo": "sdk",
+          "file": "src/docs-gen/render.ts",
+          "line": 238,
+          "snippet": "// ── form-decl fields → the same ExtractedField shape the zod path emits ──"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/docs-pack/serve-docs-pack.ts",
+          "line": 46,
+          "snippet": "const manifest = JSON.parse(await readTextFile(manifestPath));"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/errors/__tests__/dal-error-mapper.test.ts",
+          "line": 129,
+          "snippet": "expect(mapped!.body.type).toBe(\"/errors/validation-error\");"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/errors/dal-error-mapper.ts",
+          "line": 322,
+          "snippet": "return body(code, 400, \"Validation error\", messageOf(err, \"Request validation failed\"), \"MEDIUM\", instance, undefined, \""
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/__tests__/traffic-rate-limit.spec.ts",
+          "line": 473,
+          "snippet": "it(\"13. malformed credential bodies fall back to IP-only counting and still reach body validation\", async () => {"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/entity-field-validator.ts",
+          "line": 5,
+          "snippet": "* the form binds into zod. No zod here by design (the SDK stays"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/entity-field-validator.ts",
+          "line": 6,
+          "snippet": "* zod-free — see `config-validator.ts`): the returned value is the"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/entity-field-validator.ts",
+          "line": 68,
+          "snippet": "* a hand zod schema. The hand schema still wins shape/coercion, but"
         }
       ],
       "violations": []
@@ -848,132 +803,132 @@
         "CCPA": "§1798.150(a)(1)"
       },
       "status": "compliant",
-      "evidenceCount": 122,
+      "evidenceCount": 67,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
+        "microservices",
         "frontend"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 360,
-          "snippet": "expect(body.type).toBe(\"https://primebrick.io/errors/VALIDATION_ERROR\");"
+          "repo": "frontend",
+          "file": "src/app.d.ts",
+          "line": 1,
+          "snippet": "// See https://svelte.dev/docs/kit/types#app"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 11,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"https://primebrick.io/errors/VALIDATION_ERROR\\\",\\\"title\\\":\\\"Validation Error\\\",\\\"status\\\":400,\\\"det"
+          "repo": "frontend",
+          "file": "src/e2e/ai-bench-quality.spec.ts",
+          "line": 167,
+          "snippet": "const transformers_url = \"https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1\";"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 71,
-          "snippet": "\"body\": \"Found. Redirecting to http://localhost:5173/mcp/consent?client_id=mcp_e0a56454c67f4ae4a954fbb3f9bd49ee&redirect"
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
+          "line": 211,
+          "snippet": "*  measured against. Citation hrefs are `https://docs.primebrick.dev/<path>`"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 72,
-          "snippet": "\"location\": \"http://localhost:5173/mcp/consent?client_id=mcp_e0a56454c67f4ae4a954fbb3f9bd49ee&redirect_uri=https%3A%2F%2"
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
+          "line": 215,
+          "snippet": ".map((h) => h.replace(/^https?:\\/\\/[^/]+\\//, \"\"))"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 91,
-          "snippet": "\"body\": \"Found. Redirecting to https://client.example/cb?code=testcode&state=cs\","
+          "repo": "frontend",
+          "file": "src/e2e/auth-login-boot.spec.ts",
+          "line": 6,
+          "snippet": "*   2. Expired token → one refresh attempt via HttpOnly cookie → enter."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 92,
-          "snippet": "\"location\": \"https://client.example/cb?code=testcode&state=cs\""
+          "repo": "frontend",
+          "file": "src/e2e/auth-login-boot.spec.ts",
+          "line": 59,
+          "snippet": "// Refresh succeeds via the HttpOnly cookie → lands on the sanitized path"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 96,
-          "snippet": "\"body\": \"Found. Redirecting to https://client.example/cb?error=access_denied\","
+          "repo": "frontend",
+          "file": "src/e2e/auth-login-boot.spec.ts",
+          "line": 90,
+          "snippet": "// Both auth cookies must be gone — httpOnly means only POST /auth/logout"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
+          "repo": "frontend",
+          "file": "src/e2e/boot-log-quality.spec.ts",
+          "line": 67,
+          "snippet": "* HttpOnly cookie is invisible to JS). For the anonymous majority the probe"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/config-create-validation.spec.ts",
+          "line": 488,
+          "snippet": "// Pick only 'https' in the multi-select (default_protocol is derived"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/config-create-validation.spec.ts",
+          "line": 490,
+          "snippet": "await pickComboOption(page, \"tcb-allowed-protocols\", \"https\");"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/config-create-validation.spec.ts",
+          "line": 494,
+          "snippet": "await expect(pop.getByRole(\"option\", { name: \"https\", exact: true })).toBeVisible();"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/config-create-validation.spec.ts",
+          "line": 705,
+          "snippet": "await valueInput.fill(\"https://example.com\");"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/config-create-validation.spec.ts",
+          "line": 711,
+          "snippet": "await pickComboOption(page, \"tcb-allowed-protocols\", \"https\");"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/divider-standard.spec.ts",
+          "line": 169,
+          "snippet": "type: \"https://primebrick.dev/problems/internal-error\","
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/helpers/dev-stack-guard.ts",
+          "line": 23,
+          "snippet": "const isLoopback = /^https?:\\/\\/(localhost|127\\.0\\.0\\.1|\\[::1\\])(:\\d+)?(\\/|$)/.test(target);"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/helpers/otp.ts",
           "line": 97,
-          "snippet": "\"location\": \"https://client.example/cb?error=access_denied\""
+          "snippet": "const bareMatch = html.match(/(https?:\\/\\/[^\\s<>\"']+#token=[^\\s<>\"']+)/i);"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
+          "repo": "frontend",
+          "file": "src/e2e/helpers/webauthn.ts",
+          "line": 20,
+          "snippet": "* Docs: https://playwright.dev/docs/api/class-credentials"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 42,
-          "snippet": "const ATTACKER_REDIRECT = \"https://attacker-forged-state.example/cb\";"
+          "repo": "frontend",
+          "file": "src/e2e/helpers/webauthn.ts",
+          "line": 21,
+          "snippet": "* PR:    https://github.com/microsoft/playwright/pull/40849"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 50,
-          "snippet": "const CLIENT_REDIRECT = \"https://spec-client.example/cb\";"
+          "repo": "frontend",
+          "file": "src/e2e/rfc-error-extras.spec.ts",
+          "line": 25,
+          "snippet": "type: \"https://primebrick.io/errors/VALIDATION_ERROR\","
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 82,
-          "snippet": "client_redirect_uri: \"https://client.example/cb\","
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 116,
-          "snippet": "{ key: \"authorize_bad_response_type\", method: \"GET\", path: \"/mcp/oauth/authorize?client_id=x&redirect_uri=https%3A%2F%2F"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 117,
-          "snippet": "{ key: \"authorize_unknown_client\", method: \"GET\", path: `/mcp/oauth/authorize?response_type=code&client_id=${UNKNOWN_CLI"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 120,
-          "snippet": "path: (c) => `/mcp/oauth/authorize?response_type=code&client_id=${c.client_id}&redirect_uri=${encodeURIComponent(\"https:"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 387,
-          "snippet": "fetch(`${BASE_URL}/mcp/oauth/authorize?response_type=code&client_id=${clientId}&redirect_uri=${encodeURIComponent(\"https"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-success-path.spec.ts",
-          "line": 39,
-          "snippet": "const CLIENT_REDIRECT = \"https://spec-r16-client.example/cb\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/welcome-migration.spec.ts",
-          "line": 227,
-          "snippet": "expect(body.type).toBe(\"https://primebrick.io/errors/VALIDATION_ERROR\");"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/__tests__/service-lifecycle-subscriber.test.ts",
-          "line": 51,
-          "snippet": "github_repo_url: \"https://github.com/example/svc-a\","
-        },
-        {
-          "repo": "backend",
-          "file": "src/http/api-errors.ts",
-          "line": 283,
-          "snippet": "// https://www.postgresql.org/docs/current/errcodes-appendix.html"
+          "repo": "frontend",
+          "file": "src/e2e/service-unreachable.spec.ts",
+          "line": 48,
+          "snippet": "type: \"https://primebrick.dev/problems/service-offline\","
         }
       ],
       "violations": []
@@ -988,135 +943,13 @@
         "ISO 27001": "A.8.6",
         "OWASP": "A04:2021 — Insecure Design"
       },
-      "status": "compliant",
-      "evidenceCount": 70,
+      "status": "not-found",
+      "evidenceCount": 0,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
         "microservices"
       ],
-      "evidence": [
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 29,
-          "snippet": "* fixtures, probe user minted + destroyed, rate-limit keys cleaned between"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 300,
-          "snippet": "// via the audit plane (\"too many times\" in failure_reason). Rate-limit"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 13,
-          "snippet": "*     is 429 even though the budget proof is per-account: a DIFFERENT username"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 14,
-          "snippet": "*     still reaches the handler (401, not 429). Dev-stack reality: XFF is"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 17,
-          "snippet": "*  3. spraying — 50 distinct usernames from the same IP → 51st is 429 (ip"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 21,
-          "snippet": "*     handler again (401, not 429) — the limiter is not a permanent lockout."
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 23,
-          "snippet": "*     socket IP governs; flood with random XFF still hits 429."
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 25,
-          "snippet": "*     one idp_username: 5 failures then 429 on the account budget; a different"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 236,
-          "snippet": "it(\"5 wrong passwords on one username → 6th is 429; a different username still reaches the handler\", async () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 244,
-          "snippet": "expect(statuses).toEqual([401, 401, 401, 401, 401, 429]);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 255,
-          "snippet": "it(\"50 distinct usernames from one IP → 51st is 429 regardless of novelty\", async () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 263,
-          "snippet": "expect(statuses[50]).toBe(429);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 271,
-          "snippet": "it(\"after window reset the route reaches the handler again (401, not permanent 429)\", async () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 277,
-          "snippet": "expect(during.status).toBe(429);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 289,
-          "snippet": "it(\"login flood with random XFF per request still hits 429 (socket IP governs)\", async () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 297,
-          "snippet": "expect(statuses).toEqual([401, 401, 401, 401, 401, 429]);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 305,
-          "snippet": "it(\"5 failed verifies sharing one idp_username → 6th is 429; a different subject passes\", async () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 325,
-          "snippet": "// the sixth never does: 429. Never assert which failure — only that they are NOT 429."
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 326,
-          "snippet": "expect(statuses.slice(0, 5).every((s) => s !== 429)).toBe(true);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 327,
-          "snippet": "expect(statuses[5]).toBe(429);"
-        }
-      ],
+      "evidence": [],
       "violations": []
     },
     {
@@ -1131,134 +964,133 @@
         "OWASP": "A07:2021 — Auth Failures"
       },
       "status": "compliant",
-      "evidenceCount": 362,
+      "evidenceCount": 85,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
+        "microservices",
         "frontend",
-        "sdk",
-        "microservices"
+        "sdk"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 340,
-          "snippet": "const r = await post(\"/api/v1/auth/welcome/verify\", { token: s.token });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 353,
-          "snippet": "const valid = await post(\"/api/v1/auth/welcome/verify\", { token: fx(\"valid\").token });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 390,
-          "snippet": "const r = await post(\"/api/v1/auth/welcome/verify-otp\", { token: s.token, otp_code: \"123456\" });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
           "line": 79,
-          "snippet": "{ key: \"refresh_garbage_cookie\", method: \"POST\", path: \"/api/v1/auth/refresh\", cookie: \"refresh_token=garbage-token-valu"
+          "snippet": "expected: \"IDP Code is the identity-provider subject (JWT sub) identifier\","
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 83,
-          "snippet": "{ key: \"mfa_verify_garbage\", method: \"POST\", path: \"/api/v1/auth/mfa/verify\", body: { mfa_challenge_token: \"garbage\", fa"
+          "repo": "frontend",
+          "file": "src/e2e/auth-login-boot.spec.ts",
+          "line": 93,
+          "snippet": "expect(names).not.toContain(\"access_token\");"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 158,
-          "snippet": "/** Structurally valid unsigned-ish JWT with the given payload — extractor reads payload without verifying. */"
+          "repo": "frontend",
+          "file": "src/e2e/auth-login-boot.spec.ts",
+          "line": 94,
+          "snippet": "expect(names).not.toContain(\"refresh_token\");"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 161,
-          "snippet": "return `${b64({ alg: \"HS256\", typ: \"JWT\" })}.${b64(payload)}.fakesig`;"
+          "repo": "frontend",
+          "file": "src/e2e/auth-password.spec.ts",
+          "line": 155,
+          "snippet": "test(\"Step 3-6: onboarding (verify token → OTP → set password)\", async ({ browser }) => {"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 220,
-          "snippet": "it(\"logout — Set-Cookie clearing behavior preserved (access_token + refresh_token expired)\", async () => {"
+          "repo": "frontend",
+          "file": "src/e2e/boot-log-quality.spec.ts",
+          "line": 68,
+          "snippet": "* fails with REFRESH_TOKEN_MISSING — an EXPECTED state transition, not an"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 16,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/unauthorized\\\",\\\"title\\\":\\\"Unauthorized\\\",\\\"status\\\":401,\\\"detail\\\":\\\"No refresh token prov"
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-fieldsecurity.spec.ts",
+          "line": 41,
+          "snippet": "* server-side per request: no re-login needed, the JWT freezes role LINKS,"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 18,
-          "snippet": "\"refresh_token=; Path=/api/v1/auth/refresh; Expires=Thu, 01 Jan 1970 00:00:00 GMT\""
+          "repo": "frontend",
+          "file": "src/e2e/crm-customer-fieldsecurity.spec.ts",
+          "line": 193,
+          "snippet": "// on reload — no re-login (the JWT freezes role links, not expansion)."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 25,
-          "snippet": "\"refresh_token=; Path=/api/v1/auth/refresh; Expires=Thu, 01 Jan 1970 00:00:00 GMT\""
+          "repo": "frontend",
+          "file": "src/e2e/helpers/test-users.ts",
+          "line": 329,
+          "snippet": "// Casdoor API — the JWT `roles` claim is only populated from role.users;"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 32,
-          "snippet": "\"access_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT\","
+          "repo": "frontend",
+          "file": "src/e2e/helpers/test-users.ts",
+          "line": 404,
+          "snippet": ".filter((c) => c.startsWith(\"access_token=\") && c.length > \"access_token=\".length)"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 33,
-          "snippet": "\"refresh_token=; Path=/api/v1/auth/refresh; Expires=Thu, 01 Jan 1970 00:00:00 GMT\""
+          "repo": "frontend",
+          "file": "src/e2e/helpers/test-users.ts",
+          "line": 407,
+          "snippet": "throw new Error(\"[E2E] fixture login returned no non-empty access_token cookie — MFA challenge or contract drift\");"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
+          "repo": "frontend",
+          "file": "src/e2e/helpers/test-users.ts",
+          "line": 561,
+          "snippet": "// 4. Link the user into the role's `users` list — the JWT `roles` claim"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 30,
-          "snippet": "\"body\": \"{\\\"issuer\\\":\\\"http://localhost:3001\\\",\\\"authorization_endpoint\\\":\\\"http://localhost:3001/mcp/oauth/authorize\\\","
+          "repo": "frontend",
+          "file": "src/e2e/helpers/test-users.ts",
+          "line": 726,
+          "snippet": "* needed (the JWT freezes the role LINKS at issuance, never the permission"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
+          "repo": "frontend",
+          "file": "src/lib/auth/session-check.ts",
+          "line": 96,
+          "snippet": "// would bypass the store's merge + $state and let JWT claims overwrite"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 258,
-          "snippet": "expect(result.body.access_token).toBeUndefined();"
+          "repo": "frontend",
+          "file": "src/lib/auth/session-check.ts",
+          "line": 104,
+          "snippet": "// REFRESH_TOKEN_MISSING is the EXPECTED state for an anonymous visitor:"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 373,
-          "snippet": "// is not a bearer capability for an anonymous caller."
+          "repo": "frontend",
+          "file": "src/lib/auth/session-check.ts",
+          "line": 110,
+          "snippet": "if (code !== 'REFRESH_TOKEN_MISSING') {"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 415,
-          "snippet": "`callback_body=${callbackBody.slice(0, 120)} token_status=${token.status} access_token_present=${typeof token.body.acces"
+          "repo": "frontend",
+          "file": "src/lib/components/auth/MfaChallenge.svelte",
+          "line": 120,
+          "snippet": "// flush → duplicate verify with the consumed challenge token."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 445,
-          "snippet": "`[oauth-security-evidence] wrong_verifier token_status=${token.status} access_token_present=${typeof token.body.access_t"
+          "repo": "frontend",
+          "file": "src/lib/components/auth/MfaStepUpDialog.svelte",
+          "line": 114,
+          "snippet": "// step-up verify with the consumed challenge token."
+        },
+        {
+          "repo": "frontend",
+          "file": "src/lib/components/explorer-page/ExplorerPage.svelte",
+          "line": 71,
+          "snippet": "let refresh_token = $state(0);"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/lib/components/explorer-page/ExplorerPage.svelte",
+          "line": 287,
+          "snippet": "refresh_token += 1;"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/lib/components/explorer-page/ExplorerPage.svelte",
+          "line": 459,
+          "snippet": "<ExplorerTreeBranch prefix=\"\" {service} bind:current_prefix {refresh_token} />"
         }
       ],
       "violations": []
@@ -1274,133 +1106,133 @@
         "GDPR": "Art. 32(1)(b)"
       },
       "status": "compliant",
-      "evidenceCount": 1115,
+      "evidenceCount": 171,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
+        "microservices",
         "frontend",
         "sdk"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 7,
-          "snippet": "* operator side, on the live stack (real BE :3001, real Casdoor, real PG)."
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-loop-parity.spec.ts",
+          "line": 107,
+          "snippet": "// ── Auth (same flow as the quality spec) ──────────────────────────"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 22,
-          "snippet": "*     status:error with a verbatim Casdoor msg."
+          "repo": "frontend",
+          "file": "src/e2e/ai-translation-powered.spec.ts",
+          "line": 149,
+          "snippet": "// 0. Auth gate (same canonical flow as the regex quality spec)."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 299,
-          "snippet": "// hammer the disposable probe account until Casdoor locks it — observed"
+          "repo": "frontend",
+          "file": "src/e2e/auth-passkey.spec.ts",
+          "line": 20,
+          "snippet": "*   - Full stack up (FE 5173, BE 3001, Postgres 5432, Casdoor 8000)."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 312,
-          "snippet": "// Casdoor lockout not triggering in this environment — report honestly"
+          "repo": "frontend",
+          "file": "src/e2e/auth-passkey.spec.ts",
+          "line": 25,
+          "snippet": "* hostOverride that sends Host: localhost:5173 to Casdoor — see webauthn.ts)."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 314,
-          "snippet": "throw new Error(\"casdoor lockout never triggered within 15 attempts — investigate threshold\");"
+          "repo": "frontend",
+          "file": "src/e2e/auth-passkey.spec.ts",
+          "line": 108,
+          "snippet": "// not exist in Casdoor."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 491,
-          "snippet": "// never the verbatim Casdoor oracle"
+          "repo": "frontend",
+          "file": "src/e2e/auth-passkey.spec.ts",
+          "line": 305,
+          "snippet": "// path (Casdoor's discoverable credential lookup is broken on Postgres:"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 11,
-          "snippet": "\"body\": \"{\\\"error\\\":\\\"invalid_client\\\",\\\"error_description\\\":\\\"client_id is required\\\"}\","
+          "repo": "frontend",
+          "file": "src/e2e/auth-passkey.spec.ts",
+          "line": 309,
+          "snippet": "// The passkey button should be visible (enable_webauthn=true in Casdoor)."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 16,
-          "snippet": "\"body\": \"{\\\"error\\\":\\\"invalid_client\\\",\\\"error_description\\\":\\\"Unknown client_id\\\"}\","
+          "repo": "frontend",
+          "file": "src/e2e/auth-password.spec.ts",
+          "line": 94,
+          "snippet": "// not exist in Casdoor."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 21,
-          "snippet": "\"body\": \"{\\\"error\\\":\\\"invalid_client\\\",\\\"error_description\\\":\\\"Invalid client_secret\\\"}\","
+          "repo": "frontend",
+          "file": "src/e2e/entity-crud-lifecycle.spec.ts",
+          "line": 259,
+          "snippet": "// READ-ONLY by design: org writes sync Casdoor (external IdP), so the"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 26,
-          "snippet": "\"body\": \"{\\\"error\\\":\\\"invalid_client\\\",\\\"error_description\\\":\\\"Unknown client_id\\\"}\","
+          "repo": "frontend",
+          "file": "src/e2e/helpers/admin-login.ts",
+          "line": 25,
+          "snippet": "*   - tests whose SUBJECT is authentication (login/logout/mfa/passkey flows)"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 51,
-          "snippet": "\"body\": \"{\\\"error\\\":\\\"invalid_request\\\",\\\"error_description\\\":\\\"client_id is required\\\"}\","
+          "repo": "frontend",
+          "file": "src/e2e/helpers/db.ts",
+          "line": 34,
+          "snippet": "* Casdoor database URL — same Postgres instance, `casdoor` database"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 61,
-          "snippet": "\"body\": \"{\\\"error\\\":\\\"invalid_client\\\",\\\"error_description\\\":\\\"Unknown client_id\\\"}\","
+          "repo": "frontend",
+          "file": "src/e2e/helpers/db.ts",
+          "line": 35,
+          "snippet": "* (mirrors primebrick-be-v3/scripts/setup-casdoor.ts). The IDP persists"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 71,
-          "snippet": "\"body\": \"Found. Redirecting to http://localhost:5173/mcp/consent?client_id=mcp_e0a56454c67f4ae4a954fbb3f9bd49ee&redirect"
+          "repo": "frontend",
+          "file": "src/e2e/helpers/db.ts",
+          "line": 37,
+          "snippet": "* casdoor post-migration (arch-vault-kms V2 swept primebrick's mirror copy)."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 72,
-          "snippet": "\"location\": \"http://localhost:5173/mcp/consent?client_id=mcp_e0a56454c67f4ae4a954fbb3f9bd49ee&redirect_uri=https%3A%2F%2"
+          "repo": "frontend",
+          "file": "src/e2e/helpers/db.ts",
+          "line": 40,
+          "snippet": "? DATABASE_URL.replace(/\\/primebrick$/, \"/casdoor\")"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 76,
-          "snippet": "\"body\": \"Found. Redirecting to http://localhost:8000/login/oauth/authorize?client_id=pb-client-id-secure&response_type=c"
+          "repo": "frontend",
+          "file": "src/e2e/helpers/db.ts",
+          "line": 45,
+          "snippet": "/** Get the casdoor-database Pool (lazily created on first call). */"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 77,
-          "snippet": "\"location\": \"http://localhost:8000/login/oauth/authorize?client_id=pb-client-id-secure&response_type=code&redirect_uri=h"
+          "repo": "frontend",
+          "file": "src/e2e/helpers/db.ts",
+          "line": 437,
+          "snippet": "* avoid accumulation. The Casdoor-side user is deleted via the BE API"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 81,
-          "snippet": "\"body\": \"{\\\"error\\\":\\\"invalid_request\\\",\\\"error_description\\\":\\\"Missing code or state parameter from Casdoor callback\\\"}"
+          "repo": "frontend",
+          "file": "src/e2e/helpers/test-users.ts",
+          "line": 8,
+          "snippet": "*   2. create the user in Casdoor via the machine client credentials"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
+          "repo": "frontend",
+          "file": "src/e2e/helpers/test-users.ts",
+          "line": 13,
+          "snippet": "*   6. globalTeardown deletes the user (Casdoor + DB + MFA rows)"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 28,
-          "snippet": "\"GET /.well-known/oauth-authorization-server\": {"
+          "repo": "frontend",
+          "file": "src/e2e/helpers/test-users.ts",
+          "line": 52,
+          "snippet": "// Casdoor and user_profiles so nothing is implicitly inherited."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 30,
-          "snippet": "\"body\": \"{\\\"issuer\\\":\\\"http://localhost:3001\\\",\\\"authorization_endpoint\\\":\\\"http://localhost:3001/mcp/oauth/authorize\\\","
+          "repo": "frontend",
+          "file": "src/e2e/helpers/test-users.ts",
+          "line": 102,
+          "snippet": "throw new Error(\"[E2E] Missing IDP config in config_entries (idp_endpoint/client_id/organization)\");"
         }
       ],
       "violations": []
@@ -1416,132 +1248,132 @@
         "NIS2": "Art. 21(2)(e)"
       },
       "status": "compliant",
-      "evidenceCount": 188,
+      "evidenceCount": 148,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
+        "microservices",
         "dal"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 91,
-          "snippet": "await pool.query("
+          "repo": "dal",
+          "file": "src/audit/auditable-joins.ts",
+          "line": 14,
+          "snippet": "import { quoteIdent } from \"../query/query-builder.js\";"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 186,
-          "snippet": "const r = await pool.query("
+          "repo": "dal",
+          "file": "src/crypto/field-write-path.ts",
+          "line": 145,
+          "snippet": "const placeholders = values.map((_, i) => `$${i + 1}`);"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 205,
-          "snippet": "const r = await pool.query("
+          "repo": "dal",
+          "file": "src/crypto/field-write-path.ts",
+          "line": 149,
+          "snippet": "` VALUES (${placeholders.join(\", \")})` +"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 97,
-          "snippet": "const r = await pool.query(`SELECT value FROM system.config_entries WHERE key = 'redis_url'`);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 89,
-          "snippet": "const res = await pool.query("
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 273,
-          "snippet": "(await pool.query(`SELECT value FROM system.config_entries WHERE key = 'oidc_client_id'`)).rows[0]?.value ?? \"\","
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 278,
-          "snippet": "const r = await pool.query(`SELECT value FROM system.config_entries WHERE key = 'redis_url'`);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 146,
-          "snippet": "const r = await pool.query(`SELECT value FROM system.config_entries WHERE key = 'redis_url'`);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 174,
-          "snippet": "await pool.query("
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 250,
-          "snippet": "* consent redirect: client_id is a plaintext query param — regex normalization."
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 381,
-          "snippet": "describe.skipIf(CAPTURE)(\"contract 4 — authorize client_id query keying\", () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-success-path.spec.ts",
-          "line": 76,
-          "snippet": "const res = await pool.query("
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-success-path.spec.ts",
-          "line": 187,
-          "snippet": "const r = await pool.query(`SELECT value FROM system.config_entries WHERE key = 'redis_url'`);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-success-path.spec.ts",
-          "line": 311,
-          "snippet": "await pool.query(`SELECT value FROM system.config_entries WHERE key = 'oidc_client_id'`)"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 89,
-          "snippet": "const r = await pool.query(`SELECT value FROM system.config_entries WHERE key = 'redis_url'`);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/welcome-migration.spec.ts",
-          "line": 82,
-          "snippet": "const r = await pool.query(`SELECT value FROM system.config_entries WHERE key = 'redis_url'`);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/mcp/oauth-public.routes.ts",
-          "line": 473,
-          "snippet": "const clientIdParam = query.get(\"client_id\");"
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/__tests__/user-locked-seeds.integration.test.ts",
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
           "line": 51,
-          "snippet": "await pool.query("
+          "snippet": "import { quoteIdent } from \"../query/query-builder.js\";"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 256,
+          "snippet": "await client.query(statements.join(\"; \"));"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 671,
+          "snippet": "const r = await this.pool.query<{ server_version: string; version: string }>("
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 688,
+          "snippet": "await client.query(\"BEGIN\");"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 693,
+          "snippet": "await client.query(`SET LOCAL statement_timeout TO ${options.timeoutMs}`);"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 701,
+          "snippet": "await client.query(\"COMMIT\");"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 721,
+          "snippet": "await client.query(\"ROLLBACK\").catch(() => {});"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 760,
+          "snippet": "* it exposes a raw `PoolClient` (`client.query` = unguarded SQL), so it is"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 771,
+          "snippet": "await client.query(`SET statement_timeout TO ${options.timeoutMs}`);"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 779,
+          "snippet": "await client.query(`SET statement_timeout TO ${defaultMs}`);"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/dal.ts",
+          "line": 781,
+          "snippet": "await client.query(\"SET statement_timeout TO 0\");"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/deferred-transaction.ts",
+          "line": 7,
+          "snippet": "* data-modifying CTE chain and executes it as a single parameterized"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/deferred-transaction.ts",
+          "line": 23,
+          "snippet": "* the marker, its `$n` placeholder is rewritten to a scalar subquery"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/deferred-transaction.ts",
+          "line": 63,
+          "snippet": "import { quoteIdent } from \"../query/query-builder.js\";"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/deferred-transaction.ts",
+          "line": 306,
+          "snippet": "* Renumber `$n` placeholders into the global merged param space. A param"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/partition-maintenance.ts",
+          "line": 32,
+          "snippet": "import { quoteIdent } from \"../query/query-builder.js\";"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/partition-maintenance.ts",
+          "line": 117,
+          "snippet": "const r = await client.query<{ value: string | null }>("
         }
       ],
       "violations": []
@@ -1557,197 +1389,196 @@
         "OWASP": "A02:2021 — Cryptographic Failures"
       },
       "status": "non-compliant",
-      "evidenceCount": 365,
-      "violationCount": 31,
+      "evidenceCount": 307,
+      "violationCount": 21,
       "reposScanned": [
-        "backend",
-        "frontend",
         "microservices",
+        "frontend",
         "sdk",
         "dal"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 33,
-          "snippet": "import \"dotenv/config\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 45,
-          "snippet": "const pool = new Pool({ connectionString: process.env.DATABASE_URL });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 40,
-          "snippet": "import \"dotenv/config\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 49,
-          "snippet": "const CAPTURE = process.env.CAPTURE_BASELINE === \"1\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 71,
-          "snippet": "const pool = new Pool({ connectionString: process.env.DATABASE_URL });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 31,
-          "snippet": "import \"dotenv/config\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 44,
-          "snippet": "const pool = new Pool({ connectionString: process.env.DATABASE_URL });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 34,
-          "snippet": "import \"dotenv/config\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 44,
-          "snippet": "const CAPTURE = process.env.CAPTURE_BASELINE === \"1\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 69,
-          "snippet": "const pool = new Pool({ connectionString: process.env.DATABASE_URL });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-success-path.spec.ts",
-          "line": 28,
-          "snippet": "import \"dotenv/config\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-success-path.spec.ts",
-          "line": 41,
-          "snippet": "const pool = new Pool({ connectionString: process.env.DATABASE_URL });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 38,
-          "snippet": "import \"dotenv/config\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 47,
-          "snippet": "const CAPTURE = process.env.CAPTURE_BASELINE === \"1\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 78,
-          "snippet": "const pool = new Pool({ connectionString: process.env.DATABASE_URL });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/welcome-migration.spec.ts",
-          "line": 28,
-          "snippet": "import \"dotenv/config\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/welcome-migration.spec.ts",
-          "line": 37,
-          "snippet": "const CAPTURE = process.env.CAPTURE_BASELINE === \"1\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/welcome-migration.spec.ts",
+          "repo": "frontend",
+          "file": "src/e2e/agentic-assistant-brain.spec.ts",
           "line": 57,
-          "snippet": "const pool = new Pool({ connectionString: process.env.DATABASE_URL });"
+          "snippet": "const BASE = process.env.PLAYWRIGHT_BASE_URL ?? \"http://localhost:5173\";"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/auth-credentialed.routes.ts",
-          "line": 41,
-          "snippet": "const SECURE = process.env.NODE_ENV === \"production\";"
+          "repo": "frontend",
+          "file": "src/e2e/ai-bench-quality.spec.ts",
+          "line": 28,
+          "snippet": "* HF id for cache reuse. BENCH_BATCH env selects the batch (default 1). The"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/mcp/oauth-metadata.router.ts",
-          "line": 18,
-          "snippet": "* Closed-set env contract: no PUBLIC_BASE_URL/PORT env var — derived from"
+          "repo": "frontend",
+          "file": "src/e2e/ai-bench-quality.spec.ts",
+          "line": 60,
+          "snippet": "const BENCH_BATCH = Number(process.env.BENCH_BATCH ?? \"1\");"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-bench-quality.spec.ts",
+          "line": 272,
+          "snippet": "expect(Object.keys(props).sort(), \"envelope keys exactly the contract vocabulary\").toEqual([\"action\", \"args\", \"text\", \"t"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-bubble-chrome.spec.ts",
+          "line": 14,
+          "snippet": "const BASE_URL = process.env.E2E_BASE_URL ?? \"http://localhost:5173\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-conversations-ownership.spec.ts",
+          "line": 53,
+          "snippet": "const BE_BASE = process.env.PLAYWRIGHT_BE_URL ?? \"http://localhost:3001\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-conversations-ownership.spec.ts",
+          "line": 90,
+          "snippet": "cookieA = await loginE2eActorCookie(process.env.E2E_OWN_A_USERNAME ?? \"\", process.env.E2E_OWN_A_PASSWORD ?? \"\");"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-conversations-ownership.spec.ts",
+          "line": 91,
+          "snippet": "cookieB = await loginE2eActorCookie(process.env.E2E_OWN_B_USERNAME ?? \"\", process.env.E2E_OWN_B_PASSWORD ?? \"\");"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-conversations-ownership.spec.ts",
+          "line": 96,
+          "snippet": "[[process.env.E2E_OWN_A_USERNAME ?? \"e2e_own_user_a\", process.env.E2E_OWN_B_USERNAME ?? \"e2e_own_user_b\"]],"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-conversations-ownership.spec.ts",
+          "line": 249,
+          "snippet": "await page.getByTestId(\"login-username-input\").fill(process.env.E2E_OWN_A_USERNAME ?? \"\");"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-conversations-ownership.spec.ts",
+          "line": 250,
+          "snippet": "await page.getByTestId(\"login-password-input\").fill(process.env.E2E_OWN_A_PASSWORD ?? \"\");"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-action-cta.spec.ts",
+          "line": 27,
+          "snippet": "const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? \"http://localhost:5173\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-loop-parity.spec.ts",
+          "line": 28,
+          "snippet": "const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? \"http://localhost:5173\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-guide-quality.spec.ts",
+          "line": 40,
+          "snippet": "const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? \"http://localhost:5173\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-json-schema-navigation.spec.ts",
+          "line": 31,
+          "snippet": "const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? \"http://localhost:5173\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-json-schema-pending-actions.spec.ts",
+          "line": 31,
+          "snippet": "const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? \"http://localhost:5173\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-json-schema-quality.spec.ts",
+          "line": 49,
+          "snippet": "const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? \"http://localhost:5173\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-json-schema-quality.spec.ts",
+          "line": 67,
+          "snippet": "const TARGET_MODEL_IDS = (process.env.AI_E2E_MODEL_IDS ?? \"\")"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-regex-quality.spec.ts",
+          "line": 52,
+          "snippet": "const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? \"http://localhost:5173\";"
+        },
+        {
+          "repo": "frontend",
+          "file": "src/e2e/ai-regex-quality.spec.ts",
+          "line": 63,
+          "snippet": "const TARGET_MODEL_IDS = (process.env.AI_E2E_MODEL_IDS ?? \"\")"
         }
       ],
       "violations": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 271,
-          "snippet": "const wrongPw = await post(\"/api/v1/auth/login\", { username: PROBE_USERNAME, password: \"definitely-wrong\" });"
+          "repo": "sdk",
+          "file": "src/docs-gen/render.ts",
+          "line": 171,
+          "snippet": "password: \"password input\","
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 273,
-          "snippet": "const noUser = await post(\"/api/v1/auth/login\", { username: `ghost_${RUN}`, password: \"definitely-wrong\" });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 306,
-          "snippet": "const r = await post(\"/api/v1/auth/login\", { username: PROBE_USERNAME, password: \"definitely-wrong\" });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 317,
-          "snippet": "const lockedProbe = await post(\"/api/v1/auth/login\", { username: PROBE_USERNAME, password: \"definitely-wrong\" });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 76,
-          "snippet": "{ key: \"login_wrong_password\", method: \"POST\", path: \"/api/v1/auth/login\", body: { username: fakeUser(\"golden\"), passwor"
-        },
-        {
-          "repo": "backend",
-          "file": "src/modules/auth/__tests__/casdoor-api-client.test.ts",
+          "repo": "sdk",
+          "file": "src/http/__tests__/entity-field-validator.test.ts",
           "line": 17,
-          "snippet": "clientSecret: \"test-secret\","
+          "snippet": "secret: \"test-secret\","
         },
         {
-          "repo": "backend",
-          "file": "src/modules/auth/__tests__/mfa-challenge-token.test.ts",
-          "line": 102,
-          "snippet": "const nonHexSecret = \"my-ascii-secret-key-that-is-long-enough\";"
+          "repo": "sdk",
+          "file": "src/http/__tests__/entity-relation-meta.test.ts",
+          "line": 16,
+          "snippet": "secret: \"test-secret\","
         },
         {
-          "repo": "backend",
-          "file": "src/modules/auth/__tests__/mfa-integration.test.ts",
-          "line": 177,
-          "snippet": "body: { username: ADMIN_USERNAME, password: \"wrong-password\" },"
+          "repo": "sdk",
+          "file": "src/http/__tests__/oauth-route-kinds.spec.ts",
+          "line": 19,
+          "snippet": "gateway: { secret: \"test-secret\", secret_header_name: \"x-client-shield-secret\", headers: {} },"
         },
         {
-          "repo": "backend",
-          "file": "src/modules/auth/services/__tests__/mfa-service.test.ts",
-          "line": 102,
-          "snippet": "const TOTP_SECRET = \"JBSWY3DPEHPK3PXP\"; // base32"
+          "repo": "sdk",
+          "file": "src/http/__tests__/rpc-router-edge-auth.test.ts",
+          "line": 84,
+          "snippet": "gateway: { secret: \"test-secret\", secret_header_name: \"x-client-shield-secret\", headers: {} },"
         },
         {
-          "repo": "backend",
-          "file": "src/modules/mcp/__tests__/token-verifier.test.ts",
-          "line": 139,
-          "snippet": "oidc: { client_id: \"test-client\", client_secret: \"test-secret\" },"
+          "repo": "sdk",
+          "file": "src/http/__tests__/rpc-router.test.ts",
+          "line": 16,
+          "snippet": "secret: \"test-secret\","
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/__tests__/rpc-router.test.ts",
+          "line": 26,
+          "snippet": "function userHeaders(perms: string[], secret = \"test-secret\") {"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/__tests__/traffic-rate-limit.spec.ts",
+          "line": 45,
+          "snippet": "gateway: { secret: \"test-secret\", secret_header_name: \"x-client-shield-secret\", headers: {} },"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/nats/__tests__/nats-client.test.ts",
+          "line": 173,
+          "snippet": "secret: \"shield-secret\","
+        },
+        {
+          "repo": "sdk",
+          "file": "src/nats/__tests__/nats-client.test.ts",
+          "line": 312,
+          "snippet": "const wire = await sealEnvelope(current!.key, current!.generation, { durable_secret: \"sealed-durable\" }, { \"x-user-id\": "
         }
       ]
     },
@@ -1760,57 +1591,13 @@
         "ISO 27001": "A.8.23",
         "OWASP": "A05:2021 — Security Misconfiguration"
       },
-      "status": "compliant",
-      "evidenceCount": 7,
+      "status": "not-found",
+      "evidenceCount": 0,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
         "microservices"
       ],
-      "evidence": [
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
-        },
-        {
-          "repo": "backend",
-          "file": "src/http/__tests__/route-gate.spec.ts",
-          "line": 90,
-          "snippet": "it(\"6. middleware-only layers (no routes) never violate — cors/parsers pass\", () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/http/sdk-route-adapter.ts",
-          "line": 6,
-          "snippet": "* Mount discipline (index.ts): AFTER cors, BEFORE `extJsonBodyParser` —"
-        },
-        {
-          "repo": "backend",
-          "file": "src/index.ts",
-          "line": 4,
-          "snippet": "import cors from \"cors\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/index.ts",
-          "line": 93,
-          "snippet": "app.use(cors({ origin: true }));"
-        },
-        {
-          "repo": "backend",
-          "file": "src/index.ts",
-          "line": 96,
-          "snippet": "// mounted AFTER cors, BEFORE extJsonBodyParser — the factory chain reads the raw"
-        },
-        {
-          "repo": "backend",
-          "file": "src/modules/index.ts",
-          "line": 6,
-          "snippet": "* (Express bootstrap, CORS, cookies, error handler) and makes the set of"
-        }
-      ],
+      "evidence": [],
       "violations": []
     },
     {
@@ -1823,133 +1610,132 @@
         "ISO 27001": "A.8.16"
       },
       "status": "compliant",
-      "evidenceCount": 579,
+      "evidenceCount": 262,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
         "microservices",
         "sdk"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/cache/cache-port-holder.ts",
-          "line": 56,
-          "snippet": "* Returns the Redis health status for the `/api/v1/health` endpoint."
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/auth-uniform-responses.spec.ts",
-          "line": 198,
-          "snippet": "const res = await fetch(`${BASE_URL}/api/v1/health`, { signal: AbortSignal.timeout(3000) });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 90,
-          "snippet": "const res = await fetch(`${BASE_URL}/api/v1/health`, { signal: AbortSignal.timeout(3000) });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-authorization-security.spec.ts",
-          "line": 264,
-          "snippet": "const ping = await fetch(`${BASE_URL}/api/v1/health`, { signal: AbortSignal.timeout(3000) });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-migration.spec.ts",
-          "line": 139,
-          "snippet": "const res = await fetch(`${BASE_URL}/api/v1/health`, { signal: AbortSignal.timeout(3000) });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/oauth-success-path.spec.ts",
-          "line": 176,
-          "snippet": "const ping = await fetch(`${BASE_URL}/api/v1/health`, { signal: AbortSignal.timeout(3000) });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 82,
-          "snippet": "const res = await fetch(`${BASE_URL}/api/v1/health`, { signal: AbortSignal.timeout(3000) });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 211,
-          "snippet": "it(\"55 concurrent /api/v1/health beyond the ip budget → zero 429s\", async () => {"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 216,
-          "snippet": "fetch(`${BASE_URL}/api/v1/health`, { signal: AbortSignal.timeout(30_000) })"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/public-migration.spec.ts",
-          "line": 283,
-          "snippet": "expect(src.includes('app.get(\"/api/v1/health\"')).toBe(false);"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/welcome-migration.spec.ts",
-          "line": 75,
-          "snippet": "const res = await fetch(`${BASE_URL}/api/v1/health`, { signal: AbortSignal.timeout(3000) });"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/auth-public.routes.ts",
-          "line": 29,
-          "snippet": "import { healthPayload } from \"../../../modules/system/health.service.js\";"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/auth-public.routes.ts",
-          "line": 96,
-          "snippet": "path: \"/api/v1/health\","
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/auth/auth-public.routes.ts",
-          "line": 101,
-          "snippet": "\"probe — orchestrator polling (k8s/compose healthcheck), machine-consumed, no business cost\","
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/collaboration.router.ts",
-          "line": 23,
-          "snippet": "*   alive, so client HEARTBEAT posts are only a fallback for a broken SSE."
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/services-events.router.ts",
-          "line": 2,
-          "snippet": "* SSE endpoint for service registry events."
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/services-events.router.ts",
-          "line": 10,
-          "snippet": "* - service.heartbeat: microservice heartbeat (status update)"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/system.router.ts",
+          "repo": "sdk",
+          "file": "src/auth/edge-verification.ts",
           "line": 9,
-          "snippet": "*   GET    /api/v1/system/services               → service registry list"
+          "snippet": "* Public surface exemption (/health et al.) is the CALLER's responsibility —"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/permissions.ts",
+          "line": 46,
+          "snippet": "// Modules service-registry (not entity CRUD — populated by NATS registration)."
+        },
+        {
+          "repo": "sdk",
+          "file": "src/cache/cache-health.ts",
+          "line": 2,
+          "snippet": "* Redis health check helper — creates a function suitable for passing to"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/cache/cache-health.ts",
+          "line": 3,
+          "snippet": "* `HealthCheck`'s `customChecks` parameter."
+        },
+        {
+          "repo": "sdk",
+          "file": "src/cache/cache-health.ts",
+          "line": 12,
+          "snippet": "import type { HealthCheckResult } from \"../http/health-response.js\";"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/cache/cache-health.ts",
+          "line": 15,
+          "snippet": "* Create a Redis health check function from a CachePort getter."
+        },
+        {
+          "repo": "sdk",
+          "file": "src/cache/cache-health.ts",
+          "line": 18,
+          "snippet": "*   Using a getter instead of a direct reference allows the health check to"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/cache/cache-health.ts",
+          "line": 19,
+          "snippet": "*   pick up a cache port that is initialized after the health check is created"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/cache/cache-health.ts",
+          "line": 27,
+          "snippet": "): () => Promise<HealthCheckResult> {"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/cache/cache-port-holder.ts",
+          "line": 6,
+          "snippet": "* the cachePort and redisInfo so the health check can access them."
+        },
+        {
+          "repo": "sdk",
+          "file": "src/cache/cache-port-holder.ts",
+          "line": 9,
+          "snippet": "* and `getSdkCachePort()` in the health check function."
+        },
+        {
+          "repo": "sdk",
+          "file": "src/cache/cache-port.ts",
+          "line": 58,
+          "snippet": "* Used by the /health endpoint. Returns true if the backend"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/config/config-loader.ts",
+          "line": 12,
+          "snippet": "*                          service_registry (`/svc/<code>` proxy target)."
+        },
+        {
+          "repo": "sdk",
+          "file": "src/crypto/__tests__/field-crypto.live.test.ts",
+          "line": 50,
+          "snippet": "const health = await fetch(`${VAULT_ADDR}/v1/sys/health`, {"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/crypto/__tests__/field-crypto.live.test.ts",
+          "line": 259,
+          "snippet": "expect(await kms.healthCheck()).toBe(true);"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/crypto/kms-provider.ts",
+          "line": 34,
+          "snippet": "healthCheck(): Promise<boolean>;"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/crypto/kms-provider.ts",
+          "line": 170,
+          "snippet": "async healthCheck(): Promise<boolean> {"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/docs-gen/collect.ts",
+          "line": 272,
+          "snippet": "* Entities declared by OTHER services' registry nav — the ownership"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/docs-gen/collect.ts",
+          "line": 291,
+          "snippet": "* Route paths claimed by OTHER services' registry nav — used by the"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/docs-gen/render.ts",
+          "line": 60,
+          "snippet": "* is still local (e.g. BE's own service_registry surface)."
         }
       ],
       "violations": []
@@ -1964,133 +1750,132 @@
         "ISO 27001": "A.5.23"
       },
       "status": "compliant",
-      "evidenceCount": 1020,
+      "evidenceCount": 542,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
         "microservices",
         "sdk"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
+          "repo": "sdk",
+          "file": "src/auth/__tests__/caching-api-key-port.test.ts",
+          "line": 141,
+          "snippet": "throw new Error(\"nats timeout\");"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 30,
-          "snippet": "\"body\": \"{\\\"issuer\\\":\\\"http://localhost:3001\\\",\\\"authorization_endpoint\\\":\\\"http://localhost:3001/mcp/oauth/authorize\\\","
+          "repo": "sdk",
+          "file": "src/auth/__tests__/caching-api-key-port.test.ts",
+          "line": 147,
+          "snippet": "await expect(port.findByHash(HASH)).rejects.toThrow(\"nats timeout\");"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
+          "repo": "sdk",
+          "file": "src/auth/__tests__/caching-api-key-port.test.ts",
+          "line": 150,
+          "snippet": "await expect(port.findByHash(HASH)).rejects.toThrow(\"nats timeout\");"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/collaboration.router.ts",
-          "line": 19,
-          "snippet": "* - Subscribe to per-entity bus (refcounted NATS bridge via"
+          "repo": "sdk",
+          "file": "src/auth/__tests__/caching-api-key-port.test.ts",
+          "line": 165,
+          "snippet": "it(\"caches a NEGATIVE result — an unknown key cannot NATS-flood the BE\", async () => {"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/collaboration.router.ts",
-          "line": 79,
-          "snippet": "// 1. Acquire per-entity bus (creates + bridges NATS on first client)"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/services-events.router.ts",
-          "line": 2,
-          "snippet": "* SSE endpoint for service registry events."
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/services-events.router.ts",
-          "line": 9,
-          "snippet": "* - service.register: microservice registered"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/services-events.router.ts",
-          "line": 11,
-          "snippet": "* - service.unregister: microservice unregistered → offline"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/system.router.ts",
-          "line": 9,
-          "snippet": "*   GET    /api/v1/system/services               → service registry list"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/system.router.ts",
-          "line": 12,
-          "snippet": "*   DELETE /api/v1/system/services/:code         → hard delete from registry"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/system.router.ts",
-          "line": 67,
-          "snippet": "// Mount the SSE events endpoint for service registry"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/__tests__/service-lifecycle-subscriber.test.ts",
+          "repo": "sdk",
+          "file": "src/auth/__tests__/edge-verification.test.ts",
           "line": 4,
-          "snippet": "// Shared mock service instance — returned by every `new ServiceRegistryService()` call"
+          "snippet": "import { MessageKeyProvider, setMessageKeyProvider } from \"../../nats/message-key-provider.js\";"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/__tests__/service-lifecycle-subscriber.test.ts",
-          "line": 17,
-          "snippet": "// Mock ServiceRegistryService — always returns the shared mockRepo instance"
+          "repo": "sdk",
+          "file": "src/auth/__tests__/http-signing.test.ts",
+          "line": 8,
+          "snippet": "import { MessageKeyProvider, setMessageKeyProvider } from \"../../nats/message-key-provider.js\";"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/__tests__/service-lifecycle-subscriber.test.ts",
-          "line": 18,
-          "snippet": "vi.mock(\"../../../modules/system/service-registry.service.js\", () => ({"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/__tests__/service-lifecycle-subscriber.test.ts",
-          "line": 19,
-          "snippet": "ServiceRegistryService: vi.fn().mockImplementation(function () { return mockRepo; }),"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/__tests__/service-lifecycle-subscriber.test.ts",
-          "line": 217,
-          "snippet": "// on service.register; the row must carry it verbatim so the operator"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/__tests__/service-register-entities-gate.test.ts",
+          "repo": "sdk",
+          "file": "src/auth/api-key-cache.ts",
           "line": 6,
-          "snippet": "* declaration must be refused BEFORE it reaches service_registry. The gate"
+          "snippet": "* `auth.apikey.byHash` NATS route — but all of them cache under the SAME"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/__tests__/service-register-entities-gate.test.ts",
+          "repo": "sdk",
+          "file": "src/auth/auth-user-serializer.ts",
+          "line": 37,
+          "snippet": "* to microservices (HTTP proxy or NATS). No secret is included — provenance"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/header-provider.ts",
+          "line": 2,
+          "snippet": "* Generic header reader abstraction — abstracts HTTP IncomingMessage and NATS Msg."
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/header-provider.ts",
+          "line": 5,
+          "snippet": "* headers through this interface, so it works with raw HTTP, Express, and NATS"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/header-provider.ts",
           "line": 10,
-          "snippet": "* NATS invokes — so the test exercises the real gate sequence, not a"
+          "snippet": "import type { Msg } from \"@nats-io/transport-node\";"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/__tests__/service-register-entities-gate.test.ts",
-          "line": 41,
-          "snippet": "vi.mock(\"../../../modules/system/service-registry.service.js\", () => ({"
+          "repo": "sdk",
+          "file": "src/auth/header-provider.ts",
+          "line": 11,
+          "snippet": "import { msgHeader } from \"../nats/msg-headers.js\";"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/nats-sub/__tests__/service-register-entities-gate.test.ts",
-          "line": 42,
-          "snippet": "ServiceRegistryService: vi.fn().mockImplementation(function () { return mockRepo; }),"
+          "repo": "sdk",
+          "file": "src/auth/header-provider.ts",
+          "line": 27,
+          "snippet": "/** Adapter for NATS Msg headers (NATS subscribers). */"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/http-signing.ts",
+          "line": 15,
+          "snippet": "* model as NATS message keys): no isolation against a compromised legitimate"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/http-signing.ts",
+          "line": 29,
+          "snippet": "import { getMessageKeyProvider } from \"../nats/message-key-provider.js\";"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/index.ts",
+          "line": 4,
+          "snippet": "* Framework-agnostic auth for HTTP + NATS. Used by BE (STANDALONE mode) and"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/index.ts",
+          "line": 34,
+          "snippet": "export { NatsApiKeyPort } from \"./ports/nats-api-key-port.js\";"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/index.ts",
+          "line": 63,
+          "snippet": "// NATS wrapper"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/index.ts",
+          "line": 64,
+          "snippet": "export { verifyNatsMessage, buildNatsAuthHeaders } from \"./verify-nats.js\";"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/auth/mfa-step-up.ts",
+          "line": 19,
+          "snippet": "import { callNats } from \"../nats/nats-routes.js\";"
         }
       ],
       "violations": []
@@ -2105,133 +1890,132 @@
         "OWASP": "A09:2021 — Security Logging"
       },
       "status": "compliant",
-      "evidenceCount": 274,
+      "evidenceCount": 72,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
         "microservices",
         "sdk"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/credentialed-migration.spec.ts",
-          "line": 191,
-          "snippet": "// (SyntaxError → generic errorHandler fallback), never a designed contract."
+          "repo": "sdk",
+          "file": "src/errors/__tests__/dal-error-mapper.test.ts",
+          "line": 32,
+          "snippet": "const mapped = mapDalError(Object.assign(new Error(\"gone\"), { code: \"ERR03\" }));"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 6,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/authentication-failed\\\",\\\"title\\\":\\\"Authentication failed\\\",\\\"status\\\":401,\\\"detail\\\":\\\"Inv"
+          "repo": "sdk",
+          "file": "src/errors/__tests__/dal-error-mapper.test.ts",
+          "line": 59,
+          "snippet": "const mapped = mapDalError(Object.assign(new Error(\"dup\"), { code: \"ERR05\", detail: { uuid: \"u\" } }));"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 11,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"https://primebrick.io/errors/VALIDATION_ERROR\\\",\\\"title\\\":\\\"Validation Error\\\",\\\"status\\\":400,\\\"det"
+          "repo": "sdk",
+          "file": "src/errors/__tests__/dal-error-mapper.test.ts",
+          "line": 65,
+          "snippet": "const mapped = mapDalError(Object.assign(new Error(\"slow\"), { code: \"ERR06\" }));"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 16,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/unauthorized\\\",\\\"title\\\":\\\"Unauthorized\\\",\\\"status\\\":401,\\\"detail\\\":\\\"No refresh token prov"
+          "repo": "sdk",
+          "file": "src/errors/__tests__/dal-error-mapper.test.ts",
+          "line": 71,
+          "snippet": "const mapped = mapDalError(Object.assign(new Error(\"canceled\"), { code: \"57014\" }));"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 23,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/authentication-failed\\\",\\\"title\\\":\\\"Token refresh failed\\\",\\\"status\\\":401,\\\"detail\\\":\\\"Inva"
+          "repo": "sdk",
+          "file": "src/errors/__tests__/dal-error-mapper.test.ts",
+          "line": 78,
+          "snippet": "const mapped = mapDalError(Object.assign(new Error(\"unique_violation\"), { code: \"23505\" }));"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 43,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/unauthorized\\\",\\\"title\\\":\\\"Unauthorized\\\",\\\"status\\\":401,\\\"detail\\\":\\\"WebAuthn session expi"
+          "repo": "sdk",
+          "file": "src/errors/__tests__/dal-error-mapper.test.ts",
+          "line": 111,
+          "snippet": "const mapped = mapDalError(Object.assign(new Error(\"nf\"), { code: \"NOT_FOUND\" }));"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 48,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/mfa-challenge-token-invalid\\\",\\\"title\\\":\\\"MFA challenge token invalid or expired\\\",\\\"status"
+          "repo": "sdk",
+          "file": "src/errors/__tests__/dal-error-mapper.test.ts",
+          "line": 117,
+          "snippet": "const mapped = mapDalError(Object.assign(new Error(\"v\"), { code: \"VALIDATION\" }));"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/credentialed-migration-baseline.json",
-          "line": 53,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/mfa-challenge-token-invalid\\\",\\\"title\\\":\\\"MFA challenge token invalid\\\",\\\"status\\\":401,\\\"de"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 56,
-          "snippet": "\"body\": \"{\\\"error\\\":\\\"unsupported_response_type\\\",\\\"error_description\\\":\\\"Only response_type=code is supported\\\"}\","
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/oauth-migration-baseline.json",
-          "line": 81,
-          "snippet": "\"body\": \"{\\\"error\\\":\\\"invalid_request\\\",\\\"error_description\\\":\\\"Missing code or state parameter from Casdoor callback\\\"}"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 56,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/validation-error\\\",\\\"title\\\":\\\"Validation error\\\",\\\"status\\\":400,\\\"detail\\\":\\\"Invalid langu"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/welcome-migration-baseline.json",
-          "line": 6,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/verification-failed\\\",\\\"title\\\":\\\"Verification failed\\\",\\\"status\\\":422,\\\"detail\\\":\\\"The inv"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/welcome-migration-baseline.json",
-          "line": 10,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/verification-failed\\\",\\\"title\\\":\\\"Verification failed\\\",\\\"status\\\":422,\\\"detail\\\":\\\"The ver"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/welcome-migration-baseline.json",
-          "line": 14,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/verification-failed\\\",\\\"title\\\":\\\"Verification failed\\\",\\\"status\\\":422,\\\"detail\\\":\\\"The ver"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/welcome-migration-baseline.json",
-          "line": 18,
-          "snippet": "\"body\": \"{\\\"type\\\":\\\"/errors/verification-failed\\\",\\\"title\\\":\\\"Verification failed\\\",\\\"status\\\":422,\\\"detail\\\":\\\"The set"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/harness.ts",
+          "repo": "sdk",
+          "file": "src/errors/dal-error-mapper.ts",
           "line": 4,
-          "snippet": "* Mounts a real Express app + the real `errorHandler`, listens on an"
+          "snippet": "* BE (Express errorHandler) and from every US microservice (Bun native"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/harness.ts",
-          "line": 11,
-          "snippet": "import { errorHandler } from \"../../../http/error-handler.js\";"
+          "repo": "sdk",
+          "file": "src/errors/dal-error-mapper.ts",
+          "line": 89,
+          "snippet": "* own error path — ApiError, database-unavailable, generic 500…)."
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/harness.ts",
-          "line": 23,
-          "snippet": "app.use(errorHandler);"
+          "repo": "sdk",
+          "file": "src/http/__tests__/oauth-route-kinds.spec.ts",
+          "line": 37,
+          "snippet": ".catch((e) => { console.error(\"handler chain rejected:\", e); if (!res.writableEnded) { res.writeHead(590); res.end(Strin"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/__tests__/rpc-router.test.ts",
+          "line": 92,
+          "snippet": "{ method: \"POST\", path: \"/strict\", permissions: [\"test.write\"], body: () => { throw new Error(\"bad body\"); }, handler: o"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/http-server.ts",
+          "line": 45,
+          "snippet": "* Every US HTTP response uses this format — same structure as the BE error handler."
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/http-server.ts",
+          "line": 55,
+          "snippet": "type: options?.type ?? `https://primebrick.io/errors/${options?.internal_code ?? \"error\"}`,"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/http-server.ts",
+          "line": 70,
+          "snippet": "* All errors (unhandled routes, route handler crashes, auth errors) are returned"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/http-server.ts",
+          "line": 71,
+          "snippet": "* as RFC 7807 Problem Details JSON — same format as the BE error handler."
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/http-server.ts",
+          "line": 121,
+          "snippet": "span.setAttribute(\"http.response.status_code\", res.statusCode);"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/http-server.ts",
+          "line": 122,
+          "snippet": "if (res.statusCode >= 500) span.setStatus({ code: SpanStatusCode.ERROR });"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/http-server.ts",
+          "line": 224,
+          "snippet": "// shared mapper — same mapping as the BE errorHandler."
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/http-server.ts",
+          "line": 232,
+          "snippet": "// Auth errors and RBAC errors carry internal_code — extract it"
+        },
+        {
+          "repo": "sdk",
+          "file": "src/http/http-server.ts",
+          "line": 233,
+          "snippet": "const isAuthError = err instanceof Error && \"internal_code\" in err;"
         }
       ],
       "violations": []
@@ -2247,132 +2031,132 @@
         "CCPA": "§1798.100(d)"
       },
       "status": "compliant",
-      "evidenceCount": 145,
+      "evidenceCount": 70,
       "violationCount": 0,
       "reposScanned": [
-        "backend",
+        "microservices",
         "dal"
       ],
       "evidence": [
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/collaboration.router.test.ts",
-          "line": 4,
-          "snippet": "* design). Field-level diffs are served by the OWNING service's paged"
+          "repo": "dal",
+          "file": "src/audit/audit-log-entity.ts",
+          "line": 26,
+          "snippet": "*   delta       jsonb   (field-level old/new diff)"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 22,
-          "snippet": "\"body\": \"{\\\"openapi\\\":\\\"3.0.3\\\",\\\"info\\\":{\\\"title\\\":\\\"System Catalog\\\",\\\"version\\\":\\\"0.1.0\\\"},\\\"servers\\\":[{\\\"url\\\":\\\"ht"
+          "repo": "dal",
+          "file": "src/audit/auditable-joins.ts",
+          "line": 78,
+          "snippet": "* @returns Array of Join expressions for selected audit fields"
         },
         {
-          "repo": "backend",
-          "file": "src/controllers/http/__tests__/fixtures/public-migration-baseline.json",
-          "line": 46,
-          "snippet": "\"body\": \"{\\\"app.retry\\\":\\\"Retry\\\",\\\"app.title\\\":\\\"Primebrick\\\",\\\"app.system\\\":\\\"System\\\",\\\"app.nav.aria\\\":\\\"Navigation\\\""
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/collaboration.router.ts",
-          "line": 9,
-          "snippet": "* Field-level diffs come from the OWNING service's paged audit endpoint"
-        },
-        {
-          "repo": "backend",
-          "file": "src/controllers/http/translations.router.ts",
-          "line": 76,
-          "snippet": "// Canonical entity list contract — `filters[i][field|op|value]` WHERE"
-        },
-        {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
+          "repo": "dal",
+          "file": "src/audit/delta-calculator.ts",
           "line": 2,
-          "snippet": "import { AuditLogEntity, Project, Filter, Sort, field, buildAuditTrailJoins, enrichAuditDeltaRefs, type EntityClass, typ"
+          "snippet": "* Delta calculator — computes field-level old/new diffs for audit trail."
         },
         {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 77,
-          "snippet": "filters: [Filter.fieldValue(field(AuditLogEntity, \"entity_uuid\"), \"=\", opts.entityUuid)],"
+          "repo": "dal",
+          "file": "src/builtin/sequence-decl.ts",
+          "line": 46,
+          "snippet": "import { Filter, field } from \"../query/dsl.js\";"
         },
         {
-          "repo": "backend",
-          "file": "src/db/audit-query-helper.ts",
-          "line": 92,
-          "snippet": "filters: [Filter.fieldValue(field(AuditLogEntity, \"entity_uuid\"), \"=\", opts.entityUuid)],"
+          "repo": "dal",
+          "file": "src/builtin/sequence-decl.ts",
+          "line": 213,
+          "snippet": "Filter.fieldValue(field(SequenceCounterEntity, \"sequence_uuid\"), \"=\", sequence_uuid),"
         },
         {
-          "repo": "backend",
-          "file": "src/http/__tests__/entity-router-check-exists.test.ts",
-          "line": 8,
-          "snippet": "*  - Query is the standard `filters[i][field]/[op]/[value]` QS bracket"
+          "repo": "dal",
+          "file": "src/builtin/sequence-decl.ts",
+          "line": 214,
+          "snippet": "Filter.fieldValue(field(SequenceCounterEntity, \"period_key\"), \"=\", period_key),"
         },
         {
-          "repo": "backend",
-          "file": "src/http/__tests__/entity-router-check-exists.test.ts",
+          "repo": "dal",
+          "file": "src/builtin/sequence-decl.ts",
+          "line": 215,
+          "snippet": "Filter.fieldValue(field(SequenceCounterEntity, \"partition_key\"), \"=\", partition_key),"
+        },
+        {
+          "repo": "dal",
+          "file": "src/builtin/sequence-decl.ts",
+          "line": 260,
+          "snippet": "Filter.fieldValue("
+        },
+        {
+          "repo": "dal",
+          "file": "src/builtin/sequence-decl.ts",
+          "line": 264,
+          "snippet": "Filter.fieldValue(field(SequenceCounterEntity, \"partition_key\"), \"=\", EMPTY_PARTITION),"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/deferred-transaction.ts",
+          "line": 24,
+          "snippet": "* `(SELECT \"field\" FROM \"__rN\")` reading the earlier branch's RETURNING row"
+        },
+        {
+          "repo": "dal",
+          "file": "src/dal/deferred-transaction.ts",
           "line": 100,
-          "snippet": "function qs(filters: Array<{ field: string; op: string; value: string }>): string {"
+          "snippet": "* rewritten to `(SELECT \"field\" FROM \"__rN\")` over the source op's RETURNING"
         },
         {
-          "repo": "backend",
-          "file": "src/http/__tests__/entity-router-check-exists.test.ts",
-          "line": 104,
-          "snippet": "`filters[${i}][field]=${encodeURIComponent(f.field)}&filters[${i}][op]=${encodeURIComponent(f.op)}&filters[${i}][value]="
+          "repo": "dal",
+          "file": "src/dal/deferred-transaction.ts",
+          "line": 334,
+          "snippet": "return `(SELECT ${quoteIdent(v.field)} FROM ${quoteIdent(`__r${v.opIndex}`)} LIMIT 1)`;"
         },
         {
-          "repo": "backend",
-          "file": "src/http/__tests__/list-query.test.ts",
-          "line": 85,
-          "snippet": "filters: '[{\"field\":\"status\",\"op\":\"=\",\"value\":\"A\"}]',"
+          "repo": "dal",
+          "file": "src/entities/config-entity-base.ts",
+          "line": 35,
+          "snippet": "* The SDK's IConfigEntity interface mirrors the field names for port-level use."
         },
         {
-          "repo": "backend",
-          "file": "src/http/list-query.ts",
-          "line": 5,
-          "snippet": "* notation (`filters[0][field]=x&filters[0][op]=ILIKE&filters[0][value]=%25x%25`),"
+          "repo": "dal",
+          "file": "src/entity/audit-delta-refs.ts",
+          "line": 23,
+          "snippet": "import { Filter, Project, field } from \"../query/dsl.js\";"
         },
         {
-          "repo": "backend",
-          "file": "src/modules/auth/sdk-auth-ports.ts",
-          "line": 173,
-          "snippet": "filters: [Filter.fieldValue(field(ApiKeyEntity, \"key_hash\"), \"=\", hash)],"
+          "repo": "dal",
+          "file": "src/entity/audit-delta-refs.ts",
+          "line": 114,
+          "snippet": "filters: [Filter.fieldValue(field(UserProfileRefEntity, \"uuid\"), \"IN\", [...userUuids])],"
         },
         {
-          "repo": "backend",
-          "file": "src/modules/auth/security-rate-limit-config.ts",
-          "line": 82,
-          "snippet": "{ filters: [Filter.fieldValue(field(ConfigEntryEntity, \"key\"), \"IN\", [...SECURITY_RATE_LIMIT_KEYS])] },"
+          "repo": "dal",
+          "file": "src/entity/audit-delta-refs.ts",
+          "line": 132,
+          "snippet": "filters: [Filter.fieldValue(field(ServiceRegistryRefEntity, \"code\"), \"IN\", [...systemCodes])],"
         },
         {
-          "repo": "backend",
-          "file": "src/modules/auth/services/auth-events.service.ts",
-          "line": 186,
-          "snippet": "Filter.fieldValue(ref, \">=\", v.value[0]),"
+          "repo": "dal",
+          "file": "src/entity/audit-delta-refs.ts",
+          "line": 159,
+          "snippet": "filters: [Filter.fieldValue(field(target.entity, uidKey as never), \"IN\", [...uuids])],"
         },
         {
-          "repo": "backend",
-          "file": "src/modules/auth/services/auth-events.service.ts",
-          "line": 187,
-          "snippet": "Filter.fieldValue(ref, \"<=\", v.value[1]),"
+          "repo": "dal",
+          "file": "src/entity/audit-query.ts",
+          "line": 14,
+          "snippet": "import { Project, Filter, Sort, field } from \"../query/dsl.js\";"
         },
         {
-          "repo": "backend",
-          "file": "src/modules/auth/services/auth-events.service.ts",
-          "line": 193,
-          "snippet": "filterExprs.push(Filter.fieldValue(ref, \"IN\", value));"
+          "repo": "dal",
+          "file": "src/entity/audit-query.ts",
+          "line": 95,
+          "snippet": "Filter.fieldValue(field(AuditLogEntity, \"entity_uuid\"), \"=\", opts.entityUuid),"
         },
         {
-          "repo": "backend",
-          "file": "src/modules/auth/services/auth-events.service.ts",
-          "line": 196,
-          "snippet": "filterExprs.push(Filter.fieldValue(ref, \"=\", value));"
-        },
-        {
-          "repo": "backend",
-          "file": "src/modules/auth/services/config-entries.service.ts",
-          "line": 285,
-          "snippet": "Filter.fieldValue(field(ConfigEntryEntity, \"key\" as any), \"=\", key),"
+          "repo": "dal",
+          "file": "src/entity/entity-service.ts",
+          "line": 247,
+          "snippet": "*  `filters[i][field]` allowlist all derive from its columns. When"
         }
       ],
       "violations": []
@@ -2381,12 +2165,12 @@
   "dependencies": {},
   "summary": {
     "totalControls": 17,
-    "compliant": 16,
-    "partiallyCompliant": 0,
-    "notFound": 0,
+    "compliant": 13,
+    "partiallyCompliant": 1,
+    "notFound": 2,
     "nonCompliant": 1,
-    "totalEvidence": 7101,
-    "totalViolations": 31,
+    "totalEvidence": 3020,
+    "totalViolations": 21,
     "unpinnedDependencies": 0
   }
 }

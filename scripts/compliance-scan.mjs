@@ -27,7 +27,7 @@ const OUTPUT_PATH = join(OUTPUT_DIR, 'compliance-report.json');
 
 // ─── Repos to scan ──────────────────────────────────────────────────────
 const REPOS = [
-  { git: 'https://github.com/michaelsogos/primebrick-v3-backend.git', slug: 'backend', dir: 'backend', label: 'Backend (primebrick-v3-backend)' },
+  // Backend standalone is deprecated: the system brick is Lancelot inside microservices.
   { git: 'https://github.com/michaelsogos/primebrick-v3-frontend.git', slug: 'frontend', dir: 'frontend', label: 'Frontend (primebrick-v3-frontend)' },
   { git: 'https://github.com/michaelsogos/primebrick-v3-microservices.git', slug: 'microservices', dir: 'microservices', label: 'Microservices (primebrick-v3-microservices)' },
   { git: 'https://github.com/michaelsogos/primebrick-v3-dal.git', slug: 'dal', dir: 'dal', label: 'DAL (primebrick-v3-dal)' },
@@ -59,7 +59,7 @@ const CONTROLS = [
     negativePatterns: [
       // If these are found, it means RBAC is bypassed somewhere
     ],
-    repos: ['backend', 'frontend', 'microservices'],
+    repos: ['microservices', 'frontend'],
     severity: 'critical',
   },
   {
@@ -77,7 +77,7 @@ const CONTROLS = [
       /\bFIDO2\b/i, /\bstep.up.*auth/i, /\bre.auth/i, /\bsecurity.guard/i,
       /\bverify.*mfa/i, /\bmfa.*verif/i,
     ],
-    repos: ['backend', 'frontend', 'sdk'],
+    repos: ['microservices', 'frontend', 'sdk'],
     severity: 'critical',
   },
   {
@@ -95,7 +95,7 @@ const CONTROLS = [
       /\bcreateAudit/i, /\bwriteAudit/i, /\baudit.*entry/i,
       /\bdelta.*calc/i, /\bAuditLog\b/i,
     ],
-    repos: ['backend', 'dal'],
+    repos: ['microservices', 'dal'],
     severity: 'high',
   },
   {
@@ -113,7 +113,7 @@ const CONTROLS = [
       /\bscope.*org/i, /\bwhere.*org/i, /\bOrgScoped/i,
       /\bmulti.tenant/i, /\btenant.*context/i,
     ],
-    repos: ['backend', 'dal', 'sdk'],
+    repos: ['microservices', 'dal', 'sdk'],
     severity: 'critical',
   },
   {
@@ -130,7 +130,7 @@ const CONTROLS = [
       /\brestore.*record/i, /\brestoreRecord/i, /\bundelete/i,
       /\bparanoid\b/i, /\bIsDeleted\b/i,
     ],
-    repos: ['backend', 'dal'],
+    repos: ['microservices', 'dal'],
     severity: 'medium',
   },
   {
@@ -148,7 +148,7 @@ const CONTROLS = [
       /\bjoi\b/i, /\bvalidate\(/i, /\bvalidation.*schema/i,
       /\bbody.*validation/i, /\binput.*valid/i,
     ],
-    repos: ['backend', 'microservices', 'sdk', 'dal'],
+    repos: ['microservices', 'sdk', 'dal'],
     severity: 'high',
   },
   {
@@ -166,7 +166,7 @@ const CONTROLS = [
       /\bSameSite\b/i, /\bHSTS\b/i, /\bssl.*redirect/i,
       /\bsecure.*protocol/i,
     ],
-    repos: ['backend', 'frontend'],
+    repos: ['microservices', 'frontend'],
     severity: 'high',
   },
   {
@@ -182,7 +182,7 @@ const CONTROLS = [
       /\brate.*limit/i, /\brateLimit/i, /\bthrottle/i, /\btoo.many.request/i,
       /\b429\b/, /\bslow.*down/i,
     ],
-    repos: ['backend', 'microservices'],
+    repos: ['microservices'],
     severity: 'medium',
   },
   {
@@ -200,7 +200,7 @@ const CONTROLS = [
       /\bbearer\b/i, /\bverify.*token/i, /\btoken.*verify/i,
       /\bjsonwebtoken\b/i, /\bjwt.*sign/i, /\bjwt.*verify/i,
     ],
-    repos: ['backend', 'frontend', 'sdk', 'microservices'],
+    repos: ['microservices', 'frontend', 'sdk'],
     severity: 'high',
   },
   {
@@ -217,7 +217,7 @@ const CONTROLS = [
       /\bauthorization.*code/i, /\bauth.*flow/i, /\bclient_id\b/i,
       /\bclient_secret\b/i, /\btoken.*endpoint/i, /well-known.*oauth/i,
     ],
-    repos: ['backend', 'frontend', 'sdk'],
+    repos: ['microservices', 'frontend', 'sdk'],
     severity: 'high',
   },
   {
@@ -234,7 +234,7 @@ const CONTROLS = [
       /\bprepared.*statement/i, /\bplaceholder/i, /\b\$1\b/, /\b\$2\b/,
       /\bpg.*query/i, /\bpool.*query/i, /\bclient.*query/i,
     ],
-    repos: ['backend', 'dal'],
+    repos: ['microservices', 'dal'],
     severity: 'critical',
   },
   {
@@ -256,7 +256,7 @@ const CONTROLS = [
       /secret\s*[:=]\s*["'][^"']{8,}["']/i,
       /api[_-]?key\s*[:=]\s*["'][^"']{10,}["']/i,
     ],
-    repos: ['backend', 'frontend', 'microservices', 'sdk', 'dal'],
+    repos: ['microservices', 'frontend', 'sdk', 'dal'],
     severity: 'critical',
   },
   {
@@ -271,7 +271,7 @@ const CONTROLS = [
       /\bCORS\b/i, /\bcors\b/i, /\bAccess-Control-Allow-Origin/i,
       /\ballowed.*origin/i, /\borigin.*whitelist/i,
     ],
-    repos: ['backend', 'microservices'],
+    repos: ['microservices'],
     severity: 'medium',
   },
   {
@@ -287,7 +287,7 @@ const CONTROLS = [
       /\/healthz\b/i, /\/ready\b/i, /\/readiness/i, /\/liveness/i,
       /\bservice.*registry/i, /\bheartbeat/i,
     ],
-    repos: ['backend', 'microservices', 'sdk'],
+    repos: ['microservices', 'sdk'],
     severity: 'low',
   },
   {
@@ -302,7 +302,7 @@ const CONTROLS = [
       /\bservice.*registry/i, /\bserviceRegistry/i, /\bNATS\b/i, /\bnats\b/i,
       /\bregister.*service/i, /\bservice.*register/i, /\bmicroservice.*standard/i,
     ],
-    repos: ['backend', 'microservices', 'sdk'],
+    repos: ['microservices', 'sdk'],
     severity: 'low',
   },
   {
@@ -318,7 +318,7 @@ const CONTROLS = [
       /\bAppError\b/i, /\bHttpError\b/i, /\berror.*middleware/i,
       /\bstatusCode\b/i, /\berror.*code\b/i,
     ],
-    repos: ['backend', 'microservices', 'sdk'],
+    repos: ['microservices', 'sdk'],
     severity: 'low',
   },
   {
@@ -335,7 +335,7 @@ const CONTROLS = [
       /\bexclude.*field/i, /\bstrip.*field/i, /\bfilter.*field/i,
       /\bvisible.*field/i, /\bauthorized.*field/i,
     ],
-    repos: ['backend', 'dal'],
+    repos: ['microservices', 'dal'],
     severity: 'medium',
   },
 ];
