@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Bedivere Security Catalog",
+    "title": "Bedivere API",
     "version": "3.6.7",
     "description": "Bedivere security service — anomaly custody, detection alerting, breach-response support. Ships config_entry surface at birth; domain entities land with the detection increments"
   },

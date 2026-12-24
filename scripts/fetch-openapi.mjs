@@ -56,13 +56,16 @@ const generatedDir = join(projectRoot, 'src');
 // Catalog labels by brick code — spec info.titles are inconsistent
 // ("AI Catalog", "CRM", "EmailSender Catalog", ...), the catalog is not.
 const BRICK_LABELS = {
-  system: 'System Brick',
   lancelot: 'Lancelot',
-  ai: 'AI',
+  avalon: 'Avalon',
+  bedivere: 'Bedivere',
+  blaise: 'Blaise',
+  chancellor: 'Chancellor',
   crm: 'CRM',
-  emailsender: 'EmailSender',
-  'job-handler': 'Job Handler',
-  webhook: 'Webhook',
+  galahad: 'Galahad',
+  herald: 'Herald',
+  kay: 'Kay',
+  nimue: 'Nimue',
   mcp: 'MCP',
 };
 
@@ -212,9 +215,12 @@ const extractedApis = [];
 const missingArtifacts = [];
 
 function writeSpec(code, spec, categoryLabel) {
+  const label = brickLabel(code, spec);
+  // Normalize the displayed title too: upstream titles still carry
+  // pre-rename names ("Job Handler", "KMS Catalog", "AI Catalog").
+  if (spec.info) spec.info.title = code === 'mcp' ? 'MCP' : `${label} API`;
   const outFile = join(apisDir, `${code}.json`);
   writeFileSync(outFile, JSON.stringify(spec, null, 2), 'utf-8');
-  const label = brickLabel(code, spec);
   const paths = Object.keys(spec.paths || {}).length;
   console.log(`  ${label}: apis/${code}.json (${paths} paths)`);
   extractedApis.push({

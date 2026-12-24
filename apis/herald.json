@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Herald Catalog",
+    "title": "Herald API",
     "version": "3.6.7",
     "description": "Email provider configuration and email sending microservice"
   },

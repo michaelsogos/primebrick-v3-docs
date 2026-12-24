@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Webhook Ingress",
+    "title": "Kay API",
     "version": "3.6.7",
     "description": "Inbound webhook ingress — forwards requests verbatim to the target microservice via JetStream"
   },

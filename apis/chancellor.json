@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Job Handler",
+    "title": "Chancellor API",
     "version": "3.6.7",
     "description": "Scheduled/manual job engine — job_trigger, job_schedule, job_run entity catalog plus schedule-arm and run-stats actions and module FE assets"
   },
