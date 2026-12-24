@@ -6,70 +6,6 @@ import type { Navigation } from "zudoku";
 export const userGuideNav: Navigation = [
   {
     "type": "category",
-    "label": "Using PrimeBrick",
-    "icon": "book-open",
-    "stack": true,
-    "items": [
-      "backend/guide/rbac",
-      "backend/guide/collaboration",
-      "backend/guide/modules",
-      "backend/guide/security-and-mfa",
-      "backend/guide/data-protection",
-      "backend/guide/key-custody",
-      {
-        "type": "category",
-        "label": "Generated",
-        "collapsed": true,
-        "items": [
-          "backend/guide/generated/users",
-          "backend/guide/generated/users-create",
-          "backend/guide/generated/users-edit",
-          "backend/guide/generated/roles",
-          "backend/guide/generated/roles-create",
-          "backend/guide/generated/roles-edit",
-          "backend/guide/generated/organizations",
-          "backend/guide/generated/organizations-create",
-          "backend/guide/generated/organizations-edit",
-          "backend/guide/generated/configurations",
-          "backend/guide/generated/configurations-create",
-          "backend/guide/generated/modules",
-          "backend/guide/generated/modules-edit",
-          "backend/guide/generated/profile",
-          "backend/guide/generated/clients-create",
-          "backend/guide/generated/clients-edit",
-          "backend/guide/generated/clients",
-          "backend/guide/generated/credentials",
-          "backend/guide/generated/migrations",
-          "backend/guide/generated/templates",
-          "backend/guide/generated/translations",
-          "backend/guide/generated/custody"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "Manual",
-        "collapsed": true,
-        "items": [
-          "backend/guide/manual/migrations"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "Reference",
-        "collapsed": true,
-        "items": [
-          "backend/guide/reference/entity-api-catalog",
-          "backend/guide/reference/entity-field-reference",
-          "backend/guide/reference/filter-operator-reference",
-          "backend/guide/reference/filter-syntax-guide",
-          "backend/guide/reference/navigation-map"
-        ]
-      },
-      "backend/guide/audit-trail"
-    ]
-  },
-  {
-    "type": "category",
     "label": "Brick Guides",
     "icon": "boxes",
     "stack": true,
@@ -315,30 +251,6 @@ export const userGuideNav: Navigation = [
 ];
 
 export const developerGuideNav: Navigation = [
-  {
-    "type": "category",
-    "label": "Backend",
-    "icon": "server",
-    "items": [
-      "backend/dev/overview",
-      "backend/dev/architecture",
-      "backend/dev/api-conventions",
-      "backend/dev/entity-metadata",
-      "backend/dev/entity-crud-pipeline",
-      "backend/dev/entities-crud",
-      "backend/dev/module-navigation",
-      "backend/dev/service-registry",
-      "backend/dev/mcp",
-      "backend/dev/oauth-dcr",
-      "backend/dev/proxy",
-      "backend/dev/secrets-engine",
-      "backend/dev/translations",
-      "backend/dev/authentication",
-      "backend/dev/rbac",
-      "backend/dev/environment-configuration",
-      "backend/dev/collaboration"
-    ]
-  },
   {
     "type": "category",
     "label": "Frontend & UI",

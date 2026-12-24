@@ -90,12 +90,14 @@ pnpm install
    shallow-cloned FE repo (`.tmp-repo-sync/frontend/`) to `public/vpat/`.
    Skips gracefully if the FE repo doesn't have it yet.
 3. **`fetch-openapi.mjs`** — builds the API catalog from each brick's
-   committed OpenAPI artifact: backend `docs/openapi.json` →
-   `apis/system.json` + `apis/mcp.json` (MCP paths split out), each
-   microservice brick's `<svc>/docs/openapi.json` → `apis/<svc>.json`.
+   committed OpenAPI artifact: Lancelot (system brick)
+   `lancelot/docs/openapi.json` → `apis/lancelot.json` + `apis/mcp.json`
+   (MCP paths split out), each other brick's `<svc>/docs/openapi.json`
+   → `apis/<svc>.json`.
    Bricks are discovered generically (`primebrick-*` packages minus
    `EXCLUDED_SERVICES`); a brick without its artifact is reported in a
-   loud error banner (`REQUIRE_BRICK_SPECS=1` fails the build). Also
+   loud error banner and fails the build
+   (`REQUIRE_BRICK_SPECS=0` overrides). Also
    generates `src/generated-apis.ts` for Zudoku's API Catalog config.
 4. **`generate-nav.mjs`** — generates `src/generated-nav.ts` with the two
    audience sidebar trees (`userGuideNav`, `developerGuideNav`). Which
@@ -114,8 +116,8 @@ pnpm install
    `public/**` → `dist/**` (including the generated PDFs).
 
 > ⚠️ There is intentionally **no in-repo reference generator**: per-entity /
-> filter / navigation reference pages are generated **inside the backend repo**
-> (`primebrick-be-v3` → `pnpm generate:docs`, wired into `prebuild`) and synced
+> filter / navigation reference pages are generated **inside the microservices repo**
+> (per brick → `generate:docs`, wired into `prebuild`) and synced
 > here from `docs/user-guide/generated/` like any other page. The retired
 > `scripts/generate-reference-docs.mjs` was removed — do not resurrect it.
 

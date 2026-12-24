@@ -320,8 +320,8 @@ if (missingArtifacts.length > 0) {
   console.error('Each brick must emit docs/openapi.json from its route');
   console.error('declaration (handler.spec) in generate:docs and commit it.');
   console.error('================================================================\n');
-  if (process.env.REQUIRE_BRICK_SPECS === '1') {
-    console.error('REQUIRE_BRICK_SPECS=1 — failing the build.');
+  if (process.env.REQUIRE_BRICK_SPECS !== '0') {
+    console.error('Failing the build (set REQUIRE_BRICK_SPECS=0 to override).');
     process.exit(1);
   }
 }

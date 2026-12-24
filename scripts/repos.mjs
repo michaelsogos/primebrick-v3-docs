@@ -10,7 +10,7 @@
  * audience world it belongs to (`users` → User Guide tab, `developers` →
  * Developer Guide tab) and the sidebar category it lands in. The top bar
  * is organized by reader, never by repo type — a repo with both tiers
- * (backend, microservices) appears in both worlds, each time with only
+ * (microservices) appears in both worlds, each time with only
  * that world's pages. A tier without metadata is an orphan and
  * generate-nav.mjs fails the build until it is assigned a world.
  *
@@ -20,18 +20,6 @@
  * otherwise crowd the sidebar.
  */
 export const REPOS = [
-  {
-    // DEPRECATED: the backend is now Lancelot, a brick in the
-    // microservices repo. This entry stays only until Lancelot's docs
-    // land on microservices main; then remove it and the Using
-    // PrimeBrick / Backend sidebar categories come from Lancelot.
-    git: 'https://github.com/michaelsogos/primebrick-v3-backend.git',
-    slug: 'backend',
-    tiers: {
-      guide: { audience: 'users', label: 'Using PrimeBrick', icon: 'book-open', stack: true },
-      dev: { audience: 'developers', label: 'Backend', icon: 'server' },
-    },
-  },
   {
     git: 'https://github.com/michaelsogos/primebrick-v3-frontend.git',
     slug: 'frontend',
