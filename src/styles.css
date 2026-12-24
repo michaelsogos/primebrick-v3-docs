@@ -137,3 +137,39 @@ nav [data-slot="input-group"] {
   color: color-mix(in srgb, currentColor 30%, transparent);
   user-select: none;
 }
+
+/* API Catalog card avatars: Zudoku renders a letter avatar with no icon
+   option in ApiCatalogItem, so swap in the brick hex artwork (same set as
+   the website team-bricks page, public/bricks/*.webp) keyed by card href.
+   CRM has no hex (excluded from the hex team) and keeps its letter;
+   MCP uses the central Camelot hex. */
+a[href^="/catalog/"] .size-10 {
+  background-color: transparent;
+}
+a[href="/catalog/lancelot"] .size-10,
+a[href="/catalog/avalon"] .size-10,
+a[href="/catalog/bedivere"] .size-10,
+a[href="/catalog/blaise"] .size-10,
+a[href="/catalog/chancellor"] .size-10,
+a[href="/catalog/galahad"] .size-10,
+a[href="/catalog/herald"] .size-10,
+a[href="/catalog/kay"] .size-10,
+a[href="/catalog/nimue"] .size-10,
+a[href="/catalog/mcp"] .size-10 {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: transparent;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+a[href="/catalog/lancelot"] .size-10 { background-image: url("/bricks/lancelot.webp"); }
+a[href="/catalog/avalon"] .size-10 { background-image: url("/bricks/avalon.webp"); }
+a[href="/catalog/bedivere"] .size-10 { background-image: url("/bricks/bedivere.webp"); }
+a[href="/catalog/blaise"] .size-10 { background-image: url("/bricks/blaise.webp"); }
+a[href="/catalog/chancellor"] .size-10 { background-image: url("/bricks/chancellor.webp"); }
+a[href="/catalog/galahad"] .size-10 { background-image: url("/bricks/galahad.webp"); }
+a[href="/catalog/herald"] .size-10 { background-image: url("/bricks/herald.webp"); }
+a[href="/catalog/kay"] .size-10 { background-image: url("/bricks/kay.webp"); }
+a[href="/catalog/nimue"] .size-10 { background-image: url("/bricks/nimue.webp"); }
+a[href="/catalog/mcp"] .size-10 { background-image: url("/bricks/camelot.webp"); }
