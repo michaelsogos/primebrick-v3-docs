@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "KMS Catalog",
+    "title": "Galahad API",
     "version": "3.6.7",
     "description": "Key management service — memory-mesh custody status, anchor ceremony and custody probes (FLE M2)"
   },

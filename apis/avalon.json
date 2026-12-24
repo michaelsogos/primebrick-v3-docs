@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Avalon Catalog",
+    "title": "Avalon API",
     "version": "3.6.7",
     "description": "Primebrick integrated object storage — S3-compatible, scan-gated, tenant-aligned (arch-object-storage T3)"
   },

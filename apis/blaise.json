@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Blaise Catalog",
+    "title": "Blaise API",
     "version": "3.6.7",
     "description": "Blaise — document rendering brick: document_template registry, generation_request persistent queue, generation_log user-visible surface"
   },

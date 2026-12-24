@@ -31,30 +31,6 @@ export const generatedApis: ZudokuConfig["apis"] = [
   },
   {
     type: "file",
-    input: "./apis/nimue.json",
-    path: "/catalog/nimue",
-    label: "AI",
-    options: {
-      disableSecurity: false,
-      expandAllTags: true,
-      showInfoPage: true,
-      examplesLanguage: "js",
-      schemaDownload: {
-        enabled: true,
-        fileName: "primebrick-nimue",
-      },
-    },
-    categories: [
-          {
-                "label": "Bricks",
-                "tags": [
-                      "AI"
-                ]
-          }
-    ],
-  },
-  {
-    type: "file",
     input: "./apis/avalon.json",
     path: "/catalog/avalon",
     label: "Avalon",
@@ -81,7 +57,7 @@ export const generatedApis: ZudokuConfig["apis"] = [
     type: "file",
     input: "./apis/bedivere.json",
     path: "/catalog/bedivere",
-    label: "Bedivere Security",
+    label: "Bedivere",
     options: {
       disableSecurity: false,
       expandAllTags: true,
@@ -96,7 +72,7 @@ export const generatedApis: ZudokuConfig["apis"] = [
           {
                 "label": "Bricks",
                 "tags": [
-                      "Bedivere Security"
+                      "Bedivere"
                 ]
           }
     ],
@@ -127,6 +103,30 @@ export const generatedApis: ZudokuConfig["apis"] = [
   },
   {
     type: "file",
+    input: "./apis/chancellor.json",
+    path: "/catalog/chancellor",
+    label: "Chancellor",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-chancellor",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "Chancellor"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
     input: "./apis/crm.json",
     path: "/catalog/crm",
     label: "CRM",
@@ -145,6 +145,30 @@ export const generatedApis: ZudokuConfig["apis"] = [
                 "label": "Bricks",
                 "tags": [
                       "CRM"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/galahad.json",
+    path: "/catalog/galahad",
+    label: "Galahad",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-galahad",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "Galahad"
                 ]
           }
     ],
@@ -175,57 +199,9 @@ export const generatedApis: ZudokuConfig["apis"] = [
   },
   {
     type: "file",
-    input: "./apis/chancellor.json",
-    path: "/catalog/chancellor",
-    label: "Job Handler",
-    options: {
-      disableSecurity: false,
-      expandAllTags: true,
-      showInfoPage: true,
-      examplesLanguage: "js",
-      schemaDownload: {
-        enabled: true,
-        fileName: "primebrick-chancellor",
-      },
-    },
-    categories: [
-          {
-                "label": "Bricks",
-                "tags": [
-                      "Job Handler"
-                ]
-          }
-    ],
-  },
-  {
-    type: "file",
-    input: "./apis/galahad.json",
-    path: "/catalog/galahad",
-    label: "KMS",
-    options: {
-      disableSecurity: false,
-      expandAllTags: true,
-      showInfoPage: true,
-      examplesLanguage: "js",
-      schemaDownload: {
-        enabled: true,
-        fileName: "primebrick-galahad",
-      },
-    },
-    categories: [
-          {
-                "label": "Bricks",
-                "tags": [
-                      "KMS"
-                ]
-          }
-    ],
-  },
-  {
-    type: "file",
     input: "./apis/kay.json",
     path: "/catalog/kay",
-    label: "Webhook Ingress",
+    label: "Kay",
     options: {
       disableSecurity: false,
       expandAllTags: true,
@@ -240,7 +216,31 @@ export const generatedApis: ZudokuConfig["apis"] = [
           {
                 "label": "Bricks",
                 "tags": [
-                      "Webhook Ingress"
+                      "Kay"
+                ]
+          }
+    ],
+  },
+  {
+    type: "file",
+    input: "./apis/nimue.json",
+    path: "/catalog/nimue",
+    label: "Nimue",
+    options: {
+      disableSecurity: false,
+      expandAllTags: true,
+      showInfoPage: true,
+      examplesLanguage: "js",
+      schemaDownload: {
+        enabled: true,
+        fileName: "primebrick-nimue",
+      },
+    },
+    categories: [
+          {
+                "label": "Bricks",
+                "tags": [
+                      "Nimue"
                 ]
           }
     ],

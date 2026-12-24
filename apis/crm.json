@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "CRM",
+    "title": "CRM API",
     "version": "3.6.7",
     "description": "CRM module — customer domain entity owned by the crm service"
   },
