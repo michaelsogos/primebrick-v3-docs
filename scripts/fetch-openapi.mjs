@@ -214,8 +214,40 @@ mkdirSync(apisDir, { recursive: true });
 const extractedApis = [];
 const missingArtifacts = [];
 
+// PrimeBrick is installed on the customer's own infrastructure, so the
+// try-it REPL must let the reader point at their instance. Declare the
+// server as OpenAPI variables (protocol/host/port) with the brick's local
+// development endpoint as default; Zudoku renders an editable panel for
+// them and the playground calls the resolved URL.
+const DEFAULT_PORTS = { kay: '3005' };
+function instanceServer(code, spec) {
+  const declared = spec.servers?.[0]?.url || '';
+  const match = declared.match(/^(https?):\/\/([^/:]+)(?::(\d+))?/);
+  const protocol = match?.[1] || 'http';
+  const host = match?.[2] || 'localhost';
+  const port = match?.[3] || DEFAULT_PORTS[code] || '3001';
+  return [
+    {
+      url: '{protocol}://{host}:{port}',
+      description: 'Your PrimeBrick instance',
+      variables: {
+        protocol: {
+          default: protocol,
+          description: 'http for local development, https for a deployed instance',
+        },
+        host: {
+          default: host,
+          description: 'Hostname or IP where your PrimeBrick instance is reachable',
+        },
+        port: { default: port, description: 'Port of this service on your instance' },
+      },
+    },
+  ];
+}
+
 function writeSpec(code, spec, categoryLabel) {
   const label = brickLabel(code, spec);
+  spec.servers = instanceServer(code, spec);
   // Normalize the displayed title too: upstream titles still carry
   // pre-rename names ("Job Handler", "KMS Catalog", "AI Catalog").
   if (spec.info) spec.info.title = code === 'mcp' ? 'MCP' : `${label} API`;

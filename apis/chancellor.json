@@ -7,8 +7,22 @@
   },
   "servers": [
     {
-      "url": "http://localhost:3006",
-      "description": "Local development server"
+      "url": "{protocol}://{host}:{port}",
+      "description": "Your PrimeBrick instance",
+      "variables": {
+        "protocol": {
+          "default": "http",
+          "description": "http for local development, https for a deployed instance"
+        },
+        "host": {
+          "default": "localhost",
+          "description": "Hostname or IP where your PrimeBrick instance is reachable"
+        },
+        "port": {
+          "default": "3006",
+          "description": "Port of this service on your instance"
+        }
+      }
     }
   ],
   "security": [
