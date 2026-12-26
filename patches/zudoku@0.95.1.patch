@@ -1,0 +1,69 @@
+diff --git a/src/lib/plugins/openapi/Endpoint.tsx b/src/lib/plugins/openapi/Endpoint.tsx
+index 9b7c3e41076fbd173a2088781442474b6778dd8a..941e7d70268357282754e1e157e0fb68861b5d54 100644
+--- a/src/lib/plugins/openapi/Endpoint.tsx
++++ b/src/lib/plugins/openapi/Endpoint.tsx
+@@ -105,7 +105,7 @@ const ServerVariableInput = ({
+   );
+ };
+ 
+-const ServerVariablesPopover = ({
++export const ServerVariablesPopover = ({
+   resolvedServer,
+   variables,
+   variableValues,
+@@ -187,6 +187,8 @@ const ServerVariablesPopover = ({
+ };
+ 
+ export const Endpoint = () => {
++  // PrimeBrick patch: server variables live in the Test dialog, not per section.
++  return null;
+   const { input, type } = useOasConfig();
+   const query = useCreateQuery(ServersQuery, { input, type });
+   const result = useSuspenseQuery(query);
+diff --git a/src/lib/plugins/openapi/playground/Playground.tsx b/src/lib/plugins/openapi/playground/Playground.tsx
+index d9e51610105a715698d1d997290bc989f724917e..57e1027c721a08bb464e3042dc73b9435853f0a9 100644
+--- a/src/lib/plugins/openapi/playground/Playground.tsx
++++ b/src/lib/plugins/openapi/playground/Playground.tsx
+@@ -35,6 +35,7 @@ import type {
+   SecuritySchemeType,
+ } from "../graphql/graphql.js";
+ import type { Content } from "../interfaces.js";
++import { ServerVariablesPopover } from "../Endpoint.js";
+ import { type ServerWithVariables, useSelectedServer } from "../state.js";
+ import { getServerLabel } from "../util/resolveServerUrl.js";
+ import { AuthorizeDialog } from "./AuthorizeDialog.js";
+@@ -229,6 +230,9 @@ export const Playground = ({
+     selectedServer,
+     setSelectedServer,
+     resolvedServer,
++    variables,
++    variableValues,
++    setVariable,
+     serverVariableOverrides,
+   } = useSelectedServer(servers);
+   const [showSelectIdentity, setShowSelectIdentity] = useState(false);
+@@ -523,7 +527,7 @@ export const Playground = ({
+       {server ? (
+         <span>{server.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+       ) : (
+-        servers.length > 1 && (
++        servers.length >= 1 && (
+           <Select
+             onValueChange={(value) => {
+               startTransition(() => setSelectedServer(value));
+@@ -550,6 +554,15 @@ export const Playground = ({
+           </Select>
+         )
+       )}
++      {variables.length > 0 && (
++        <ServerVariablesPopover
++          key={selectedServer}
++          resolvedServer={resolvedServer}
++          variables={variables}
++          variableValues={variableValues}
++          setVariable={setVariable}
++        />
++      )}
+     </div>
+   );
+ 

@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  zudoku@0.95.1:
+    hash: 7796bd659dd100ce97bac9dd1fee60f80a650e8a36647a049892e5f7b50a0784
+    path: patches/zudoku@0.95.1.patch
+
 importers:
 
   .:
@@ -19,7 +24,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       zudoku:
         specifier: 0.95.1
-        version: 0.95.1(@opentelemetry/api@1.9.1)(@oxc-project/types@0.156.0)(@types/json-schema@7.0.15)(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.33.0)(mermaid@11.16.0)(oxc-parser@0.134.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.19)(rollup@4.62.2)(tsx@4.23.15)(use-sync-external-store@1.7.0(react@19.3.1))
+        version: 0.95.1(patch_hash=7796bd659dd100ce97bac9dd1fee60f80a650e8a36647a049892e5f7b50a0784)(@opentelemetry/api@1.9.1)(@oxc-project/types@0.156.0)(@types/json-schema@7.0.15)(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.33.0)(mermaid@11.16.0)(oxc-parser@0.134.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.19)(rollup@4.62.2)(tsx@4.23.15)(use-sync-external-store@1.7.0(react@19.3.1))
     devDependencies:
       '@types/node':
         specifier: 22.20.1
@@ -802,12 +807,6 @@ packages:
   '@napi-rs/nice@1.1.1':
     resolution: {integrity: sha512-xJIPs+bYuc9ASBl+cvGsKbGrJmS6fAKaSZCnT0lhahT5rhA2VVy9/EcIgd2JhtEuFOJNx7UHNn/qiTPTY4nrQw==}
     engines: {node: '>= 10'}
-
-  '@napi-rs/wasm-runtime@1.1.6':
-    resolution: {integrity: sha512-ZLv/JdUfkvOy9eCnnBaGfiO+XimbjebAeO+MRQqD/B+FR1tnRN0tpKSJHRbE8sFfS6aqsXZ67TQjfwfsxULVbg==}
-    peerDependencies:
-      '@emnapi/core': ^1.7.1
-      '@emnapi/runtime': ^1.7.1
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -5006,7 +5005,7 @@ snapshots:
   '@emnapi/core@1.10.0':
     dependencies:
       '@emnapi/wasi-threads': 1.2.1
-      tslib: 2.8.1
+      tslib: 2.9.1
     optional: true
 
   '@emnapi/core@2.0.0-beta.2':
@@ -5017,7 +5016,7 @@ snapshots:
 
   '@emnapi/runtime@1.10.0':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
     optional: true
 
   '@emnapi/runtime@1.11.3':
@@ -5032,7 +5031,7 @@ snapshots:
 
   '@emnapi/wasi-threads@1.2.1':
     dependencies:
-      tslib: 2.8.1
+      tslib: 2.9.1
     optional: true
 
   '@emnapi/wasi-threads@2.2.0':
@@ -5538,7 +5537,7 @@ snapshots:
       '@napi-rs/nice-win32-x64-msvc': 1.1.1
     optional: true
 
-  '@napi-rs/wasm-runtime@1.1.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
+  '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
     dependencies:
       '@emnapi/core': 1.10.0
       '@emnapi/runtime': 1.10.0
@@ -5623,7 +5622,7 @@ snapshots:
     dependencies:
       '@emnapi/core': 1.10.0
       '@emnapi/runtime': 1.10.0
-      '@napi-rs/wasm-runtime': 1.1.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)
+      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)
     optional: true
 
   '@oxc-parser/binding-win32-arm64-msvc@0.134.0':
@@ -9925,7 +9924,7 @@ snapshots:
 
   zod@4.6.7: {}
 
-  zudoku@0.95.1(@opentelemetry/api@1.9.1)(@oxc-project/types@0.156.0)(@types/json-schema@7.0.15)(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.33.0)(mermaid@11.16.0)(oxc-parser@0.134.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.19)(rollup@4.62.2)(tsx@4.23.15)(use-sync-external-store@1.7.0(react@19.3.1)):
+  zudoku@0.95.1(patch_hash=7796bd659dd100ce97bac9dd1fee60f80a650e8a36647a049892e5f7b50a0784)(@opentelemetry/api@1.9.1)(@oxc-project/types@0.156.0)(@types/json-schema@7.0.15)(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.33.0)(mermaid@11.16.0)(oxc-parser@0.134.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.19)(rollup@4.62.2)(tsx@4.23.15)(use-sync-external-store@1.7.0(react@19.3.1)):
     dependencies:
       '@apidevtools/json-schema-ref-parser': 16.0.5(@types/json-schema@7.0.15)
       '@base-ui/react': 1.10.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
