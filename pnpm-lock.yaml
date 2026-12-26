@@ -6,7 +6,7 @@ settings:
 
 patchedDependencies:
   zudoku@0.95.1:
-    hash: 4a81a65cae8a6da97d4c04fd00dbdca5e0dcf7a326139017f453b7944b4692e7
+    hash: f8836f2fc785c824bac9a5a6e9cbe9b6d1d2f5b60c713271a40cc7a56d094a2f
     path: patches/zudoku@0.95.1.patch
 
 importers:
@@ -24,7 +24,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       zudoku:
         specifier: 0.95.1
-        version: 0.95.1(patch_hash=4a81a65cae8a6da97d4c04fd00dbdca5e0dcf7a326139017f453b7944b4692e7)(@opentelemetry/api@1.9.1)(@oxc-project/types@0.156.0)(@types/json-schema@7.0.15)(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.33.0)(mermaid@11.16.0)(oxc-parser@0.134.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.19)(rollup@4.62.2)(tsx@4.23.15)(use-sync-external-store@1.7.0(react@19.3.1))
+        version: 0.95.1(patch_hash=f8836f2fc785c824bac9a5a6e9cbe9b6d1d2f5b60c713271a40cc7a56d094a2f)(@opentelemetry/api@1.9.1)(@oxc-project/types@0.156.0)(@types/json-schema@7.0.15)(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.33.0)(mermaid@11.16.0)(oxc-parser@0.134.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.19)(rollup@4.62.2)(tsx@4.23.15)(use-sync-external-store@1.7.0(react@19.3.1))
     devDependencies:
       '@types/node':
         specifier: 22.20.1
@@ -9924,7 +9924,7 @@ snapshots:
 
   zod@4.6.7: {}
 
-  zudoku@0.95.1(patch_hash=4a81a65cae8a6da97d4c04fd00dbdca5e0dcf7a326139017f453b7944b4692e7)(@opentelemetry/api@1.9.1)(@oxc-project/types@0.156.0)(@types/json-schema@7.0.15)(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.33.0)(mermaid@11.16.0)(oxc-parser@0.134.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.19)(rollup@4.62.2)(tsx@4.23.15)(use-sync-external-store@1.7.0(react@19.3.1)):
+  zudoku@0.95.1(patch_hash=f8836f2fc785c824bac9a5a6e9cbe9b6d1d2f5b60c713271a40cc7a56d094a2f)(@opentelemetry/api@1.9.1)(@oxc-project/types@0.156.0)(@types/json-schema@7.0.15)(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.33.0)(mermaid@11.16.0)(oxc-parser@0.134.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.19)(rollup@4.62.2)(tsx@4.23.15)(use-sync-external-store@1.7.0(react@19.3.1)):
     dependencies:
       '@apidevtools/json-schema-ref-parser': 16.0.5(@types/json-schema@7.0.15)
       '@base-ui/react': 1.10.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
