@@ -154,7 +154,7 @@ index 9b7c3e41076fbd173a2088781442474b6778dd8a..699db0abd0db0b8b9e1fef48885f17ce
    const query = useCreateQuery(ServersQuery, { input, type });
    const result = useSuspenseQuery(query);
 diff --git a/src/lib/plugins/openapi/playground/Playground.tsx b/src/lib/plugins/openapi/playground/Playground.tsx
-index d9e51610105a715698d1d997290bc989f724917e..0ff4a8977f40b7d35638428794b421e87a9662d8 100644
+index d9e51610105a715698d1d997290bc989f724917e..b1461e939b0ed4b400cab2442c35f9f3ee16f33a 100644
 --- a/src/lib/plugins/openapi/playground/Playground.tsx
 +++ b/src/lib/plugins/openapi/playground/Playground.tsx
 @@ -35,6 +35,7 @@ import type {
@@ -232,9 +232,9 @@ index d9e51610105a715698d1d997290bc989f724917e..0ff4a8977f40b7d35638428794b421e8
 -    </div>
 +      <div className="relative flex-1 min-w-0">
 +        <button type="button" aria-label="Select server" onClick={()=>setServerListOpen(!serverListOpen)} className="w-full px-2 py-1.5 font-mono text-xs text-left cursor-pointer flex items-center justify-between gap-2">
-+          <span className="truncate">{serverLabel(resolvedServer).name ? <>{serverLabel(resolvedServer).name} <span className="text-blue-700">({serverLabel(resolvedServer).url})</span></> : serverLabel(resolvedServer).url}</span><span>▾</span>
++          <span className="truncate">{serverLabel(resolvedServer).name ? <>{serverLabel(resolvedServer).name} <span className="text-blue-700 font-bold">({serverLabel(resolvedServer).url})</span></> : serverLabel(resolvedServer).url}</span><span>▾</span>
 +        </button>
-+        {serverListOpen && <div className="absolute z-50 top-full left-0 right-0 mt-1 border rounded-md bg-background shadow-xl overflow-hidden">{serverOptions.map((o)=>(<button key={o} type="button" onClick={()=>{try{const u=new URL(o);setVariable("protocol",u.protocol.replace(":",""));setVariable("host",u.hostname);setVariable("port",u.port);}catch{} setServerListOpen(false);}} className="w-full px-2 py-2 font-mono text-xs text-left cursor-pointer hover:bg-muted">{serverLabel(o).name ? <>{serverLabel(o).name} <span className="text-blue-700">({serverLabel(o).url})</span></> : serverLabel(o).url}</button>))}</div>}
++        {serverListOpen && <div className="absolute z-50 top-full left-0 right-0 mt-1 border rounded-md bg-background shadow-xl overflow-hidden">{serverOptions.map((o)=>(<button key={o} type="button" onClick={()=>{try{const u=new URL(o);setVariable("protocol",u.protocol.replace(":",""));setVariable("host",u.hostname);setVariable("port",u.port);}catch{} setServerListOpen(false);}} className="w-full px-2 py-2 font-mono text-xs text-left cursor-pointer hover:bg-muted">{serverLabel(o).name ? <>{serverLabel(o).name} <span className="text-blue-700 font-bold">({serverLabel(o).url})</span></> : serverLabel(o).url}</button>))}</div>}
 +      </div>
 +    </>
    );
@@ -244,7 +244,7 @@ index d9e51610105a715698d1d997290bc989f724917e..0ff4a8977f40b7d35638428794b421e8
            />
  
            <div className="grid grid-cols-[1fr_1px_1fr] text-sm">
-+            <div className="col-span-3 px-4 pt-4 pb-0"><div className="flex flex-1 items-stretch w-full min-h-8 border rounded-md relative overflow-hidden">{serverSelect}</div></div>
++            <div className="col-span-3 px-4 pt-4 pb-0"><div className="flex flex-1 items-stretch w-full min-h-8 border rounded-md relative">{serverSelect}</div></div>
              <div className="col-span-3 p-4 border-b flex gap-2 items-stretch">
                <div className="flex flex-1 items-stretch w-full min-h-8 border rounded-md relative overflow-hidden">
 -                <div className="border-r px-2 bg-muted rounded-l-md font-semibold font-mono flex items-center">
@@ -259,3 +259,25 @@ index d9e51610105a715698d1d997290bc989f724917e..0ff4a8977f40b7d35638428794b421e8
                      <UrlQueryParams />
                    </div>
                  </div>
+diff --git a/src/lib/plugins/openapi/playground/result-panel/ResponseTab.tsx b/src/lib/plugins/openapi/playground/result-panel/ResponseTab.tsx
+index d1934fd1610825e10955365e60335525c628a9c0..e89e478198d4edef8bacd131f24cc22ebc30b135 100644
+--- a/src/lib/plugins/openapi/playground/result-panel/ResponseTab.tsx
++++ b/src/lib/plugins/openapi/playground/result-panel/ResponseTab.tsx
+@@ -198,7 +198,7 @@ export const ResponseTab = ({
+ 
+   return (
+     <>
+-      <Collapsible defaultOpen>
++      <Collapsible>
+         <CollapsibleHeaderTrigger>
+           <CornerDownRightIcon size={14} aria-hidden="true" />
+           <CollapsibleHeader>Request Headers</CollapsibleHeader>
+@@ -248,7 +248,7 @@ export const ResponseTab = ({
+         </CollapsibleContent>
+       </Collapsible>
+ 
+-      <Collapsible defaultOpen>
++      <Collapsible>
+         <CollapsibleHeaderTrigger>
+           <CornerDownLeftIcon size={14} aria-hidden="true" />
+           <CollapsibleHeader>Response Headers</CollapsibleHeader>
