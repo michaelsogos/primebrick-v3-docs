@@ -1,2 +1,3 @@
+packages: []
 patchedDependencies:
   zudoku@0.95.1: patches/zudoku@0.95.1.patch
