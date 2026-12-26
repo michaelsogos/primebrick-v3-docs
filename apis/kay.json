@@ -3,7 +3,7 @@
   "info": {
     "title": "Kay API",
     "version": "3.6.7",
-    "description": "Inbound webhook ingress — forwards requests verbatim to the target microservice via JetStream"
+    "description": "Inbound webhook ingress \u2014 forwards requests verbatim to the target microservice via JetStream"
   },
   "security": [
     {
@@ -378,7 +378,7 @@
         ],
         "operationId": "bulk_update_sequences",
         "summary": "Bulk update sequences",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -411,7 +411,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -429,7 +429,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -438,7 +438,7 @@
       "post": {
         "operationId": "create_actions_sequence_set",
         "summary": "Set a sequence counter",
-        "description": "Governed counter re-seed: writes the explicit next-to-emit value for a sequence period/partition (derived from `at`/`sez*`). Requires MFA step-up and pre-dispatch confirmation. Never allocates — allocation is write-path only.",
+        "description": "Governed counter re-seed: writes the explicit next-to-emit value for a sequence period/partition (derived from `at`/`sez*`). Requires MFA step-up and pre-dispatch confirmation. Never allocates \u2014 allocation is write-path only.",
         "tags": [
           "sequences"
         ],
@@ -463,7 +463,7 @@
                   },
                   "next": {
                     "type": "integer",
-                    "description": "bigint — ext-json encodes it natively"
+                    "description": "bigint \u2014 ext-json encodes it natively"
                   },
                   "sez": {
                     "type": "string"
@@ -515,7 +515,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -524,7 +524,7 @@
       "post": {
         "operationId": "create_actions_sequence_revive",
         "summary": "Revive a sequence generation",
-        "description": "Operator-triggered revive of one sequence row: runs the same atomic primitive the job fires (successor clone + chained catch-up + grace-windowed switch). A not-due row is a clean no-op report — never a forced generation skip. `revived_by` carries the caller.",
+        "description": "Operator-triggered revive of one sequence row: runs the same atomic primitive the job fires (successor clone + chained catch-up + grace-windowed switch). A not-due row is a clean no-op report \u2014 never a forced generation skip. `revived_by` carries the caller.",
         "tags": [
           "sequences"
         ],
@@ -583,7 +583,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -673,7 +673,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -787,7 +787,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -795,7 +795,7 @@
     "/webhook/{service_code}/{intent*}": {
       "post": {
         "operationId": "create_webhook_service_code_intent*",
-        "summary": "Inbound webhook ingress — forwards the request verbatim to the target microservice via JetStream",
+        "summary": "Inbound webhook ingress \u2014 forwards the request verbatim to the target microservice via JetStream",
         "tags": [
           "webhook"
         ],
@@ -830,7 +830,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -859,7 +859,11 @@
       "variables": {
         "protocol": {
           "default": "http",
-          "description": "http for local development, https for a deployed instance"
+          "description": "http for local development, https for a deployed instance",
+          "enum": [
+            "http",
+            "https"
+          ]
         },
         "host": {
           "default": "localhost",

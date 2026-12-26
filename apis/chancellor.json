@@ -3,7 +3,7 @@
   "info": {
     "title": "Chancellor API",
     "version": "3.6.7",
-    "description": "Scheduled/manual job engine — job_trigger, job_schedule, job_run entity catalog plus schedule-arm and run-stats actions and module FE assets"
+    "description": "Scheduled/manual job engine \u2014 job_trigger, job_schedule, job_run entity catalog plus schedule-arm and run-stats actions and module FE assets"
   },
   "servers": [
     {
@@ -12,7 +12,11 @@
       "variables": {
         "protocol": {
           "default": "http",
-          "description": "http for local development, https for a deployed instance"
+          "description": "http for local development, https for a deployed instance",
+          "enum": [
+            "http",
+            "https"
+          ]
         },
         "host": {
           "default": "localhost",
@@ -418,7 +422,7 @@
         ],
         "operationId": "bulk_update_sequences",
         "summary": "Bulk update sequences",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -451,7 +455,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -469,7 +473,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -810,7 +814,7 @@
         ],
         "operationId": "bulk_update_job_triggers",
         "summary": "Bulk update job_triggers",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -843,7 +847,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -861,7 +865,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -1034,7 +1038,7 @@
       "post": {
         "operationId": "create_actions_sequence_set",
         "summary": "Set a sequence counter",
-        "description": "Governed counter re-seed: writes the explicit next-to-emit value for a sequence period/partition (derived from `at`/`sez*`). Requires MFA step-up and pre-dispatch confirmation. Never allocates — allocation is write-path only.",
+        "description": "Governed counter re-seed: writes the explicit next-to-emit value for a sequence period/partition (derived from `at`/`sez*`). Requires MFA step-up and pre-dispatch confirmation. Never allocates \u2014 allocation is write-path only.",
         "tags": [
           "sequences"
         ],
@@ -1059,7 +1063,7 @@
                   },
                   "next": {
                     "type": "integer",
-                    "description": "bigint — ext-json encodes it natively"
+                    "description": "bigint \u2014 ext-json encodes it natively"
                   },
                   "sez": {
                     "type": "string"
@@ -1111,7 +1115,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1120,7 +1124,7 @@
       "post": {
         "operationId": "create_actions_sequence_revive",
         "summary": "Revive a sequence generation",
-        "description": "Operator-triggered revive of one sequence row: runs the same atomic primitive the job fires (successor clone + chained catch-up + grace-windowed switch). A not-due row is a clean no-op report — never a forced generation skip. `revived_by` carries the caller.",
+        "description": "Operator-triggered revive of one sequence row: runs the same atomic primitive the job fires (successor clone + chained catch-up + grace-windowed switch). A not-due row is a clean no-op report \u2014 never a forced generation skip. `revived_by` carries the caller.",
         "tags": [
           "sequences"
         ],
@@ -1179,7 +1183,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1269,7 +1273,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1383,7 +1387,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1392,7 +1396,7 @@
       "post": {
         "operationId": "create_actions_stop_job",
         "summary": "Stop a schedule instance (admin)",
-        "description": "Body: { schedule_subject } — purges the live declaration and marks the row `stopped`. TEMPORARY: the owner/engine may re-arm it (trigger refresh, service re-declare). For a permanent stop use disable-schedule.",
+        "description": "Body: { schedule_subject } \u2014 purges the live declaration and marks the row `stopped`. TEMPORARY: the owner/engine may re-arm it (trigger refresh, service re-declare). For a permanent stop use disable-schedule.",
         "tags": [
           "jobs",
           "actions"
@@ -1419,7 +1423,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1427,7 +1431,7 @@
     "/api/v1/actions/pause-schedule": {
       "post": {
         "operationId": "create_actions_pause_schedule",
-        "summary": "Pause a schedule — suppressed until resume (admin)",
+        "summary": "Pause a schedule \u2014 suppressed until resume (admin)",
         "description": "not soft-deleted, and every re-arm path (refresh, event-match, ctl re-declare, due-lane) is suppressed while `paused`. Survives restarts.",
         "tags": [
           "jobs",
@@ -1455,7 +1459,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1491,7 +1495,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1500,7 +1504,7 @@
       "post": {
         "operationId": "create_actions_resume_trigger",
         "summary": "Resume a suspended trigger (admin)",
-        "description": "Body: { uuid } — THE manual resume surface for every trigger shape: the suspension state lives on the trigger, so the resume lives on the trigger (ratified). Clears the system-imposed suspension and re-derives the engine. Rejected for identity_config faults (editing the trigger configuration is the only cure) and for non-suspended triggers.",
+        "description": "Body: { uuid } \u2014 THE manual resume surface for every trigger shape: the suspension state lives on the trigger, so the resume lives on the trigger (ratified). Clears the system-imposed suspension and re-derives the engine. Rejected for identity_config faults (editing the trigger configuration is the only cure) and for non-suspended triggers.",
         "tags": [
           "jobs",
           "actions"
@@ -1527,7 +1531,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1535,7 +1539,7 @@
     "/api/v1/actions/enable-schedule": {
       "post": {
         "operationId": "create_actions_enable_schedule",
-        "summary": "Enable a schedule — owner-level re-arm (admin)",
+        "summary": "Enable a schedule \u2014 owner-level re-arm (admin)",
         "description": "Clears the `disarmed`/`paused` hold, then restores the owning trigger and lets the engine re-derive its schedule.",
         "tags": [
           "jobs",
@@ -1563,7 +1567,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1571,8 +1575,8 @@
     "/api/v1/actions/disable-schedule": {
       "post": {
         "operationId": "create_actions_disable_schedule",
-        "summary": "Disable a schedule — owner-level off (admin)",
-        "description": "Cascades to `job_triggers` soft-delete (deleted_at) — the owning trigger disarms on the engine's changed broadcast; only an explicit enable restores.",
+        "summary": "Disable a schedule \u2014 owner-level off (admin)",
+        "description": "Cascades to `job_triggers` soft-delete (deleted_at) \u2014 the owning trigger disarms on the engine's changed broadcast; only an explicit enable restores.",
         "tags": [
           "jobs",
           "actions"
@@ -1599,7 +1603,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1635,7 +1639,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1644,7 +1648,7 @@
       "post": {
         "operationId": "create_actions_pause_all",
         "summary": "Pause every armed schedule (admin, bulk)",
-        "description": "Freeze the world: every armed row → `paused` (re-arm suppressed until resume-all/resume).",
+        "description": "Freeze the world: every armed row \u2192 `paused` (re-arm suppressed until resume-all/resume).",
         "tags": [
           "jobs",
           "actions"
@@ -1671,7 +1675,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1680,7 +1684,7 @@
       "post": {
         "operationId": "create_actions_resume_all",
         "summary": "Resume every paused schedule (admin, bulk)",
-        "description": "Thaw: every `paused` row → `stopped` + re-derive the owning trigger.",
+        "description": "Thaw: every `paused` row \u2192 `stopped` + re-derive the owning trigger.",
         "tags": [
           "jobs",
           "actions"
@@ -1707,7 +1711,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1743,7 +1747,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1770,7 +1774,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1795,7 +1799,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1835,7 +1839,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1870,7 +1874,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       },
@@ -1924,7 +1928,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1960,7 +1964,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }

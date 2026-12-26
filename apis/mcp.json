@@ -12,7 +12,11 @@
       "variables": {
         "protocol": {
           "default": "http",
-          "description": "http for local development, https for a deployed instance"
+          "description": "http for local development, https for a deployed instance",
+          "enum": [
+            "http",
+            "https"
+          ]
         },
         "host": {
           "default": "localhost",
@@ -50,7 +54,7 @@
           "MCP"
         ],
         "summary": "MCP Server Endpoint",
-        "description": "Model Context Protocol (MCP) server endpoint. AI clients (Claude, ChatGPT, Cursor, VS Code) connect to this endpoint to access Primebrick tools for entity CRUD, discovery, and service management. Authentication uses OAuth 2.1 Bearer tokens — see the authorization flow at /mcp/oauth/authorize.\n\n## Available Tools\n\nThe MCP server exposes 11 generic tools that work across all registered entities:\n\n| Tool | Description |\n|------|-------------|\n| `list_entities` | List all available entities across all modules |\n| `get_entity_meta` | Get metadata for a specific entity |\n| `list_records` | List records with search, filter, sort, pagination |\n| `get_record` | Get a single record by UUID |\n| `create_record` | Create a new record |\n| `update_record` | Update an existing record by UUID |\n| `delete_record` | Soft-delete a record by UUID |\n| `restore_record` | Restore a soft-deleted record by UUID |\n| `get_audit` | Get audit history for a specific record |\n| `bulk_delete_records` | Bulk soft-delete multiple records |\n| `list_services` | List all registered microservices |\n\n## Authentication\n\nSend a Bearer token in the `Authorization` header. The token is obtained via the OAuth 2.1 Authorization Code flow — see the [MCP OAuth endpoints](#tag/MCP-OAuth) for details.\n\n## JSON-RPC Protocol\n\nThe MCP server uses JSON-RPC 2.0 over HTTP. Each request is a single JSON-RPC object (batch requests are not supported in stateless mode).",
+        "description": "Model Context Protocol (MCP) server endpoint. AI clients (Claude, ChatGPT, Cursor, VS Code) connect to this endpoint to access Primebrick tools for entity CRUD, discovery, and service management. Authentication uses OAuth 2.1 Bearer tokens \u2014 see the authorization flow at /mcp/oauth/authorize.\n\n## Available Tools\n\nThe MCP server exposes 11 generic tools that work across all registered entities:\n\n| Tool | Description |\n|------|-------------|\n| `list_entities` | List all available entities across all modules |\n| `get_entity_meta` | Get metadata for a specific entity |\n| `list_records` | List records with search, filter, sort, pagination |\n| `get_record` | Get a single record by UUID |\n| `create_record` | Create a new record |\n| `update_record` | Update an existing record by UUID |\n| `delete_record` | Soft-delete a record by UUID |\n| `restore_record` | Restore a soft-deleted record by UUID |\n| `get_audit` | Get audit history for a specific record |\n| `bulk_delete_records` | Bulk soft-delete multiple records |\n| `list_services` | List all registered microservices |\n\n## Authentication\n\nSend a Bearer token in the `Authorization` header. The token is obtained via the OAuth 2.1 Authorization Code flow \u2014 see the [MCP OAuth endpoints](#tag/MCP-OAuth) for details.\n\n## JSON-RPC Protocol\n\nThe MCP server uses JSON-RPC 2.0 over HTTP. Each request is a single JSON-RPC object (batch requests are not supported in stateless mode).",
         "operationId": "mcpEndpoint",
         "x-mcp-server": {
           "name": "primebrick",
@@ -144,7 +148,7 @@
                   }
                 },
                 "toolsCall": {
-                  "summary": "Call a tool — list organizations",
+                  "summary": "Call a tool \u2014 list organizations",
                   "value": {
                     "jsonrpc": "2.0",
                     "id": 3,
@@ -217,10 +221,10 @@
             }
           },
           "400": {
-            "description": "Bad request — invalid JSON-RPC payload or unknown method"
+            "description": "Bad request \u2014 invalid JSON-RPC payload or unknown method"
           },
           "401": {
-            "description": "Unauthorized — Bearer token required. See WWW-Authenticate header for OAuth 2.1 discovery endpoints.",
+            "description": "Unauthorized \u2014 Bearer token required. See WWW-Authenticate header for OAuth 2.1 discovery endpoints.",
             "headers": {
               "WWW-Authenticate": {
                 "description": "Bearer challenge with resource_metadata URL (RFC 9728)",
@@ -231,7 +235,7 @@
             }
           },
           "405": {
-            "description": "Method not allowed — use POST for MCP requests."
+            "description": "Method not allowed \u2014 use POST for MCP requests."
           }
         }
       }
@@ -340,7 +344,7 @@
           "MCP OAuth"
         ],
         "summary": "Authorization Endpoint",
-        "description": "Initiates the OAuth 2.1 Authorization Code flow. Redirects the user to the Primebrick consent screen, then to Casdoor for authentication. On approval, redirects back with an authorization code. On denial, redirects back with `error=access_denied`.\n\n**Parameters:**\n- `response_type` — must be `code`\n- `client_id` — from DCR registration\n- `redirect_uri` — must match a registered redirect URI\n- `scope` — requested scopes (e.g. `mcp:tools`)\n- `state` — client-generated state for CSRF protection\n- `code_challenge` / `code_challenge_method` — PKCE parameters (recommended)",
+        "description": "Initiates the OAuth 2.1 Authorization Code flow. Redirects the user to the Primebrick consent screen, then to Casdoor for authentication. On approval, redirects back with an authorization code. On denial, redirects back with `error=access_denied`.\n\n**Parameters:**\n- `response_type` \u2014 must be `code`\n- `client_id` \u2014 from DCR registration\n- `redirect_uri` \u2014 must match a registered redirect URI\n- `scope` \u2014 requested scopes (e.g. `mcp:tools`)\n- `state` \u2014 client-generated state for CSRF protection\n- `code_challenge` / `code_challenge_method` \u2014 PKCE parameters (recommended)",
         "operationId": "authorize",
         "parameters": [
           {

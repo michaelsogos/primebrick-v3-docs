@@ -233,6 +233,7 @@ function instanceServer(code, spec) {
       variables: {
         protocol: {
           default: protocol,
+          enum: ['http', 'https'],
           description: 'http for local development, https for a deployed instance',
         },
         host: {

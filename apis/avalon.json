@@ -3,7 +3,7 @@
   "info": {
     "title": "Avalon API",
     "version": "3.6.7",
-    "description": "Primebrick integrated object storage — S3-compatible, scan-gated, tenant-aligned (arch-object-storage T3)"
+    "description": "Primebrick integrated object storage \u2014 S3-compatible, scan-gated, tenant-aligned (arch-object-storage T3)"
   },
   "servers": [
     {
@@ -12,7 +12,11 @@
       "variables": {
         "protocol": {
           "default": "http",
-          "description": "http for local development, https for a deployed instance"
+          "description": "http for local development, https for a deployed instance",
+          "enum": [
+            "http",
+            "https"
+          ]
         },
         "host": {
           "default": "localhost",
@@ -40,11 +44,11 @@
     },
     {
       "name": "vault",
-      "description": "zero-knowledge user vault actions — owner-scoped, opaque-material only"
+      "description": "zero-knowledge user vault actions \u2014 owner-scoped, opaque-material only"
     },
     {
       "name": "files",
-      "description": "personal files explorer actions — owner-scoped browse/upload/download/delete"
+      "description": "personal files explorer actions \u2014 owner-scoped browse/upload/download/delete"
     },
     {
       "name": "namespaces",
@@ -458,7 +462,7 @@
         ],
         "operationId": "bulk_update_sequences",
         "summary": "Bulk update sequences",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -491,7 +495,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -509,7 +513,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -850,7 +854,7 @@
         ],
         "operationId": "bulk_update_namespaces",
         "summary": "Bulk update namespaces",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -883,7 +887,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -901,7 +905,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -1242,7 +1246,7 @@
         ],
         "operationId": "bulk_update_objects",
         "summary": "Bulk update objects",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -1275,7 +1279,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -1293,7 +1297,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -1634,7 +1638,7 @@
         ],
         "operationId": "bulk_update_object_versions",
         "summary": "Bulk update object_versions",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -1667,7 +1671,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -1685,7 +1689,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -2026,7 +2030,7 @@
         ],
         "operationId": "bulk_update_object_grants",
         "summary": "Bulk update object_grants",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -2059,7 +2063,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -2077,7 +2081,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -2418,7 +2422,7 @@
         ],
         "operationId": "bulk_update_access_tickets",
         "summary": "Bulk update access_tickets",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -2451,7 +2455,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -2469,7 +2473,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -2810,7 +2814,7 @@
         ],
         "operationId": "bulk_update_scan_events",
         "summary": "Bulk update scan_events",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -2843,7 +2847,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -2861,7 +2865,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -3202,7 +3206,7 @@
         ],
         "operationId": "bulk_update_quarantine_cases",
         "summary": "Bulk update quarantine_cases",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -3235,7 +3239,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -3253,7 +3257,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -3594,7 +3598,7 @@
         ],
         "operationId": "bulk_update_public_assets",
         "summary": "Bulk update public_assets",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -3627,7 +3631,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -3645,7 +3649,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -3986,7 +3990,7 @@
         ],
         "operationId": "bulk_update_notification_rules",
         "summary": "Bulk update notification_rules",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -4019,7 +4023,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -4037,7 +4041,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -4338,7 +4342,7 @@
         ],
         "operationId": "bulk_update_s3_credentials",
         "summary": "Bulk update s3_credentials",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -4371,7 +4375,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -4389,7 +4393,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -4730,7 +4734,7 @@
         ],
         "operationId": "bulk_update_multipart_uploads",
         "summary": "Bulk update multipart_uploads",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -4763,7 +4767,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -4781,7 +4785,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -4928,7 +4932,7 @@
       "post": {
         "operationId": "create_actions_sequence_set",
         "summary": "Set a sequence counter",
-        "description": "Governed counter re-seed: writes the explicit next-to-emit value for a sequence period/partition (derived from `at`/`sez*`). Requires MFA step-up and pre-dispatch confirmation. Never allocates — allocation is write-path only.",
+        "description": "Governed counter re-seed: writes the explicit next-to-emit value for a sequence period/partition (derived from `at`/`sez*`). Requires MFA step-up and pre-dispatch confirmation. Never allocates \u2014 allocation is write-path only.",
         "tags": [
           "sequences"
         ],
@@ -4953,7 +4957,7 @@
                   },
                   "next": {
                     "type": "integer",
-                    "description": "bigint — ext-json encodes it natively"
+                    "description": "bigint \u2014 ext-json encodes it natively"
                   },
                   "sez": {
                     "type": "string"
@@ -5005,7 +5009,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5014,7 +5018,7 @@
       "post": {
         "operationId": "create_actions_sequence_revive",
         "summary": "Revive a sequence generation",
-        "description": "Operator-triggered revive of one sequence row: runs the same atomic primitive the job fires (successor clone + chained catch-up + grace-windowed switch). A not-due row is a clean no-op report — never a forced generation skip. `revived_by` carries the caller.",
+        "description": "Operator-triggered revive of one sequence row: runs the same atomic primitive the job fires (successor clone + chained catch-up + grace-windowed switch). A not-due row is a clean no-op report \u2014 never a forced generation skip. `revived_by` carries the caller.",
         "tags": [
           "sequences"
         ],
@@ -5073,7 +5077,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5163,7 +5167,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5277,7 +5281,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5302,7 +5306,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5360,7 +5364,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5395,7 +5399,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       },
@@ -5449,7 +5453,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5458,7 +5462,7 @@
       "post": {
         "operationId": "create_actions_create_presigned_upload_url",
         "summary": "Mint a single-use upload ticket",
-        "description": "Validates namespace state, key sanity, and the size cap, then mints a short-lived single-use upload ticket. The ticket — never S3 credentials — is the capability.",
+        "description": "Validates namespace state, key sanity, and the size cap, then mints a short-lived single-use upload ticket. The ticket \u2014 never S3 credentials \u2014 is the capability.",
         "tags": [
           "avalon-bytepath"
         ],
@@ -5484,7 +5488,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5518,7 +5522,7 @@
       "post": {
         "operationId": "create_actions_create_presigned_download_url",
         "summary": "Mint a single-use download ticket",
-        "description": "Checks object ACL (tenant scoping) and the fail-closed serving gate — only scan_state 'clean' may be served, no admin override — then mints a short-lived single-use download ticket.",
+        "description": "Checks object ACL (tenant scoping) and the fail-closed serving gate \u2014 only scan_state 'clean' may be served, no admin override \u2014 then mints a short-lived single-use download ticket.",
         "tags": [
           "avalon-bytepath"
         ],
@@ -5544,7 +5548,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5568,8 +5572,8 @@
     "/api/v1/actions/share_download": {
       "get": {
         "operationId": "get_actions_share_download",
-        "summary": "Anonymous share-link download — the token IS the capability",
-        "description": "The authorized anonymous perimeter (F3 ratifica): no account, no cookie — possession of the 256-bit token is the whole authority. Every refusal is the same 404 shape (unknown/expired/revoked/consumed indistinguishable). The scan-clean serving gate applies fail-closed. Bytes stream in chunks with backpressure so the burn-after-first-read stamp counts ONLY a completed delivery — an interrupted transfer never burns the link.",
+        "summary": "Anonymous share-link download \u2014 the token IS the capability",
+        "description": "The authorized anonymous perimeter (F3 ratifica): no account, no cookie \u2014 possession of the 256-bit token is the whole authority. Every refusal is the same 404 shape (unknown/expired/revoked/consumed indistinguishable). The scan-clean serving gate applies fail-closed. Bytes stream in chunks with backpressure so the burn-after-first-read stamp counts ONLY a completed delivery \u2014 an interrupted transfer never burns the link.",
         "tags": [
           "avalon-sharing"
         ],
@@ -5585,7 +5589,7 @@
       "post": {
         "operationId": "create_actions_issue_s3_credential",
         "summary": "Issue an M2M S3 credential",
-        "description": "Generates the access_key/secret_key pair server-side. The secret is returned exactly once in this response — it is never retrievable again by any means (recovery is rotation-only). The credential IS the machine actor: it never impersonates a user, carries only avalon.* permissions the creator holds (admin exempt), and is stored FLE-sealed.",
+        "description": "Generates the access_key/secret_key pair server-side. The secret is returned exactly once in this response \u2014 it is never retrievable again by any means (recovery is rotation-only). The credential IS the machine actor: it never impersonates a user, carries only avalon.* permissions the creator holds (admin exempt), and is stored FLE-sealed.",
         "tags": [
           "avalon-credentials"
         ],
@@ -5611,7 +5615,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5620,7 +5624,7 @@
       "post": {
         "operationId": "create_actions_rotate_s3_credential",
         "summary": "Rotate an S3 credential's secret",
-        "description": "The only recovery path: the old secret dies immediately, the new one is returned exactly once in this response — never retrievable again. The access_key_id and all grants survive: the machine identity is stable, only the secret rotates. Revoked is terminal.",
+        "description": "The only recovery path: the old secret dies immediately, the new one is returned exactly once in this response \u2014 never retrievable again. The access_key_id and all grants survive: the machine identity is stable, only the secret rotates. Revoked is terminal.",
         "tags": [
           "avalon-credentials"
         ],
@@ -5646,7 +5650,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5655,7 +5659,7 @@
       "post": {
         "operationId": "create_actions_suspend_s3_credential",
         "summary": "Suspend an S3 credential",
-        "description": "Service-layer guarded lifecycle transition: active → suspended with a closed reason vocabulary (precaution/abuse_suspected/owner_request). Suspended credentials are rejected on every S3 operation. Revoked is terminal — no transition out of it.",
+        "description": "Service-layer guarded lifecycle transition: active \u2192 suspended with a closed reason vocabulary (precaution/abuse_suspected/owner_request). Suspended credentials are rejected on every S3 operation. Revoked is terminal \u2014 no transition out of it.",
         "tags": [
           "avalon-credentials"
         ],
@@ -5681,7 +5685,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5689,7 +5693,7 @@
     "/s3/{bucket}/{key*}": {
       "put": {
         "operationId": "update_s3_bucket_key*",
-        "summary": "S3 PutObject / UploadPart — SigV4-authenticated machine upload",
+        "summary": "S3 PutObject / UploadPart \u2014 SigV4-authenticated machine upload",
         "description": "Bytes funnel through the SAME L1/L2 ingest pipeline as the ticket path; with partNumber+uploadId query the op is UploadPart (multipart staging), otherwise PutObject. The credential requires avalon.upload and namespace scoping applies.",
         "tags": [
           "avalon-s3"
@@ -5731,7 +5735,7 @@
       "post": {
         "operationId": "create_s3_bucket_key*",
         "summary": "S3 CreateMultipartUpload / CompleteMultipartUpload",
-        "description": "Query dispatch: `?uploads` initiates a multipart session; `?uploadId` completes it — the assembled bytes pass the same L1/L2 gates as PutObject before any metadata row exists.",
+        "description": "Query dispatch: `?uploads` initiates a multipart session; `?uploadId` completes it \u2014 the assembled bytes pass the same L1/L2 gates as PutObject before any metadata row exists.",
         "tags": [
           "avalon-s3"
         ],
@@ -5771,8 +5775,8 @@
       },
       "get": {
         "operationId": "get_s3_bucket_key*",
-        "summary": "S3 GetObject / ListParts — byte-exact download through the serving gate",
-        "description": "Only scan_state=clean bytes are ever served — the fail-closed gate is identical to the ticket path. With uploadId query the op is ListParts (multipart session inspection).",
+        "summary": "S3 GetObject / ListParts \u2014 byte-exact download through the serving gate",
+        "description": "Only scan_state=clean bytes are ever served \u2014 the fail-closed gate is identical to the ticket path. With uploadId query the op is ListParts (multipart session inspection).",
         "tags": [
           "avalon-s3"
         ],
@@ -5803,7 +5807,7 @@
       },
       "head": {
         "operationId": "head_s3_bucket_key*",
-        "summary": "S3 HeadObject — metadata headers only",
+        "summary": "S3 HeadObject \u2014 metadata headers only",
         "description": "Same lookup and serving gate as GetObject; headers carry size, type, ETag.",
         "tags": [
           "avalon-s3"
@@ -5835,8 +5839,8 @@
       },
       "delete": {
         "operationId": "delete_s3_bucket_key*",
-        "summary": "S3 DeleteObject / AbortMultipartUpload — governed delete through the credential grants",
-        "description": "Requires avalon.delete on the credential; S3 idempotent-delete semantics for missing keys. With uploadId query the op is AbortMultipartUpload (avalon.upload) — staged parts are dropped, no object ever exists.",
+        "summary": "S3 DeleteObject / AbortMultipartUpload \u2014 governed delete through the credential grants",
+        "description": "Requires avalon.delete on the credential; S3 idempotent-delete semantics for missing keys. With uploadId query the op is AbortMultipartUpload (avalon.upload) \u2014 staged parts are dropped, no object ever exists.",
         "tags": [
           "avalon-s3"
         ],
@@ -5869,7 +5873,7 @@
     "/s3/{bucket}": {
       "get": {
         "operationId": "get_s3_bucket",
-        "summary": "S3 ListObjectsV2 — bucket = namespace code",
+        "summary": "S3 ListObjectsV2 \u2014 bucket = namespace code",
         "description": "Lists objects of the namespace the credential may touch; requires avalon.download.",
         "tags": [
           "avalon-s3"
@@ -5923,7 +5927,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5932,7 +5936,7 @@
       "post": {
         "operationId": "create_actions_write_vault_entry",
         "summary": "Write a vault secret (birth or rotation)",
-        "description": "Write IS rotation — versioning is rotation, so one operation covers both: the write allocates a new revision, seals the value BEFORE persistence (plaintext never reaches rest in any shape), and publishes the vault.rotated hint the fleet converges on without restarts. With generate:true the server mints a high-entropy value returned exactly once in this response — never retrievable again. The plaintext is never readable back through any API shape by construction.",
+        "description": "Write IS rotation \u2014 versioning is rotation, so one operation covers both: the write allocates a new revision, seals the value BEFORE persistence (plaintext never reaches rest in any shape), and publishes the vault.rotated hint the fleet converges on without restarts. With generate:true the server mints a high-entropy value returned exactly once in this response \u2014 never retrievable again. The plaintext is never readable back through any API shape by construction.",
         "tags": [
           "vault_entries"
         ],
@@ -5958,7 +5962,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -5967,7 +5971,7 @@
       "post": {
         "operationId": "create_actions_rotate_vault_entry",
         "summary": "Rotate an existing vault secret",
-        "description": "Rotation of an existing key — the key MUST already exist (birth through rotation is rejected: a typo can never splinter a new secret server-side). Same write machinery, same revision chain: the write allocates revision+1, seals before persistence, publishes the convergence hint. With generate:true the server mints a high-entropy value returned exactly once.",
+        "description": "Rotation of an existing key \u2014 the key MUST already exist (birth through rotation is rejected: a typo can never splinter a new secret server-side). Same write machinery, same revision chain: the write allocates revision+1, seals before persistence, publishes the convergence hint. With generate:true the server mints a high-entropy value returned exactly once.",
         "tags": [
           "vault_entries"
         ],
@@ -5993,7 +5997,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6002,7 +6006,7 @@
       "post": {
         "operationId": "create_actions_vault_entry_history",
         "summary": "Read the rotation history of a vault key",
-        "description": "The immutable append-only revision chain IS the audit: every write is a revision, who wrote it and when, newest first. Values never ride this surface — ciphertext is write-only by construction and plaintext exists nowhere.",
+        "description": "The immutable append-only revision chain IS the audit: every write is a revision, who wrote it and when, newest first. Values never ride this surface \u2014 ciphertext is write-only by construction and plaintext exists nowhere.",
         "tags": [
           "vault_entries"
         ],
@@ -6028,7 +6032,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6037,7 +6041,7 @@
       "post": {
         "operationId": "create_actions_vault_activate",
         "summary": "Activate the caller's vault",
-        "description": "One-time activation: stores the opaque key material produced in the browser (argon2 salt+params, password envelope, RSA keypair envelope, optional passkey envelopes). 409 on reactivation — envelopes are write-once because overwriting them would destroy the vault irrecoverably.",
+        "description": "One-time activation: stores the opaque key material produced in the browser (argon2 salt+params, password envelope, RSA keypair envelope, optional passkey envelopes). 409 on reactivation \u2014 envelopes are write-once because overwriting them would destroy the vault irrecoverably.",
         "tags": [
           "vault"
         ],
@@ -6062,7 +6066,7 @@
                 "properties": {
                   "argon2_salt": {
                     "type": "string",
-                    "description": "base64 opaque material — sealed/wrapped in the browser, never openable server-side"
+                    "description": "base64 opaque material \u2014 sealed/wrapped in the browser, never openable server-side"
                   },
                   "argon2_params": {
                     "type": "string",
@@ -6070,15 +6074,15 @@
                   },
                   "password_envelope": {
                     "type": "string",
-                    "description": "base64 opaque material — sealed/wrapped in the browser, never openable server-side"
+                    "description": "base64 opaque material \u2014 sealed/wrapped in the browser, never openable server-side"
                   },
                   "rsa_pubkey": {
                     "type": "string",
-                    "description": "public key — plaintext by construction"
+                    "description": "public key \u2014 plaintext by construction"
                   },
                   "rsa_privkey_envelope": {
                     "type": "string",
-                    "description": "base64 opaque material — sealed/wrapped in the browser, never openable server-side"
+                    "description": "base64 opaque material \u2014 sealed/wrapped in the browser, never openable server-side"
                   },
                   "passkey_envelopes": {
                     "type": "array",
@@ -6102,7 +6106,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6111,7 +6115,7 @@
       "get": {
         "operationId": "get_actions_vault_key_material",
         "summary": "Read the caller's unlock material",
-        "description": "The envelopes, salt and KDF parameters the browser needs to attempt an unlock — owner-only, opaque to everyone including the server itself. Null when the vault is not activated yet.",
+        "description": "The envelopes, salt and KDF parameters the browser needs to attempt an unlock \u2014 owner-only, opaque to everyone including the server itself. Null when the vault is not activated yet.",
         "tags": [
           "vault"
         ],
@@ -6128,7 +6132,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6137,7 +6141,7 @@
       "post": {
         "operationId": "create_actions_vault_passkey_enroll",
         "summary": "Enroll a passkey envelope",
-        "description": "Stores a new passkey envelope after the browser-side step-up ceremony (master password re-proven locally, PRF ceremony against the authenticator). Max 5 per user, one per credential — both enforced as hard 409s.",
+        "description": "Stores a new passkey envelope after the browser-side step-up ceremony (master password re-proven locally, PRF ceremony against the authenticator). Max 5 per user, one per credential \u2014 both enforced as hard 409s.",
         "tags": [
           "vault"
         ],
@@ -6159,11 +6163,11 @@
                 "properties": {
                   "credential_id": {
                     "type": "string",
-                    "description": "base64 credential id — the enrollment key, not a secret"
+                    "description": "base64 credential id \u2014 the enrollment key, not a secret"
                   },
                   "envelope": {
                     "type": "string",
-                    "description": "base64 opaque material — sealed/wrapped in the browser, never openable server-side"
+                    "description": "base64 opaque material \u2014 sealed/wrapped in the browser, never openable server-side"
                   },
                   "label": {
                     "type": "string"
@@ -6184,7 +6188,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6193,7 +6197,7 @@
       "get": {
         "operationId": "get_actions_vault_entries_list",
         "summary": "List the caller's entries",
-        "description": "Every entry the caller owns — ciphertext blobs and wrapped content keys, never plaintext (the server holds none). Rows outside the caller's ownership do not exist in this list by query construction.",
+        "description": "Every entry the caller owns \u2014 ciphertext blobs and wrapped content keys, never plaintext (the server holds none). Rows outside the caller's ownership do not exist in this list by query construction.",
         "tags": [
           "vault"
         ],
@@ -6210,7 +6214,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6219,7 +6223,7 @@
       "post": {
         "operationId": "create_actions_vault_entries_get",
         "summary": "Read one entry",
-        "description": "Single owner-scoped fetch — 404 both for a missing uuid and for someone else's entry: hidden means nonexistent, never an existence oracle.",
+        "description": "Single owner-scoped fetch \u2014 404 both for a missing uuid and for someone else's entry: hidden means nonexistent, never an existence oracle.",
         "tags": [
           "vault"
         ],
@@ -6258,7 +6262,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6293,11 +6297,11 @@
                   },
                   "ciphertext": {
                     "type": "string",
-                    "description": "base64 opaque material — sealed/wrapped in the browser, never openable server-side"
+                    "description": "base64 opaque material \u2014 sealed/wrapped in the browser, never openable server-side"
                   },
                   "cek_envelope": {
                     "type": "string",
-                    "description": "base64 opaque material — sealed/wrapped in the browser, never openable server-side"
+                    "description": "base64 opaque material \u2014 sealed/wrapped in the browser, never openable server-side"
                   }
                 }
               }
@@ -6315,7 +6319,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6324,7 +6328,7 @@
       "post": {
         "operationId": "create_actions_vault_entries_update",
         "summary": "Update an entry",
-        "description": "Replaces the sealed document — revision increments; owner-scoped (404 across owners).",
+        "description": "Replaces the sealed document \u2014 revision increments; owner-scoped (404 across owners).",
         "tags": [
           "vault"
         ],
@@ -6355,11 +6359,11 @@
                   },
                   "ciphertext": {
                     "type": "string",
-                    "description": "base64 opaque material — sealed/wrapped in the browser, never openable server-side"
+                    "description": "base64 opaque material \u2014 sealed/wrapped in the browser, never openable server-side"
                   },
                   "cek_envelope": {
                     "type": "string",
-                    "description": "base64 opaque material — sealed/wrapped in the browser, never openable server-side"
+                    "description": "base64 opaque material \u2014 sealed/wrapped in the browser, never openable server-side"
                   }
                 }
               }
@@ -6377,7 +6381,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6386,7 +6390,7 @@
       "post": {
         "operationId": "create_actions_vault_entries_delete",
         "summary": "Delete an entry",
-        "description": "Soft delete — owner-scoped (404 across owners).",
+        "description": "Soft delete \u2014 owner-scoped (404 across owners).",
         "tags": [
           "vault"
         ],
@@ -6425,7 +6429,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6434,7 +6438,7 @@
       "post": {
         "operationId": "create_actions_publish_immutable_asset",
         "summary": "Publish an object version as an immutable public asset",
-        "description": "Freezes the object's current scan-clean version onto the anonymous public perimeter under a versioned asset key. The scan gate is fail-closed: only scan_state 'clean' may be published. Published assets never mutate — a re-publish of the same key is a conflict; a changed asset is a new key.",
+        "description": "Freezes the object's current scan-clean version onto the anonymous public perimeter under a versioned asset key. The scan gate is fail-closed: only scan_state 'clean' may be published. Published assets never mutate \u2014 a re-publish of the same key is a conflict; a changed asset is a new key.",
         "tags": [
           "avalon-public-assets"
         ],
@@ -6460,7 +6464,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6469,7 +6473,7 @@
       "post": {
         "operationId": "create_actions_withdraw_public_asset",
         "summary": "Withdraw a public asset from the anonymous perimeter",
-        "description": "The admin kill-switch: serving stops immediately, the row survives with status 'withdrawn' — history is preserved, never erased.",
+        "description": "The admin kill-switch: serving stops immediately, the row survives with status 'withdrawn' \u2014 history is preserved, never erased.",
         "tags": [
           "avalon-public-assets"
         ],
@@ -6495,7 +6499,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6504,7 +6508,7 @@
       "get": {
         "operationId": "get_actions_serve_public_asset",
         "summary": "Serve public asset bytes anonymously",
-        "description": "The mail-client contract: anonymous, repeatable, byte-exact fetch of a published asset by key, with long-cache headers. Unknown and withdrawn keys are an indistinguishable 404 — the plane never enumerates and never confirms existence.",
+        "description": "The mail-client contract: anonymous, repeatable, byte-exact fetch of a published asset by key, with long-cache headers. Unknown and withdrawn keys are an indistinguishable 404 \u2014 the plane never enumerates and never confirms existence.",
         "tags": [
           "avalon-public-assets"
         ],
@@ -6520,7 +6524,7 @@
       "post": {
         "operationId": "create_actions_files_tree",
         "summary": "Browse the folder tree one level deep",
-        "description": "Returns the caller's personal disk and the folders exactly one level below the given prefix — S3 delimiter semantics, lazy branch loading. First access JIT-provisions the personal namespace: the user never performs provisioning ceremonies.",
+        "description": "Returns the caller's personal disk and the folders exactly one level below the given prefix \u2014 S3 delimiter semantics, lazy branch loading. First access JIT-provisions the personal namespace: the user never performs provisioning ceremonies.",
         "tags": [
           "files"
         ],
@@ -6546,7 +6550,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6581,7 +6585,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6590,7 +6594,7 @@
       "post": {
         "operationId": "create_actions_files_list",
         "summary": "List the files exactly at one folder level",
-        "description": "Objects directly inside the prefix, never deeper — the tree filter-controller semantics. Owner-scoped at query level: other people's files are invisible whatever prefix the caller supplies.",
+        "description": "Objects directly inside the prefix, never deeper \u2014 the tree filter-controller semantics. Owner-scoped at query level: other people's files are invisible whatever prefix the caller supplies.",
         "tags": [
           "files"
         ],
@@ -6616,7 +6620,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6625,7 +6629,7 @@
       "post": {
         "operationId": "create_actions_files_create_folder",
         "summary": "Create an empty folder",
-        "description": "Virtual-prefix model: a zero-byte marker object keeps the folder segment alive before any file exists inside it. Idempotent — re-creating an existing folder is a success, never an error.",
+        "description": "Virtual-prefix model: a zero-byte marker object keeps the folder segment alive before any file exists inside it. Idempotent \u2014 re-creating an existing folder is a success, never an error.",
         "tags": [
           "files"
         ],
@@ -6651,7 +6655,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6660,7 +6664,7 @@
       "post": {
         "operationId": "create_actions_files_upload_init",
         "summary": "Mint an upload ticket inside the personal space",
-        "description": "Composes the object key from the current folder prefix and pins the caller's ownership on the ticket — the anonymous byte leg lands the object with the correct owner without ever learning who it is. Returns the single-use upload URL.",
+        "description": "Composes the object key from the current folder prefix and pins the caller's ownership on the ticket \u2014 the anonymous byte leg lands the object with the correct owner without ever learning who it is. Returns the single-use upload URL.",
         "tags": [
           "files"
         ],
@@ -6686,7 +6690,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6695,7 +6699,7 @@
       "post": {
         "operationId": "create_actions_files_download_init",
         "summary": "Mint a download ticket for an owned object",
-        "description": "Owner verification is the enforcement: the object must belong to the caller — anything else is 404, so existence never leaks. The scan-clean fail-closed serving gate stays as the second net underneath.",
+        "description": "Owner verification is the enforcement: the object must belong to the caller \u2014 anything else is 404, so existence never leaks. The scan-clean fail-closed serving gate stays as the second net underneath.",
         "tags": [
           "files"
         ],
@@ -6721,7 +6725,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6730,7 +6734,7 @@
       "post": {
         "operationId": "create_actions_files_delete_uuid",
         "summary": "Delete an owned object",
-        "description": "Owner-scoped soft delete. Byte lifecycle (purge, retention windows) is the object-lifecycle lane's perimeter, never reimplemented here. The object identity rides the :uuid path segment — the governed entity-op dispatch fills it from the row uid and sends no body; direct RPC callers may still pass object_uuid in the body.",
+        "description": "Owner-scoped soft delete. Byte lifecycle (purge, retention windows) is the object-lifecycle lane's perimeter, never reimplemented here. The object identity rides the :uuid path segment \u2014 the governed entity-op dispatch fills it from the row uid and sends no body; direct RPC callers may still pass object_uuid in the body.",
         "tags": [
           "files"
         ],
@@ -6766,7 +6770,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6775,7 +6779,7 @@
       "post": {
         "operationId": "create_actions_files_delete",
         "summary": "Delete an owned object (body form)",
-        "description": "Compat alias of files_delete/:uuid for direct RPC callers passing object_uuid in the body — carries no entity_op binding: the governed machine dispatch goes through the templated path.",
+        "description": "Compat alias of files_delete/:uuid for direct RPC callers passing object_uuid in the body \u2014 carries no entity_op binding: the governed machine dispatch goes through the templated path.",
         "tags": [
           "files"
         ],
@@ -6801,7 +6805,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6810,7 +6814,7 @@
       "post": {
         "operationId": "create_actions_files_delete_bulk",
         "summary": "Delete a batch of owned objects",
-        "description": "Owner-scoped soft delete applied per object inside one request — the bulk counterpart of files_delete, same enforcement per row. Partial outcomes surface per-uuid so the consumer can report exactly what failed.",
+        "description": "Owner-scoped soft delete applied per object inside one request \u2014 the bulk counterpart of files_delete, same enforcement per row. Partial outcomes surface per-uuid so the consumer can report exactly what failed.",
         "tags": [
           "files"
         ],
@@ -6836,7 +6840,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6845,7 +6849,7 @@
       "post": {
         "operationId": "create_actions_files_versions",
         "summary": "List the version chain of an owned object",
-        "description": "The recovery read-model of the ratified versioning semantics (replace + keep history): every non-deleted version of the object, newest-first — seq, size, sha256, scan state. Owner-scoped: cross-user probing is indistinguishable from non-existence.",
+        "description": "The recovery read-model of the ratified versioning semantics (replace + keep history): every non-deleted version of the object, newest-first \u2014 seq, size, sha256, scan state. Owner-scoped: cross-user probing is indistinguishable from non-existence.",
         "tags": [
           "files"
         ],
@@ -6871,7 +6875,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6880,7 +6884,7 @@
       "post": {
         "operationId": "create_actions_files_download_version",
         "summary": "Mint a download ticket for a historic version",
-        "description": "The recovery capability: serves exactly the requested version of an owned object — the ticket pins object_version_uuid, so a later re-upload can never swap what the ticket serves. The scan-clean fail-closed gate applies to historic bytes identically.",
+        "description": "The recovery capability: serves exactly the requested version of an owned object \u2014 the ticket pins object_version_uuid, so a later re-upload can never swap what the ticket serves. The scan-clean fail-closed gate applies to historic bytes identically.",
         "tags": [
           "files"
         ],
@@ -6906,7 +6910,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6915,7 +6919,7 @@
       "post": {
         "operationId": "create_actions_files_grant",
         "summary": "Grant rights on a file or folder to a user, org, or team",
-        "description": "The sharing write-path (S-SHARE): exactly one live row per target+grantee — re-granting replaces the rights atomically. Gated by the share right: the owner always can, anyone else only if explicitly authorized. Invisible targets answer 404 like everything else.",
+        "description": "The sharing write-path (S-SHARE): exactly one live row per target+grantee \u2014 re-granting replaces the rights atomically. Gated by the share right: the owner always can, anyone else only if explicitly authorized. Invisible targets answer 404 like everything else.",
         "tags": [
           "files"
         ],
@@ -6941,7 +6945,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6950,7 +6954,7 @@
       "post": {
         "operationId": "create_actions_files_revoke",
         "summary": "Revoke a grant",
-        "description": "Same share-right gate as granting. The access dies immediately — the resolution is live at access time.",
+        "description": "Same share-right gate as granting. The access dies immediately \u2014 the resolution is live at access time.",
         "tags": [
           "files"
         ],
@@ -6976,7 +6980,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -6985,7 +6989,7 @@
       "post": {
         "operationId": "create_actions_files_grants",
         "summary": "List the direct grants on a file or folder",
-        "description": "The share dialog's read model — the rows exactly as they are, never derived.",
+        "description": "The share dialog's read model \u2014 the rows exactly as they are, never derived.",
         "tags": [
           "files"
         ],
@@ -7011,7 +7015,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -7019,8 +7023,8 @@
     "/api/v1/actions/files_shared_with_me": {
       "post": {
         "operationId": "create_actions_files_shared_with_me",
-        "summary": "Everything shared with the caller — files and folders",
-        "description": "The discovery read-model (Condivisi con me): direct object grants plus the live content of prefix grants, materialized at read time — inheritance is never copied. Own content never appears.",
+        "summary": "Everything shared with the caller \u2014 files and folders",
+        "description": "The discovery read-model (Condivisi con me): direct object grants plus the live content of prefix grants, materialized at read time \u2014 inheritance is never copied. Own content never appears.",
         "tags": [
           "files"
         ],
@@ -7046,7 +7050,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -7055,7 +7059,7 @@
       "post": {
         "operationId": "create_actions_files_share_link_create",
         "summary": "Mint an anonymous share link on a file",
-        "description": "The capability is a 256-bit token — only its sha256 hash persists. Free expiry date, opt-in burn-after-first-completed-download, optional Herald delivery to recipients. Gated by the share right.",
+        "description": "The capability is a 256-bit token \u2014 only its sha256 hash persists. Free expiry date, opt-in burn-after-first-completed-download, optional Herald delivery to recipients. Gated by the share right.",
         "tags": [
           "files"
         ],
@@ -7081,7 +7085,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -7090,7 +7094,7 @@
       "post": {
         "operationId": "create_actions_files_share_links",
         "summary": "List the share links on a file",
-        "description": "The creator's management surface — expiry, use counts, burn state. Gated by the share right.",
+        "description": "The creator's management surface \u2014 expiry, use counts, burn state. Gated by the share right.",
         "tags": [
           "files"
         ],
@@ -7116,7 +7120,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -7124,7 +7128,7 @@
     "/api/v1/actions/files_share_link_revoke": {
       "post": {
         "operationId": "create_actions_files_share_link_revoke",
-        "summary": "Revoke a share link — it dies immediately",
+        "summary": "Revoke a share link \u2014 it dies immediately",
         "description": "Semantica forte: revocation wins over natural expiry, always. Gated by the share right.",
         "tags": [
           "files"
@@ -7151,7 +7155,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -7160,7 +7164,7 @@
       "post": {
         "operationId": "create_actions_machine_upload_init",
         "summary": "Mint a single-use upload ticket for the caller brick's own drive",
-        "description": "Service-authenticated bytepath entry point. The destination namespace is derived from the verified signer — always protected-<service>, JIT-provisioned at first write — never caller input. The ticket is consumed by the shared upload_object endpoint: identical scan-gated byte pipeline as the user path.",
+        "description": "Service-authenticated bytepath entry point. The destination namespace is derived from the verified signer \u2014 always protected-<service>, JIT-provisioned at first write \u2014 never caller input. The ticket is consumed by the shared upload_object endpoint: identical scan-gated byte pipeline as the user path.",
         "tags": [
           "avalon-machine-bytepath"
         ],
@@ -7185,7 +7189,7 @@
       "post": {
         "operationId": "create_actions_machine_download_init",
         "summary": "Mint a single-use download ticket for an object in the caller brick's own drive",
-        "description": "Service-authenticated bytepath read. The object must live in the caller's own protected-<service> drive — cross-brick probes are existence-hiding 404, indistinguishable from a nonexistent object. The serving gate (scan-clean or nothing) applies unchanged.",
+        "description": "Service-authenticated bytepath read. The object must live in the caller's own protected-<service> drive \u2014 cross-brick probes are existence-hiding 404, indistinguishable from a nonexistent object. The serving gate (scan-clean or nothing) applies unchanged.",
         "tags": [
           "avalon-machine-bytepath"
         ],
@@ -7210,7 +7214,7 @@
       "post": {
         "operationId": "create_actions_machine_user_upload_init",
         "summary": "Mint a single-use upload ticket delivering bytes into a declared user's personal drive",
-        "description": "User-context write for verified bricks. The destination is derived, never input: avalon resolves the recipient's personal-<user> namespace (JIT-provisioned race-safe at first delivery) and owner-stamps the object to that user — the recipient reads it through the ordinary user surface, ACL-passing by ownership. The audit chain attributes the write to the calling service (ticket created_by), never to the user. Universal capability, no per-brick restriction beyond the verified signature — the same surface herald rides for mail attachments.",
+        "description": "User-context write for verified bricks. The destination is derived, never input: avalon resolves the recipient's personal-<user> namespace (JIT-provisioned race-safe at first delivery) and owner-stamps the object to that user \u2014 the recipient reads it through the ordinary user surface, ACL-passing by ownership. The audit chain attributes the write to the calling service (ticket created_by), never to the user. Universal capability, no per-brick restriction beyond the verified signature \u2014 the same surface herald rides for mail attachments.",
         "tags": [
           "avalon-machine-bytepath"
         ],

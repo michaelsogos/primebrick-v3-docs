@@ -12,7 +12,11 @@
       "variables": {
         "protocol": {
           "default": "http",
-          "description": "http for local development, https for a deployed instance"
+          "description": "http for local development, https for a deployed instance",
+          "enum": [
+            "http",
+            "https"
+          ]
         },
         "host": {
           "default": "localhost",
@@ -422,7 +426,7 @@
         ],
         "operationId": "bulk_update_sequences",
         "summary": "Bulk update sequences",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -455,7 +459,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -473,7 +477,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -814,7 +818,7 @@
         ],
         "operationId": "bulk_update_ai_models",
         "summary": "Bulk update ai_models",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -847,7 +851,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -865,7 +869,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -1206,7 +1210,7 @@
         ],
         "operationId": "bulk_update_ai_cerebellum",
         "summary": "Bulk update ai_cerebellum",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -1239,7 +1243,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -1257,7 +1261,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -1440,7 +1444,7 @@
       "post": {
         "operationId": "create_actions_sequence_set",
         "summary": "Set a sequence counter",
-        "description": "Governed counter re-seed: writes the explicit next-to-emit value for a sequence period/partition (derived from `at`/`sez*`). Requires MFA step-up and pre-dispatch confirmation. Never allocates — allocation is write-path only.",
+        "description": "Governed counter re-seed: writes the explicit next-to-emit value for a sequence period/partition (derived from `at`/`sez*`). Requires MFA step-up and pre-dispatch confirmation. Never allocates \u2014 allocation is write-path only.",
         "tags": [
           "sequences"
         ],
@@ -1465,7 +1469,7 @@
                   },
                   "next": {
                     "type": "integer",
-                    "description": "bigint — ext-json encodes it natively"
+                    "description": "bigint \u2014 ext-json encodes it natively"
                   },
                   "sez": {
                     "type": "string"
@@ -1517,7 +1521,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1526,7 +1530,7 @@
       "post": {
         "operationId": "create_actions_sequence_revive",
         "summary": "Revive a sequence generation",
-        "description": "Operator-triggered revive of one sequence row: runs the same atomic primitive the job fires (successor clone + chained catch-up + grace-windowed switch). A not-due row is a clean no-op report — never a forced generation skip. `revived_by` carries the caller.",
+        "description": "Operator-triggered revive of one sequence row: runs the same atomic primitive the job fires (successor clone + chained catch-up + grace-windowed switch). A not-due row is a clean no-op report \u2014 never a forced generation skip. `revived_by` carries the caller.",
         "tags": [
           "sequences"
         ],
@@ -1585,7 +1589,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1675,7 +1679,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1789,7 +1793,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1858,7 +1862,7 @@
       "post": {
         "operationId": "create_actions_ai_chat_turn",
         "summary": "Persist a browser-inferred chat turn",
-        "description": "Atomic durability write for the browser placement (L1): the completed turn's rows are inserted in order with the coupled parent-watermark stamp, inside the caller's ownership scope. Row shapes are exactly those of the orchestrated path — user {text}, assistant {text, tool_calls?, tool_results?}, tool {tool_call_id, tool_name, output}. Absent conversation_uuid creates the conversation with the title derived from the first user message.",
+        "description": "Atomic durability write for the browser placement (L1): the completed turn's rows are inserted in order with the coupled parent-watermark stamp, inside the caller's ownership scope. Row shapes are exactly those of the orchestrated path \u2014 user {text}, assistant {text, tool_calls?, tool_results?}, tool {tool_call_id, tool_name, output}. Absent conversation_uuid creates the conversation with the title derived from the first user message.",
         "tags": [
           "nimue"
         ],
@@ -1916,7 +1920,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1925,7 +1929,7 @@
       "get": {
         "operationId": "get_actions_ai_docs_index_status",
         "summary": "Docs KB indexing status (admin)",
-        "description": "Per-repo doc/chunk counts, missing-embedding coverage, source-vs-index drift per service pack, and recent docs_ingest_log history. ?probe=1 also runs the canonical search probes (slower — embeds queries).",
+        "description": "Per-repo doc/chunk counts, missing-embedding coverage, source-vs-index drift per service pack, and recent docs_ingest_log history. ?probe=1 also runs the canonical search probes (slower \u2014 embeds queries).",
         "tags": [
           "nimue",
           "embeddings"
@@ -1943,7 +1947,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1952,7 +1956,7 @@
       "post": {
         "operationId": "create_actions_ai_docs_reindex",
         "summary": "Trigger documentation re-index (admin)",
-        "description": "Body: { mode?: 'packs'|'fs', repo?: string }. Default 'packs' — re-pulls every live service's docs pack and re-ingests incrementally (repo narrows to one pack). 'fs' is the dev-only filesystem fallback, gated by docs_fs_pipeline=true.",
+        "description": "Body: { mode?: 'packs'|'fs', repo?: string }. Default 'packs' \u2014 re-pulls every live service's docs pack and re-ingests incrementally (repo narrows to one pack). 'fs' is the dev-only filesystem fallback, gated by docs_fs_pipeline=true.",
         "tags": [
           "nimue",
           "embeddings"
@@ -1979,7 +1983,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -2009,7 +2013,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -2039,7 +2043,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -2069,7 +2073,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -2105,7 +2109,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -2130,7 +2134,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -2170,7 +2174,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -2205,7 +2209,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       },
@@ -2259,7 +2263,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }

@@ -11,7 +11,11 @@
       "variables": {
         "protocol": {
           "default": "http",
-          "description": "http for local development, https for a deployed instance"
+          "description": "http for local development, https for a deployed instance",
+          "enum": [
+            "http",
+            "https"
+          ]
         },
         "host": {
           "default": "localhost",
@@ -1852,7 +1856,7 @@
           },
           "title_key": {
             "type": "string",
-            "description": "Optional i18n key overriding the canonical page title (absent → built from system.entities.page_title.* templates)"
+            "description": "Optional i18n key overriding the canonical page title (absent \u2192 built from system.entities.page_title.* templates)"
           },
           "uid": {
             "type": "string",
@@ -1864,11 +1868,11 @@
           },
           "display_name": {
             "type": "string",
-            "description": "Display template (${field} syntax). Defaults to \"${display_field}\" — materialized by assembleMeta"
+            "description": "Display template (${field} syntax). Defaults to \"${display_field}\" \u2014 materialized by assembleMeta"
           },
           "actions_overrides": {
             "type": "object",
-            "description": "Per-op enabled toggles — may only affect existing ops, never invent them",
+            "description": "Per-op enabled toggles \u2014 may only affect existing ops, never invent them",
             "additionalProperties": {
               "type": "object",
               "properties": {
@@ -1914,11 +1918,11 @@
                 },
                 "sticky": {
                   "type": "boolean",
-                  "description": "Pinned left — typically the display_field column"
+                  "description": "Pinned left \u2014 typically the display_field column"
                 },
                 "audited": {
                   "type": "boolean",
-                  "description": "System audit column — rendered last"
+                  "description": "System audit column \u2014 rendered last"
                 },
                 "sortable": {
                   "type": "boolean"
@@ -1960,11 +1964,11 @@
                 },
                 "write_once": {
                   "type": "boolean",
-                  "description": "write-once lifecycle — settable while empty, frozen once set; derives from @Column({ writeMode: \"once\" }) on the entity class, never authored"
+                  "description": "write-once lifecycle \u2014 settable while empty, frozen once set; derives from @Column({ writeMode: \"once\" }) on the entity class, never authored"
                 },
                 "write_only": {
                   "type": "boolean",
-                  "description": "write-never-read lifecycle — writable but excluded from every generic read projection (never returned by list/get/stream/echo); derives from @Column({ writeMode: \"only\" }) on the entity class, never authored"
+                  "description": "write-never-read lifecycle \u2014 writable but excluded from every generic read projection (never returned by list/get/stream/echo); derives from @Column({ writeMode: \"only\" }) on the entity class, never authored"
                 },
                 "datetime_iana_toggle": {
                   "type": "object",
@@ -2007,7 +2011,7 @@
           },
           "table": {
             "type": "object",
-            "description": "EntityListTable options — absent on form-only metas (e.g. /auth/me/meta)",
+            "description": "EntityListTable options \u2014 absent on form-only metas (e.g. /auth/me/meta)",
             "properties": {
               "default_view": {
                 "type": "string",
@@ -2070,7 +2074,7 @@
                         "warning",
                         "destructive"
                       ],
-                      "description": "Semantic color for icon + label together (closed vocabulary — never a raw CSS class)"
+                      "description": "Semantic color for icon + label together (closed vocabulary \u2014 never a raw CSS class)"
                     },
                     "disabled_when_deleted": {
                       "type": "boolean"
@@ -2085,7 +2089,7 @@
           },
           "actions": {
             "type": "array",
-            "description": "Derived capability contract — full standard op vocabulary, enabled:false when the route is absent or product-disabled",
+            "description": "Derived capability contract \u2014 full standard op vocabulary, enabled:false when the route is absent or product-disabled",
             "items": {
               "type": "object",
               "required": [
@@ -2115,11 +2119,11 @@
                 },
                 "label_key": {
                   "type": "string",
-                  "description": "Chrome override — translation key for the CTA label"
+                  "description": "Chrome override \u2014 translation key for the CTA label"
                 },
                 "icon": {
                   "type": "string",
-                  "description": "Chrome override — icon name (lucide, composed, or a semantic exec-* icon bound to its color)"
+                  "description": "Chrome override \u2014 icon name (lucide, composed, or a semantic exec-* icon bound to its color)"
                 },
                 "color": {
                   "type": "string",
@@ -2131,7 +2135,7 @@
                     "warning",
                     "destructive"
                   ],
-                  "description": "Semantic color for icon + label together (closed vocabulary — never a raw CSS class)"
+                  "description": "Semantic color for icon + label together (closed vocabulary \u2014 never a raw CSS class)"
                 },
                 "endpoint": {
                   "type": "object",
@@ -2139,7 +2143,7 @@
                     "method",
                     "path"
                   ],
-                  "description": "Backing route — present on every enabled op (incl. non-standard prefixes via metaExtraScans); absent when enabled:false",
+                  "description": "Backing route \u2014 present on every enabled op (incl. non-standard prefixes via metaExtraScans); absent when enabled:false",
                   "properties": {
                     "method": {
                       "type": "string"

@@ -3,7 +3,7 @@
   "info": {
     "title": "Galahad API",
     "version": "3.6.7",
-    "description": "Key management service — memory-mesh custody status, anchor ceremony and custody probes (FLE M2)"
+    "description": "Key management service \u2014 memory-mesh custody status, anchor ceremony and custody probes (FLE M2)"
   },
   "servers": [
     {
@@ -12,7 +12,11 @@
       "variables": {
         "protocol": {
           "default": "http",
-          "description": "http for local development, https for a deployed instance"
+          "description": "http for local development, https for a deployed instance",
+          "enum": [
+            "http",
+            "https"
+          ]
         },
         "host": {
           "default": "localhost",
@@ -398,7 +402,7 @@
         ],
         "operationId": "bulk_update_sequences",
         "summary": "Bulk update sequences",
-        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic — all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
+        "description": "Apply-to-all patch: the same `set` of column values is applied to every item (per-row optimistic concurrency on `version`). Atomic \u2014 all-or-nothing; failures report per-row diagnostics (stale/vanished/incoherent).",
         "requestBody": {
           "required": true,
           "content": {
@@ -431,7 +435,7 @@
                   },
                   "set": {
                     "type": "object",
-                    "description": "Columns applied to every item — update-editable columns only"
+                    "description": "Columns applied to every item \u2014 update-editable columns only"
                   }
                 }
               }
@@ -449,7 +453,7 @@
             "description": "Rows vanished"
           },
           "409": {
-            "description": "Version conflict — extra.issues carries the conflicting rows"
+            "description": "Version conflict \u2014 extra.issues carries the conflicting rows"
           }
         }
       }
@@ -458,7 +462,7 @@
       "post": {
         "operationId": "create_actions_sequence_set",
         "summary": "Set a sequence counter",
-        "description": "Governed counter re-seed: writes the explicit next-to-emit value for a sequence period/partition (derived from `at`/`sez*`). Requires MFA step-up and pre-dispatch confirmation. Never allocates — allocation is write-path only.",
+        "description": "Governed counter re-seed: writes the explicit next-to-emit value for a sequence period/partition (derived from `at`/`sez*`). Requires MFA step-up and pre-dispatch confirmation. Never allocates \u2014 allocation is write-path only.",
         "tags": [
           "sequences"
         ],
@@ -483,7 +487,7 @@
                   },
                   "next": {
                     "type": "integer",
-                    "description": "bigint — ext-json encodes it natively"
+                    "description": "bigint \u2014 ext-json encodes it natively"
                   },
                   "sez": {
                     "type": "string"
@@ -535,7 +539,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -544,7 +548,7 @@
       "post": {
         "operationId": "create_actions_sequence_revive",
         "summary": "Revive a sequence generation",
-        "description": "Operator-triggered revive of one sequence row: runs the same atomic primitive the job fires (successor clone + chained catch-up + grace-windowed switch). A not-due row is a clean no-op report — never a forced generation skip. `revived_by` carries the caller.",
+        "description": "Operator-triggered revive of one sequence row: runs the same atomic primitive the job fires (successor clone + chained catch-up + grace-windowed switch). A not-due row is a clean no-op report \u2014 never a forced generation skip. `revived_by` carries the caller.",
         "tags": [
           "sequences"
         ],
@@ -603,7 +607,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -693,7 +697,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -807,7 +811,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -816,7 +820,7 @@
       "get": {
         "operationId": "get_actions_kms_status",
         "summary": "Mesh custody status",
-        "description": "The custody dashboard truth: root presence, anchor seal state, generation, the pending ceremony resumption state and the last committed ceremony's recipient delivery metadata. Derived from ground truth (PG anchor/ledger + the volatile pending) — NEVER key material: no passphrase, no share, no confirmation code ever leaves this surface. Read-only — never mutates custody.",
+        "description": "The custody dashboard truth: root presence, anchor seal state, generation, the pending ceremony resumption state and the last committed ceremony's recipient delivery metadata. Derived from ground truth (PG anchor/ledger + the volatile pending) \u2014 NEVER key material: no passphrase, no share, no confirmation code ever leaves this surface. Read-only \u2014 never mutates custody.",
         "tags": [
           "kms"
         ],
@@ -866,7 +870,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -875,7 +879,7 @@
       "post": {
         "operationId": "create_actions_kms_ceremony_initiate",
         "summary": "Initiate the anchor ceremony",
-        "description": "Mints the one-time master passphrase, splits it into Shamir shares and distributes share+confirmation-code to each recipient by email. The passphrase returns in this response ONE TIME (VL1 copy surface) — the system never persists it in cleartext.",
+        "description": "Mints the one-time master passphrase, splits it into Shamir shares and distributes share+confirmation-code to each recipient by email. The passphrase returns in this response ONE TIME (VL1 copy surface) \u2014 the system never persists it in cleartext.",
         "tags": [
           "kms"
         ],
@@ -918,7 +922,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -927,7 +931,7 @@
       "post": {
         "operationId": "create_actions_kms_rotation_initiate",
         "summary": "Initiate the rotation ceremony",
-        "description": "The piece-10 human ceremony: mints a NEW root generation and a NEW one-time master passphrase, Shamir-splits and distributes to the recipients (custodian refresh is free-form — never bound to the previous custodians). The passphrase returns ONE TIME. At the threshold commit the anchor rewraps every in-window generation, the mesh gains the new generation, and the fleet sweep begins — data stays readable through the whole cycle.",
+        "description": "The piece-10 human ceremony: mints a NEW root generation and a NEW one-time master passphrase, Shamir-splits and distributes to the recipients (custodian refresh is free-form \u2014 never bound to the previous custodians). The passphrase returns ONE TIME. At the threshold commit the anchor rewraps every in-window generation, the mesh gains the new generation, and the fleet sweep begins \u2014 data stays readable through the whole cycle.",
         "tags": [
           "kms"
         ],
@@ -970,7 +974,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -978,8 +982,8 @@
     "/api/v1/actions/kms-ceremony-vl1-ack": {
       "post": {
         "operationId": "create_actions_kms_ceremony_vl1_ack",
-        "summary": "VL1 — operator engagement acknowledgment",
-        "description": "Confirms the operator captured the passphrase (copy-button-forced capture in the UI). The LAST gesture of the re-ratified flow (2026-12-20): when the delivery threshold is already met, THIS ack fires the commit — the ceremony is double-gated, never threshold-alone.",
+        "summary": "VL1 \u2014 operator engagement acknowledgment",
+        "description": "Confirms the operator captured the passphrase (copy-button-forced capture in the UI). The LAST gesture of the re-ratified flow (2026-12-20): when the delivery threshold is already met, THIS ack fires the commit \u2014 the ceremony is double-gated, never threshold-alone.",
         "tags": [
           "kms"
         ],
@@ -996,7 +1000,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1005,7 +1009,7 @@
       "post": {
         "operationId": "create_actions_kms_ceremony_passphrase",
         "summary": "Reveal the pending ceremony passphrase",
-        "description": "Serves the master passphrase from the volatile pending store while the ceremony is live — the wire path of the re-ratified ordering (2026-12-20): the copy surface is the LAST step of the guided flow, potentially days after initiation in a fresh session. Post-commit the volatile is scrubbed and the reveal refuses — the exactly-once disclosure invariant is physical.",
+        "description": "Serves the master passphrase from the volatile pending store while the ceremony is live \u2014 the wire path of the re-ratified ordering (2026-12-20): the copy surface is the LAST step of the guided flow, potentially days after initiation in a fresh session. Post-commit the volatile is scrubbed and the reveal refuses \u2014 the exactly-once disclosure invariant is physical.",
         "tags": [
           "kms"
         ],
@@ -1022,7 +1026,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1030,8 +1034,8 @@
     "/api/v1/actions/kms-ceremony-vl2-confirm": {
       "post": {
         "operationId": "create_actions_kms_ceremony_vl2_confirm",
-        "summary": "VL2 — recipient delivery proof",
-        "description": "A recipient's confirmation code proves the share email was delivered. K=2 confirmations commit the anchor — the durability chain seals.",
+        "summary": "VL2 \u2014 recipient delivery proof",
+        "description": "A recipient's confirmation code proves the share email was delivered. K=2 confirmations commit the anchor \u2014 the durability chain seals.",
         "tags": [
           "kms"
         ],
@@ -1073,7 +1077,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1082,7 +1086,7 @@
       "post": {
         "operationId": "create_actions_kms_ceremony_abort",
         "summary": "Abort the pending ceremony",
-        "description": "Abort-harmless by design (piece 11 ratified): pre-commit nothing is committed, the volatile pending is scrubbed, the ceremony can restart cleanly. The explicit discard path — note that closing the dialog is NEVER a loss since the reveal endpoint re-serves the passphrase: abort is for starting over with fresh custodians, never for recovering a closed window.",
+        "description": "Abort-harmless by design (piece 11 ratified): pre-commit nothing is committed, the volatile pending is scrubbed, the ceremony can restart cleanly. The explicit discard path \u2014 note that closing the dialog is NEVER a loss since the reveal endpoint re-serves the passphrase: abort is for starting over with fresh custodians, never for recovering a closed window.",
         "tags": [
           "kms"
         ],
@@ -1099,7 +1103,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1108,7 +1112,7 @@
       "post": {
         "operationId": "create_actions_kms_wrap_probe",
         "summary": "Custody wrap probe",
-        "description": "Wraps fresh random key material with the mesh root — the custody write-path probe. Fail-closed pre-anchor: refuses with the codified FLE_CUSTODY_UNSEALED error.",
+        "description": "Wraps fresh random key material with the mesh root \u2014 the custody write-path probe. Fail-closed pre-anchor: refuses with the codified FLE_CUSTODY_UNSEALED error.",
         "tags": [
           "kms"
         ],
@@ -1125,7 +1129,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
@@ -1134,7 +1138,7 @@
       "post": {
         "operationId": "create_actions_kms_unwrap_probe",
         "summary": "Custody unwrap probe",
-        "description": "Unwraps a blob previously produced by the wrap probe. AEAD success IS the roundtrip proof — roundtrip_ok=true iff no integrity exception occurred.",
+        "description": "Unwraps a blob previously produced by the wrap probe. AEAD success IS the roundtrip proof \u2014 roundtrip_ok=true iff no integrity exception occurred.",
         "tags": [
           "kms"
         ],
@@ -1172,7 +1176,7 @@
             "description": "Unauthorized"
           },
           "403": {
-            "description": "Forbidden — insufficient permissions"
+            "description": "Forbidden \u2014 insufficient permissions"
           }
         }
       }
