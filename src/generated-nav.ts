@@ -553,6 +553,32 @@ export const developerGuideNav: Navigation = [
           "ui/dev/stepper",
           "ui/dev/ai"
         ]
+      },
+      {
+        "type": "category",
+        "label": "DAL Python",
+        "icon": "database",
+        "items": [
+          "dal-py/dev/getting-started",
+          "dal-py/dev/entities"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "SDK Python",
+        "icon": "package",
+        "items": [
+          "sdk-py/dev/getting-started",
+          "sdk-py/dev/microservice-anatomy"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Core Python Contracts",
+        "icon": "braces",
+        "items": [
+          "core-py/dev/getting-started"
+        ]
       }
     ]
   }
