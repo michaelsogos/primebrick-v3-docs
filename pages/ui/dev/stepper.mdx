@@ -1,0 +1,102 @@
+---
+title: Stepper
+description: The canonical multi-step flow rail — declarative Wizard for machine-driven ceremonies plus composition primitives for custom rails.
+---
+
+`Stepper` is the **only** step-rail component in Primebrick. Multi-step flows —
+ceremonies, gated wizards, onboarding sequences — render the same rail: a row
+(or column) of indicators with animated separators, plus a content area the
+consumer owns. The family is vendored-adapted from
+[more-shadcn-svelte](https://github.com/kevwpl/more-shadcn-svelte) (MIT,
+copy-in ownership) and restructured to the package conventions.
+
+```ts
+import { Stepper } from "@primebrick/ui";
+// Stepper is a namespace export — Stepper.Wizard for the declarative
+// component, Stepper.Root/Item/Trigger/... for custom rails.
+```
+
+## Two layers
+
+| Layer | Use when |
+|-------|----------|
+| `Stepper.Wizard` | The standard case — you have an array of step definitions and a content renderer. **Always prefer this.** |
+| `Stepper.Root` + `Item`/`Trigger`/`Indicator`/`Separator`/`Title`/`Description` | The rail layout itself must be custom (non-standard trigger composition, extra chrome inside items). |
+
+## The declarative Wizard
+
+```svelte
+<script lang="ts">
+  import { Stepper } from "@primebrick/ui";
+
+  let step = $state(0);
+  const steps = [
+    { id: "recipients", title: "Custodians" },
+    { id: "confirmations", title: "Email confirmations" },
+    { id: "reveal", title: "Your passphrase" },
+  ];
+</script>
+
+<Stepper.Wizard {steps} bind:value={step} linear>
+  {#snippet content(index, stepDef)}
+    {#if stepDef.id === "recipients"}
+      <RecipientsStep />
+    {:else if stepDef.id === "confirmations"}
+      <ConfirmationsStep />
+    {/if}
+  {/snippet}
+</Stepper.Wizard>
+```
+
+### Contract
+
+| Prop | Type | Meaning |
+|------|------|---------|
+| `steps` | `StepperStepDefinition[]` | `\{ id, title, description? \}` — `id` is the stable machine key the content snippet switches on. Titles/descriptions arrive **already translated** — the ui package never owns copy. |
+| `value` | `number` (bindable) | Active step **index**. Machine-driven by the parent — the wizard never advances itself. |
+| `linear` | `boolean` | When `true` the rail is display-only: trigger clicks are inert. Use for ceremonies and gated flows where the parent machine owns progression. When `false` clicking a trigger navigates (free-form wizards). |
+| `orientation` | `"horizontal" \| "vertical"` | Rail direction. |
+| `content` | `Snippet<[index, step]>` | The step body, mounted per active step. The ui package can never know what a step **is** — content is always the consumer's snippet. |
+
+### What the Wizard deliberately does not do
+
+- **No built-in next/back buttons** — progression is a domain decision
+  (validation, gates, async machine transitions). The consumer renders its own
+  actions inside the content snippet and drives `value`.
+- **No titles inside content** — the rail already carries the step title;
+  content must not duplicate it with internal headings.
+- **No copy ownership** — every visible string is a prop.
+
+## Animated chrome
+
+The separators animate a `scale` transition as the flow advances and the
+active indicator carries the ring highlight — adopted from the upstream
+reference. These are not decorative: the motion is how the user perceives
+machine progress in long ceremonies.
+
+## Primitives (custom rails)
+
+```svelte
+<Stepper.Root bind:value orientation="vertical">
+  {#each steps as s, i (s.id)}
+    <Stepper.Item step={i}>
+      <Stepper.Trigger step={i}>
+        <Stepper.Indicator step={i} />
+        <Stepper.Title>{s.title}</Stepper.Title>
+      </Stepper.Trigger>
+      {#if i < steps.length - 1}
+        <Stepper.Separator />
+      {/if}
+    </Stepper.Item>
+  {/each}
+</Stepper.Root>
+```
+
+`step` on the primitives is the numeric index — the same currency as the
+bindable `value` on the root.
+
+## Canonical consumer
+
+`KmsCeremonyDialog` in `primebrick-fe-v3` is the reference implementation: a
+machine-driven, `linear` ceremony where the step order is a security contract
+and the content snippet switches on the step `id`.

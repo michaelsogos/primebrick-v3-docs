@@ -24,6 +24,26 @@ const PUBLIC_DIR = join(projectRoot, 'public');
 // Site routes that do not map to pages/** files (zudoku-generated).
 const VIRTUAL_PREFIXES = ['/catalog', '/api/'];
 
+// Redirects declared in public/_redirects (Cloudflare format) also resolve
+// a link: legacy/upstream-authored paths 301 to their current location.
+const REDIRECT_SOURCES = [];
+try {
+  for (const line of readFileSync(join(PUBLIC_DIR, '_redirects'), 'utf-8').split('\n')) {
+    const src = line.trim().split(/\s+/)[0];
+    if (src && src.startsWith('/') && !line.trim().startsWith('#')) {
+      REDIRECT_SOURCES.push(src);
+    }
+  }
+} catch { /* no _redirects — nothing extra resolves */ }
+
+function redirectResolves(absRoute) {
+  const clean = absRoute.replace(/\/$/, '');
+  return REDIRECT_SOURCES.some((src) =>
+    src.endsWith('/*')
+      ? clean.startsWith(src.slice(0, -1))
+      : clean === src.replace(/\/$/, ''));
+}
+
 function* walk(dir) {
   for (const entry of readdirSync(dir)) {
     const p = join(dir, entry);
@@ -67,7 +87,7 @@ for (const file of walk(PAGES_DIR)) {
       checked++;
       if (pathPart.startsWith('/')) {
         if (VIRTUAL_PREFIXES.some((v) => pathPart.startsWith(v))) continue;
-        if (!routeExists(pathPart)) {
+        if (!routeExists(pathPart) && !redirectResolves(pathPart)) {
           broken.push(`${relative(PAGES_DIR, file)} → ${target}`);
         }
       } else {

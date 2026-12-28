@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "MCP Catalog",
-    "version": "1.0.0",
-    "description": "Model Context Protocol (MCP) server for Primebrick. AI clients (Claude, ChatGPT, Cursor, VS Code) connect to the MCP endpoint to access Primebrick tools for entity CRUD, discovery, and service management. OAuth 2.1 authentication with RFC 9728, RFC 8414, and RFC 7591 support."
+    "title": "MCP",
+    "version": "0.1.0",
+    "description": "Model Context Protocol (MCP) server for PrimeBrick. AI clients (Claude, ChatGPT, Cursor, VS Code) connect to the MCP endpoint to access PrimeBrick tools for entity CRUD, discovery, and service management. OAuth 2.1 authentication with RFC 9728, RFC 8414, and RFC 7591 support."
   },
   "servers": [
     {
@@ -130,7 +130,7 @@
                   }
                 },
                 "toolsCall": {
-                  "summary": "Call a tool — list customers",
+                  "summary": "Call a tool — list organizations",
                   "value": {
                     "jsonrpc": "2.0",
                     "id": 3,
@@ -139,7 +139,7 @@
                       "name": "list_records",
                       "arguments": {
                         "module": "be",
-                        "entity": "customers",
+                        "entity": "organization",
                         "page": 1,
                         "page_size": 20
                       }
@@ -626,7 +626,8 @@
           "redirect_uris": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "format": "uri"
             }
           },
           "grant_types": {
@@ -668,7 +669,8 @@
           "redirect_uris": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "format": "uri"
             }
           },
           "grant_types": {
@@ -712,7 +714,8 @@
             "description": "Authorization code from the authorize endpoint"
           },
           "redirect_uri": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           },
           "client_id": {
             "type": "string"

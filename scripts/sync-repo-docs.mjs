@@ -28,7 +28,7 @@ import {
 } from 'node:fs';
 import { join, dirname, basename, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REPOS } from './repos.mjs';
+import { REPOS, EXCLUDED_SERVICES } from './repos.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -58,12 +58,17 @@ const KNOWN_SLUGS = REPOS.map((r) => r.slug);
 const SLUG_ALIASES = { be: 'backend', fe: 'frontend', us: 'microservices' };
 const LINK_SLUGS = [...KNOWN_SLUGS, ...Object.keys(SLUG_ALIASES)];
 const canonSlug = (s) => SLUG_ALIASES[s] ?? s;
+// Brick renames: upstream pages still link the old service names.
+const SERVICE_RENAMES = { ai: 'nimue', emailsender: 'herald', 'job-handler': 'chancellor', webhook: 'kay' };
+// entity page name -> owning brick, scanned from the umbrella clone so
+// guide-root generated links resolve even across bricks (roles = lancelot).
+const ENTITY_SERVICE = {};
 
 function stripDocExt(rest) {
   return rest.replace(/\.(md|mdx)$/, '').replace(/\/index$/, '');
 }
 
-function rewriteLinkTarget(target, repoSlug) {
+function rewriteLinkTarget(target, repoSlug, service) {
   // Split off anchor/query — never part of path mapping.
   const m = target.match(/^([^#?]*)([#?].*)?$/);
   let path = m[1];
@@ -73,13 +78,40 @@ function rewriteLinkTarget(target, repoSlug) {
   //    (../)+…/(user-guide|dev-guide)/…  (cross-tier relative from docs/<other>/…)
   let t = path.match(/^(?:\/)?docs\/(user-guide|dev-guide)\/(.+)$/);
   if (!t) t = path.match(/^(?:\.\.\/)+(?:[^/]+\/)*(user-guide|dev-guide)\/(.+)$/);
-  if (t) return `/${repoSlug}/${TIER_FOR_SRC[t[1]]}/${stripDocExt(t[2])}${suffix}`;
+  if (t) {
+    const rest = stripDocExt(t[2]);
+    // Brick generated-entity links are authored at user-guide root;
+    // on the site they live under the owning brick.
+    const gen = rest.match(/^generated\/(.+)$/);
+    if (gen && service) {
+      return `/microservices/guide/services/${ENTITY_SERVICE[gen[1]] ?? service}/generated/${gen[1]}${suffix}`;
+    }
+    return `/${repoSlug}/${TIER_FOR_SRC[t[1]]}/${rest}${suffix}`;
+  }
 
   // 2) Legacy inverted site scheme: /dev/<slug>/… or /guide/<slug>/…
   t = path.match(/^\/(dev|guide)\/([^/]+)\/(.+)$/);
   if (t && LINK_SLUGS.includes(t[2])) {
     return `/${canonSlug(t[2])}/${t[1]}/${stripDocExt(t[3])}${suffix}`;
   }
+
+  // 4) Brick renames + generated-entity links authored at guide root:
+  //    /microservices/guide/generated/<entity> belongs to the linking
+  //    brick's own generated/ tree.
+  t = path.match(/^\/microservices\/(guide|dev)\/services\/([^/]+)(\/.*)?$/);
+  if (t && SERVICE_RENAMES[t[2]]) {
+    return `/microservices/${t[1]}/services/${SERVICE_RENAMES[t[2]]}${t[3] ?? ''}${suffix}`;
+  }
+  t = path.match(/^\.\.\/([^/]+)(\/.*)?$/);
+  if (t && SERVICE_RENAMES[t[1]]) {
+    return `../${SERVICE_RENAMES[t[1]]}${t[2] ?? ''}${suffix}`;
+  }
+  t = path.match(/^\/microservices\/guide\/generated\/(.+)$/);
+  if (t && service) {
+    const entity = stripDocExt(t[1]);
+    return `/microservices/guide/services/${ENTITY_SERVICE[entity] ?? service}/generated/${entity}${suffix}`;
+  }
+
 
   // 3) Repo-relative cross-repo links: [../]<slug-or-alias>/(guide|dev)/…
   t = path.match(/^(?:\.\.\/)*([^/]+)\/(guide|dev)\/(.+)$/);
@@ -90,16 +122,99 @@ function rewriteLinkTarget(target, repoSlug) {
   return target;
 }
 
-function rewriteLinks(content, repoSlug) {
+function rewriteLinks(content, repoSlug, service) {
   // Skip fenced code blocks and inline code spans (odd parts = code).
   const parts = content.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]+`)/g);
   for (let i = 0; i < parts.length; i += 2) {
     parts[i] = parts[i].replace(/\]\(([^)\s]+)\)/g, (match, target) => {
       if (/^(https?:|mailto:|tel:|#)/.test(target)) return match;
-      return `](${rewriteLinkTarget(target, repoSlug)})`;
+      return `](${rewriteLinkTarget(target, repoSlug, service)})`;
     });
   }
   return parts.join('');
+}
+
+// YAML plain scalars cannot start with reserved characters (@, `, etc.).
+// Upstream frontmatter like `description: @primebrick/ui — …` is invalid
+// YAML and fails the Zudoku build; quote such values at copy time.
+function normalizeFrontmatter(content) {
+  if (!content.startsWith('---')) return content;
+  const end = content.indexOf('\n---', 3);
+  if (end === -1) return content;
+  const head = content.slice(0, end).replace(
+    /^([A-Za-z0-9_-]+):[ \t]+([@`!&*?|>%][^\n]*)$/gm,
+    (m, key, value) => `${key}: "${value.replace(/"/g, '\\"')}"`,
+  );
+  return head + content.slice(end);
+}
+
+// Generated upstream MDX can contain constructs MDX cannot parse:
+// raw JSON braces in table cells (parsed as expressions) and blank lines
+// inside a JSX opening tag. Normalize both at copy time.
+function normalizeMdx(content) {
+  // Frontmatter is YAML, not MDX: leave it untouched here.
+  let frontmatter = '';
+  if (content.startsWith('---')) {
+    const end = content.indexOf('\n---', 3);
+    if (end !== -1) {
+      const close = content.indexOf('\n', end + 1);
+      frontmatter = content.slice(0, close + 1);
+      content = content.slice(close + 1);
+    }
+  }
+  // Inline <svg>…</svg> blocks spanning many lines break MDX paragraph
+  // parsing; collapse each block onto a single line.
+  content = content.replace(/<svg[\s\S]*?<\/svg>/g, (block) =>
+    block.split('\n').map((l) => l.trim()).filter(Boolean).join(' '));
+  const parts = content.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~)/g);
+  for (let i = 0; i < parts.length; i += 2) {
+    // Bare `<mask>` in prose parses as an unclosed JSX tag.
+    parts[i] = parts[i].replace(/<mask>/g, '&lt;mask&gt;');
+    // `{deleting,restoring}`-style brace lists in prose parse as MDX
+    // expressions and crash SSR with ReferenceError.
+    parts[i] = parts[i].replace(/(?<!\\)\{([a-z]+(?:,[a-z]+)+)\}/g, '\\{$1\\}');
+    const lines = parts[i].split('\n').map((line) =>
+      line.trimStart().startsWith('|')
+        ? line
+            .replace(/(?<!\\)\{/g, '\\{')
+            .replace(/(?<!\\)\}/g, '\\}')
+            // `<RFC3339>`-style placeholders in table cells parse as JSX.
+            .replace(/<([A-Z][A-Za-z0-9]*)>/g, '&lt;$1&gt;')
+        : line);
+    // Drop blank lines sandwiched between JSX attribute lines.
+    const attr = /^\s+[a-zA-Z-]+="[^"]*">?$/;
+    // Collapse multi-line opening tags onto one line: MDX paragraph
+    // parsing chokes on indented attribute continuations.
+    for (let j = 0; j < lines.length - 1; j++) {
+      let n = j + 1;
+      while (n < lines.length && lines[n].trim() === '') n++;
+      if (n < lines.length && /<[A-Za-z][^>]*$/.test(lines[j]) && attr.test(lines[n])) {
+        lines[j] = `${lines[j]} ${lines[n].trim()}`;
+        lines.splice(j + 1, n - j);
+        j--;
+      }
+    }
+    // A lone `>` closing a multi-line opening tag ends the MDX block;
+    // glue it onto the last attribute line.
+    for (let j = 1; j < lines.length; j++) {
+      if (lines[j].trim() === '>' && (attr.test(lines[j - 1]) || lines[j - 1].trimEnd().endsWith('"'))) {
+        lines[j - 1] += '>';
+        lines[j] = '';
+      }
+    }
+    parts[i] = lines.filter((line, idx) => {
+      if (line.trim() !== '') return true;
+      let p = idx - 1;
+      while (p >= 0 && lines[p].trim() === '') p--;
+      let n = idx + 1;
+      while (n < lines.length && lines[n].trim() === '') n++;
+      const prev = lines[p] ?? '';
+      const next = lines[n] ?? '';
+      const jsxLine = (l) => attr.test(l) || /^\s*<\/?[A-Za-z]/.test(l) || l.trim() === '>';
+      return !(jsxLine(prev) && jsxLine(next));
+    }).join('\n');
+  }
+  return frontmatter + parts.join('');
 }
 
 function addFrontmatter(content, title, repoSlug) {
@@ -120,7 +235,7 @@ ${content}`;
 
 function processMarkdownFile(srcPath, destPath, repoSlug) {
   let content = readFileSync(srcPath, 'utf-8');
-  content = rewriteLinks(content, repoSlug);
+  content = normalizeMdx(normalizeFrontmatter(rewriteLinks(content, repoSlug, destDir.match(/services[/\\]([^/\\]+)/)?.[1])));
   const filename = basename(srcPath, '.md');
   const title = filename
     .split(/[-_]/)
@@ -167,7 +282,7 @@ function copyDirRecursive(srcDir, destDir, repoSlug) {
         if (content.startsWith('---')) {
           content = content.replace(/^(---[\s\S]*?---\s*\n)#\s+.+\r?\n?/, '$1');
         }
-        content = rewriteLinks(content, repoSlug);
+        content = normalizeMdx(normalizeFrontmatter(rewriteLinks(content, repoSlug, destDir.match(/services[/\\]([^/\\]+)/)?.[1])));
         mkdirSync(dirname(destPath), { recursive: true });
         writeFileSync(destPath, content, 'utf-8');
       } else {
@@ -200,6 +315,16 @@ function syncRepo(repo) {
     return;
   }
 
+  if (repo.serviceDocs) {
+    for (const entry of readdirSync(cloneDir)) {
+      const genDir = join(cloneDir, entry, 'docs', 'user-guide', 'generated');
+      if (!existsSync(genDir)) continue;
+      for (const f of readdirSync(genDir)) {
+        if (f.endsWith('.mdx')) ENTITY_SERVICE[f.replace(/\.mdx$/, '')] ??= entry;
+      }
+    }
+  }
+
   for (const tier of TIERS) {
     const srcDir = join(cloneDir, tier.src);
     const targetDir = join(projectRoot, 'pages', repo.slug, tier.dest);
@@ -230,6 +355,18 @@ function syncRepo(repo) {
       const svcDocsDir = join(cloneDir, entry, 'docs');
       if (!statSyncSafe(svcDocsDir)?.isDirectory()) continue;
       if (entry.startsWith('.') || entry === 'node_modules') continue;
+      // Templates (boilerplate) are not bricks: never publish their docs,
+      // and drop any stale copy synced before this exclusion existed.
+      if (EXCLUDED_SERVICES.includes(entry)) {
+        for (const tier of TIERS) {
+          const staleDir = join(projectRoot, 'pages', repo.slug, tier.dest, 'services', entry);
+          if (existsSync(staleDir)) {
+            rmSync(staleDir, { recursive: true, force: true });
+            console.log(`  Excluded ${entry} (${tier.dest}) — removed stale pages`);
+          }
+        }
+        continue;
+      }
       for (const tier of TIERS) {
         const srcDir = join(svcDocsDir, tier.src.split('/')[1]);
         const targetDir = join(projectRoot, 'pages', repo.slug, tier.dest, 'services', entry);

@@ -1,10 +1,12 @@
 {
   "shas": {
-    "backend": "db3f8e8e42d59298c35450a518228fbaeafd3967",
-    "frontend": "065affa3baadf2e414d830e89e1b9c1dae0c9762",
-    "microservices": "637ceac46da41fa9ef9c9e6b544e6f00ab3e8517",
-    "dal": "f8691ec51d80f8311eee32be7323ea888358e518",
-    "sdk": "e16025dd4311c21c77a41349fb21d0176f0c5833",
-    "decimal": "8c0f931526377e151ad9f5b9805e37a3f4f112e6"
+    "backend": "112912ca6ed4ca8c89ea950609545b3e76c858d5",
+    "frontend": "4c3b93c537d587803abae4433de1f3edc84b4302",
+    "microservices": "68715871134f15728f0272c56e2d1bdc93c59d0b",
+    "dal": "66c4a9ea9ae84024293285e21103c71e684a4329",
+    "sdk": "56f44d42908f36391ebed9fabfd83e46325de018",
+    "decimal": "27722fa3d7a3b5b7f37f8d6347ad1c19eba52915",
+    "core": "488a8025810aba2339a77a28df225e1bfc389997",
+    "ui": "0ed20cf4bf779d324533f01791165b3861e52748"
   }
 }

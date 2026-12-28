@@ -1,0 +1,42 @@
+# Legacy docs paths (pre-restructure guide -> dev), 301 to current locations.
+# Specific mappings first, then splats for sections whose guide/ tree is gone.
+/microservices/guide/conventions /microservices/dev/conventions 301
+/microservices/guide/overview /microservices/dev/overview 301
+/catalog/emailsender /microservices/dev/services/emailsender 301
+/catalog/emailsender/* /microservices/dev/services/emailsender 301
+/user-guide/components/* /frontend/dev/components/:splat 301
+/user-guide/* /getting-started/introduction 301
+/frontend/guide/* /frontend/dev/:splat 301
+/dal/guide/* /dal/dev/:splat 301
+/sdk/guide/* /sdk/dev/:splat 301
+# Upstream-authored links that resolve via redirect (entities-crud lives
+# under backend; generated entity pages live under their service).
+/microservices/dev/entities-crud /microservices/dev/services/lancelot/entities-crud 301
+/dev-guide/mcp /microservices/dev/services/lancelot/mcp 301
+/dev-guide/entity-metadata /dal/dev/entities 301
+# Backend standalone deprecated: Lancelot is the system brick.
+# Guide/dev trees moved under microservices services/lancelot.
+/backend/guide/* /microservices/guide/services/lancelot/:splat 301
+/backend/dev/* /microservices/dev/services/lancelot/:splat 301
+/catalog/system /catalog/lancelot 301
+/catalog/system/* /catalog/lancelot/:splat 301
+
+# Brick renames (ai->nimue, emailsender->herald, job-handler->chancellor,
+# webhook->kay) and upstream generated-entity links authored at guide root.
+/microservices/guide/services/ai /microservices/guide/services/nimue 301
+/microservices/guide/services/ai/* /microservices/guide/services/nimue/:splat 301
+/microservices/dev/services/ai /microservices/dev/services/nimue 301
+/microservices/dev/services/ai/* /microservices/dev/services/nimue/:splat 301
+/microservices/guide/services/emailsender /microservices/guide/services/herald 301
+/microservices/guide/services/emailsender/* /microservices/guide/services/herald/:splat 301
+/microservices/dev/services/emailsender /microservices/dev/services/herald 301
+/microservices/dev/services/emailsender/* /microservices/dev/services/herald/:splat 301
+/microservices/guide/services/job-handler /microservices/guide/services/chancellor 301
+/microservices/guide/services/job-handler/* /microservices/guide/services/chancellor/:splat 301
+/microservices/dev/services/job-handler /microservices/dev/services/chancellor 301
+/microservices/dev/services/job-handler/* /microservices/dev/services/chancellor/:splat 301
+/microservices/guide/services/webhook /microservices/guide/services/kay 301
+/microservices/guide/services/webhook/* /microservices/guide/services/kay/:splat 301
+/microservices/dev/services/webhook /microservices/dev/services/kay 301
+/microservices/dev/services/webhook/* /microservices/dev/services/kay/:splat 301
+/microservices/dev/entities /microservices/dev/services/lancelot/entities-crud 301

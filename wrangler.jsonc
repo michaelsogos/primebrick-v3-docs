@@ -8,5 +8,16 @@
   },
   "observability": {
     "enabled": true
+  },
+  // Worker Previews (branch previews, e.g. develop): isolated settings,
+  // same lane as the website. Assets stay top-level: `wrangler preview`
+  // uploads the branch's own dist. Preview URLs are noindex by Cloudflare.
+  "previews": {
+    "vars": {
+      "ENVIRONMENT": "preview"
+    },
+    "observability": {
+      "enabled": true
+    }
   }
 }

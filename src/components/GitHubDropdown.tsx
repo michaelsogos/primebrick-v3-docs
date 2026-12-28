@@ -13,6 +13,9 @@ const repos: Repo[] = [
   { label: "Microservices", href: "https://github.com/michaelsogos/primebrick-v3-microservices" },
   { label: "DAL", href: "https://github.com/michaelsogos/primebrick-v3-dal" },
   { label: "SDK", href: "https://github.com/michaelsogos/primebrick-v3-sdk" },
+  { label: "Core", href: "https://github.com/michaelsogos/primebrick-v3-core" },
+  { label: "UI", href: "https://github.com/michaelsogos/primebrick-v3-ui" },
+  { label: "Decimal", href: "https://github.com/michaelsogos/primebrick-decimal" },
   { label: "Website", href: "https://github.com/michaelsogos/primebrick-v3-website" },
   { label: "Docs", href: "https://github.com/michaelsogos/primebrick-v3-docs" },
 ];

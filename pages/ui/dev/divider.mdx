@@ -1,0 +1,91 @@
+# Divider
+
+The `Divider` component is the **only legal divider** in every Primebrick
+surface — toolbars, top bars, sidebars, panels, menus. Never an `<hr>`,
+never a hand-rolled `h-px`/`w-px` div with a flat `bg-*` color.
+
+## Baseline anatomy
+
+The baseline is the ELT toolbar first-row divider: a **1px gradient line**,
+never a flat grey. Tones reuse the exact color pairs of the
+`border-{tone}-gradient` family shared with buttons and bordered dialogs,
+at half opacity.
+
+| Tone | Colors | Use |
+|---|---|---|
+| `primary` (default) | sky-400 → indigo-400, 50% | every chrome divider — the standard |
+| `destructive` | rose-400 → red-600, 50% | destructive zones |
+| `warning` | yellow-300 → yellow-500, 50% | warning zones |
+| `info` | sky-400 → blue-600, 50% | info zones |
+| `success` | emerald-400 → emerald-600, 50% | success zones |
+| `muted` | zinc-300 → zinc-600, 50% | overlay-surface separators (menus, dropdowns, panels, dialogs) — the greyscale of the primary gradient, spread wide enough to read the direction |
+
+## Semantic tone law (ratified)
+
+`primary` is for **structural chrome** — toolbars, the topbar, and the
+collapsed sidebar rail acting as a vertical toolbar. `muted` is for
+**overlay surfaces** — menus, dropdowns, panels, dialogs. The tone is chosen
+by chrome-vs-overlay semantics, never by surface shape alone.
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | vertical = toolbars/topbar; horizontal = sidebars, panels, menus |
+| `tone` | see table | `'primary'` | unspecified IS primary |
+| `class` | `string` | — | surface sizing only: heights (`h-5`, `h-4`), margins (`mx-1`, `-mx-2`), layout (`flex-1`, `hidden`+variant-display) |
+
+Defaults: vertical renders `h-6 w-px` (the ELT toolbar baseline height),
+horizontal renders `h-px` with **no width class** — a block element fills
+the parent width net of margins by construction. `w-full` + horizontal
+margins does not compose: `width: 100%` ignores the margins and overflows
+the parent on the right. Override sizing through `class` — tailwind-merge
+resolves conflicts in the consumer's favor.
+
+Dropdown-menu anatomy: menu separators carry `mx-2` so their edges align
+exactly with the option rows' `px-2` content padding. This inset is the
+dropdown-menu surface anatomy (applied centrally inside the host's
+`dropdown-menu-separator` primitive) — it is NOT the component default.
+
+The element is `aria-hidden` (decorative) and carries `data-divider` +
+`data-tone` + `data-orientation` markers — the enforcement surface for the
+`raw-divider` standards rule and E2E visual contract.
+
+## Consumption
+
+```svelte
+import { Divider } from '@primebrick/ui';
+
+<!-- toolbar cluster separator (the baseline) -->
+<Divider />
+
+<!-- topbar tighter variant -->
+<Divider class="h-5 min-h-0" />
+
+<!-- horizontal sidebar separator — fills the parent width by construction -->
+<Divider orientation="horizontal" />
+
+<!-- menu-internal separator — muted, inset aligned with the option rows -->
+<Divider orientation="horizontal" tone="muted" class="my-1 mx-2" />
+```
+
+## Architecture — why there is no divider css anywhere
+
+The component's gradient classes are plain Tailwind utilities baked as
+**static literal strings** in the component source. Host builds scan this
+package's sources (`@source` in the host tailwind css — the standing
+host-consumption contract), so the utilities are generated in the host
+stylesheet automatically. The gradient knowledge lives in exactly one place —
+this component — and cannot be bypassed by construction: any host that
+renders the component already generates its styles.
+
+`ToolbarDivider` does not exist anymore: specialization carried no value —
+one component serves every surface.
+
+## Rules
+
+- AI agents MUST use `Divider` for every divider rendering — never `<hr>`,
+  never divider-shaped divs with flat `bg-*` classes.
+- AI agents MUST NOT invent tones outside the table — the set is closed.
+- New tones are added inside the component only, with the same color-pair
+  lineage as the `border-{tone}-gradient` family.

@@ -30,6 +30,13 @@ sanctioned `getPool()` seam in service code:
 dbPatches: { pool: () => getDal().getPool(), /* … */ }
 ```
 
+The `dbPatches` type is `ServiceDbMigrationOptions` — the resolved
+`DbMigrationBootOptions` **minus** `schemas`/`schema`: `schemas` is
+injected from the top-level `schemas` option (the `OWNED_SCHEMAS` const —
+single source, the service cannot declare a divergent list) and `schema`
+defaults to `schemas[0]` (the registry-owning primary) unless explicitly
+overridden.
+
 ## Degraded mode
 
 `runMigrations` returns `{ mode, degraded, applied[], failed[],
@@ -39,14 +46,41 @@ pendingReview[], skipped[], securityEvents[] }`. A failed patch does
 `/system/migrations` page (retry / approve / resolve). Later patches in
 the module are not executed after a failure (ordering is mandatory).
 
+### Live recovery — "reboot without shutdown"
+
+The degraded flag is **not latched at boot** — recovery works on a running
+process:
+
+- **The 503 gate is live-read** — each domain request re-checks
+  `migrationState.degraded`; the moment remediation clears the flag the
+  same process serves traffic again.
+- **Admin remediation** — `POST /api/v1/system/db-migration/retry |
+  approve | resolve | drift-check` re-runs the engine in-process and
+  flips the state on success. `pending_review` patches are never
+  auto-approved — that decision stays human.
+- **Automatic retry** — while `degraded`, every heartbeat tick (30 s)
+  re-runs the engine. The heartbeat itself reads the flag live, so a
+  cleared state also flips `checks.db_migration.ok` and the BE registry
+  row back to `online` on the next tick.
+- **Deferred boot completion** — `onReady` is skipped on a degraded boot
+  and runs **once** on the first successful recovery (run-once,
+  concurrency-safe across concurrent heartbeat/admin triggers), followed
+  by the callable census re-registration — the full "reboot without
+  shutdown".
+
+All of the above was rehearsed live on a real service — the repeatable
+drill procedure (both degraded paths, gateway access, ephemeral admin,
+cleanup) is documented in
+[Degraded-boot rehearsal drill](./migration-degraded-drill).
+
 ## The reload invariant
 
 **The migration engine is the only component allowed to read DB state
 before itself — and whatever it reads, it re-reads after applying ≥1
 patch.** Concretely today: the engine re-reads `db_migration.mode` from
 `<schema>.config_entries` post-apply (a patch may have changed it) and
-logs the effective next-run mode. Everything else (ConfigLoader, shield
-registries, translations) runs after the step and sees fresh state by
+logs the effective next-run mode. Everything else (ConfigLoader, provenance
+wiring, translations) runs after the step and sees fresh state by
 construction.
 
 Any future boot-stage read added *before* the migration step must
