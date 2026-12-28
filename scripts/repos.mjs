@@ -73,6 +73,31 @@ export const REPOS = [
       dev: { audience: 'developers', section: 'Libraries', label: 'UI Library', icon: 'component' },
     },
   },
+  // Python libraries (W-DOCS.1, 2026-12-28) — the polyglot authoring surface:
+  // dev tier only, same class as decimal/core/ui — no user-guide tier exists
+  // for library consumers. Synced from main: pages go live at the first
+  // release train that carries the dev-guide directories onto main.
+  {
+    git: 'https://github.com/michaelsogos/primebrick-v3-dal-py.git',
+    slug: 'dal-py',
+    tiers: {
+      dev: { audience: 'developers', section: 'Libraries', label: 'DAL Python', icon: 'database' },
+    },
+  },
+  {
+    git: 'https://github.com/michaelsogos/primebrick-v3-sdk-py.git',
+    slug: 'sdk-py',
+    tiers: {
+      dev: { audience: 'developers', section: 'Libraries', label: 'SDK Python', icon: 'package' },
+    },
+  },
+  {
+    git: 'https://github.com/michaelsogos/primebrick-v3-core-py.git',
+    slug: 'core-py',
+    tiers: {
+      dev: { audience: 'developers', section: 'Libraries', label: 'Core Python Contracts', icon: 'braces' },
+    },
+  },
 ];
 
 /**
