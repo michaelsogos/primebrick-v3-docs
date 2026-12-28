@@ -23,4 +23,11 @@ export const REPOS = [
   // components documented for consumers, no product-facing user-guide tier.
   { git: 'https://github.com/michaelsogos/primebrick-v3-core.git', slug: 'core', label: 'Core Contracts', icon: 'braces', group: 'library' },
   { git: 'https://github.com/michaelsogos/primebrick-v3-ui.git', slug: 'ui', label: 'UI Library', icon: 'component', group: 'library' },
+  // Python libraries (W-DOCS.1, 2026-12-28) — the polyglot authoring surface:
+  // dev-guide only, same class as decimal/core/ui — no user-guide tier exists
+  // for library consumers. Synced from main: pages go live at the first
+  // release train that carries the dev-guide directories onto main.
+  { git: 'https://github.com/michaelsogos/primebrick-v3-dal-py.git', slug: 'dal-py', label: 'DAL Python Library', icon: 'database', group: 'library' },
+  { git: 'https://github.com/michaelsogos/primebrick-v3-sdk-py.git', slug: 'sdk-py', label: 'SDK Python Library', icon: 'package', group: 'library' },
+  { git: 'https://github.com/michaelsogos/primebrick-v3-core-py.git', slug: 'core-py', label: 'Core Python Contracts', icon: 'braces', group: 'library' },
 ];
