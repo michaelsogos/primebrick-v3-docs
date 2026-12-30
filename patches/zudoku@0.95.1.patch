@@ -153,8 +153,127 @@ index 9b7c3e41076fbd173a2088781442474b6778dd8a..699db0abd0db0b8b9e1fef48885f17ce
    const { input, type } = useOasConfig();
    const query = useCreateQuery(ServersQuery, { input, type });
    const result = useSuspenseQuery(query);
+diff --git a/src/lib/plugins/openapi/PlaygroundDialogWrapper.tsx b/src/lib/plugins/openapi/PlaygroundDialogWrapper.tsx
+index 941865517bda5c51a765e58c36303c4e75c5b923..953026de9b6984322cd7374f5154c14f163b86a8 100644
+--- a/src/lib/plugins/openapi/PlaygroundDialogWrapper.tsx
++++ b/src/lib/plugins/openapi/PlaygroundDialogWrapper.tsx
+@@ -14,11 +14,13 @@ export const PlaygroundDialogWrapper = ({
+   servers,
+   operation,
+   examples,
++  codeLanguage,
+ }: {
+   server?: string;
+   servers?: OperationsFragmentFragment["servers"];
+   operation: OperationsFragmentFragment;
+   examples?: Content[];
++  codeLanguage?: string;
+ }) => {
+   const headers = operation.parameters
+     ?.filter((p) => p.in === "header")
+@@ -93,6 +95,7 @@ export const PlaygroundDialogWrapper = ({
+       }
+       securitySchemes={securitySchemes}
+       responseSchemas={responseSchemas}
++      codeLanguage={codeLanguage}
+     />
+   );
+ };
+diff --git a/src/lib/plugins/openapi/Sidecar.tsx b/src/lib/plugins/openapi/Sidecar.tsx
+index a542008cfacce04c08f89cbf6de2a5a6f716ea01..8e8916934d96a4d859dd1a8d29286fc72332adb9 100644
+--- a/src/lib/plugins/openapi/Sidecar.tsx
++++ b/src/lib/plugins/openapi/Sidecar.tsx
+@@ -362,43 +362,7 @@ export const Sidecar = ({
+                 </Badge>
+                 {path}
+               </span>
+-              {showPlayground &&
+-                (isGraphQLEndpoint ? (
+-                  <GraphiQLDialog
+-                    endpoint={graphQLEndpoint?.endpoint ?? operationUrl}
+-                    operation={operation}
+-                    securitySchemes={securitySchemes}
+-                    defaultTabs={
+-                      graphQLTabs && graphQLTabs.length > 0
+-                        ? graphQLTabs
+-                        : undefined
+-                    }
+-                  />
+-                ) : (
+-                  <PlaygroundDialogWrapper
+-                    servers={operation.servers}
+-                    operation={operation}
+-                    examples={requestBodyContent ?? undefined}
+-                  />
+-                ))}
+-            </div>
+-          </SidecarBox.Head>
+-          <SidecarBox.Body>
+-            {shouldLazyHighlight && !isOnScreen ? (
+-              <NonHighlightedCode code={httpSnippetCode ?? ""} />
+-            ) : (
+-              <SyntaxHighlight
+-                embedded
+-                language={selectedLang}
+-                showLanguageIndicator={false}
+-                className="[--scrollbar-color:gray] rounded-none text-xs max-h-50"
+-                // biome-ignore lint/style/noNonNullAssertion: code is guaranteed to be defined
+-                code={httpSnippetCode!}
+-              />
+-            )}
+-          </SidecarBox.Body>
+-          <SidecarBox.Footer className="text-xs self-end flex justify-between items-center gap-2">
+-            <NativeSelect
++              <NativeSelect
+               className="text-xs h-fit py-1 max-w-32 truncate bg-background"
+               value={selectedLang}
+               onChange={(e) => {
+@@ -421,6 +385,43 @@ export const Sidecar = ({
+               url={operationUrl}
+               securitySchemes={securitySchemes}
+             />
++            </div>
++          </SidecarBox.Head>
++          <SidecarBox.Body>
++            {shouldLazyHighlight && !isOnScreen ? (
++              <NonHighlightedCode code={httpSnippetCode ?? ""} />
++            ) : (
++              <SyntaxHighlight
++                embedded
++                language={selectedLang}
++                showLanguageIndicator={false}
++                className="[--scrollbar-color:gray] rounded-none text-xs max-h-50"
++                // biome-ignore lint/style/noNonNullAssertion: code is guaranteed to be defined
++                code={httpSnippetCode!}
++              />
++            )}
++          </SidecarBox.Body>
++          <SidecarBox.Footer className="text-xs self-end flex justify-between items-center gap-2">
++            {showPlayground &&
++                (isGraphQLEndpoint ? (
++                  <GraphiQLDialog
++                    endpoint={graphQLEndpoint?.endpoint ?? operationUrl}
++                    operation={operation}
++                    securitySchemes={securitySchemes}
++                    defaultTabs={
++                      graphQLTabs && graphQLTabs.length > 0
++                        ? graphQLTabs
++                        : undefined
++                    }
++                  />
++                ) : (
++                  <PlaygroundDialogWrapper
++                    servers={operation.servers}
++                    operation={operation}
++                    examples={requestBodyContent ?? undefined}
++                    codeLanguage={selectedLang}
++                  />
++                ))}
+           </SidecarBox.Footer>
+         </SidecarBox.Root>
+       )}
 diff --git a/src/lib/plugins/openapi/playground/CollapsibleHeader.tsx b/src/lib/plugins/openapi/playground/CollapsibleHeader.tsx
-index 48709c29dccf77c75c07885bfe469086ba9bcb03..a85229a6972c4fc50fac85a994b51bf68c894983 100644
+index 48709c29dccf77c75c07885bfe469086ba9bcb03..87ae85b31ef95d5f5badaa0517f6a69f7c28dcec 100644
 --- a/src/lib/plugins/openapi/playground/CollapsibleHeader.tsx
 +++ b/src/lib/plugins/openapi/playground/CollapsibleHeader.tsx
 @@ -10,20 +10,15 @@ export const CollapsibleHeaderTrigger = ({
@@ -166,7 +285,7 @@ index 48709c29dccf77c75c07885bfe469086ba9bcb03..a85229a6972c4fc50fac85a994b51bf6
 +      aria-label="Toggle section"
        className={cn(
 -        "grid grid-cols-[max-content_1fr_max-content] items-center gap-2 group bg-muted w-full h-10 ps-4 pe-2 border-b",
-+        "grid grid-cols-[max-content_1fr_max-content] items-center gap-2 group bg-muted w-full h-10 ps-4 pe-2 border-b cursor-pointer hover:bg-accent text-start",
++        "grid grid-cols-[max-content_1fr_max-content] items-center gap-2 group bg-muted w-full h-10 ps-4 pe-2 border-b cursor-pointer hover:bg-muted/60 text-start",
          className,
        )}
      >
@@ -194,7 +313,7 @@ index 48709c29dccf77c75c07885bfe469086ba9bcb03..a85229a6972c4fc50fac85a994b51bf6
  };
  
 diff --git a/src/lib/plugins/openapi/playground/Playground.tsx b/src/lib/plugins/openapi/playground/Playground.tsx
-index d9e51610105a715698d1d997290bc989f724917e..b1461e939b0ed4b400cab2442c35f9f3ee16f33a 100644
+index d9e51610105a715698d1d997290bc989f724917e..5479958e7177e30eb85d0f7918ac9d534b91bf53 100644
 --- a/src/lib/plugins/openapi/playground/Playground.tsx
 +++ b/src/lib/plugins/openapi/playground/Playground.tsx
 @@ -35,6 +35,7 @@ import type {
@@ -205,7 +324,21 @@ index d9e51610105a715698d1d997290bc989f724917e..b1461e939b0ed4b400cab2442c35f9f3
  import { type ServerWithVariables, useSelectedServer } from "../state.js";
  import { getServerLabel } from "../util/resolveServerUrl.js";
  import { AuthorizeDialog } from "./AuthorizeDialog.js";
-@@ -229,6 +230,9 @@ export const Playground = ({
+@@ -206,6 +207,7 @@ export type PlaygroundContentProps = {
+   onLogin?: () => void;
+   onSignUp?: () => void;
+   responseSchemas?: Record<string, string | undefined>;
++  codeLanguage?: string;
+ };
+ 
+ export const Playground = ({
+@@ -224,11 +226,15 @@ export const Playground = ({
+   onLogin,
+   onSignUp,
+   responseSchemas,
++  codeLanguage,
+ }: PlaygroundContentProps) => {
+   const {
      selectedServer,
      setSelectedServer,
      resolvedServer,
@@ -215,7 +348,7 @@ index d9e51610105a715698d1d997290bc989f724917e..b1461e939b0ed4b400cab2442c35f9f3
      serverVariableOverrides,
    } = useSelectedServer(servers);
    const [showSelectIdentity, setShowSelectIdentity] = useState(false);
-@@ -518,39 +522,33 @@ export const Playground = ({
+@@ -518,39 +524,33 @@ export const Playground = ({
      };
    }, []);
  
@@ -280,7 +413,7 @@ index d9e51610105a715698d1d997290bc989f724917e..b1461e939b0ed4b400cab2442c35f9f3
    );
  
    const showLogin = requiresLogin && !skipLogin && !isLoginDialogDismissed;
-@@ -607,15 +605,15 @@ export const Playground = ({
+@@ -607,15 +607,15 @@ export const Playground = ({
            />
  
            <div className="grid grid-cols-[1fr_1px_1fr] text-sm">
@@ -299,11 +432,60 @@ index d9e51610105a715698d1d997290bc989f724917e..b1461e939b0ed4b400cab2442c35f9f3
                      <UrlQueryParams />
                    </div>
                  </div>
+@@ -739,6 +739,7 @@ export const Playground = ({
+               isFinished={isFinished}
+               progress={progress}
+               responseSchemas={responseSchemas}
++              codeLanguage={codeLanguage}
+               tip={
+                 <div className="text-xs w-full">
+                   <span className="text-muted-foreground">
+diff --git a/src/lib/plugins/openapi/playground/result-panel/ResponseStatusBar.tsx b/src/lib/plugins/openapi/playground/result-panel/ResponseStatusBar.tsx
+index 837ef9adb73fe00f15e31a5b04bbce97fdc983f7..d545f309d04b13b61db93895a6ca4e95c138e759 100644
+--- a/src/lib/plugins/openapi/playground/result-panel/ResponseStatusBar.tsx
++++ b/src/lib/plugins/openapi/playground/result-panel/ResponseStatusBar.tsx
+@@ -8,7 +8,7 @@ const ResponseCodeCircle = ({ status }: { status?: number }) => {
+     case 2:
+       return <div className="w-2 h-2 rounded-full bg-green-500" />;
+     case 4:
+-      return <div className="w-2 h-2 rounded-full bg-yellow-400" />;
++      return <div className="w-2 h-2 rounded-full bg-red-500" />;
+     case 5:
+       return <div className="w-2 h-2 rounded-full bg-red-500" />;
+     default:
 diff --git a/src/lib/plugins/openapi/playground/result-panel/ResponseTab.tsx b/src/lib/plugins/openapi/playground/result-panel/ResponseTab.tsx
-index d1934fd1610825e10955365e60335525c628a9c0..e89e478198d4edef8bacd131f24cc22ebc30b135 100644
+index d1934fd1610825e10955365e60335525c628a9c0..4e50f8143ab7062c40dae4f8aac13fb1d25799c3 100644
 --- a/src/lib/plugins/openapi/playground/result-panel/ResponseTab.tsx
 +++ b/src/lib/plugins/openapi/playground/result-panel/ResponseTab.tsx
-@@ -198,7 +198,7 @@ export const ResponseTab = ({
+@@ -151,6 +151,7 @@ export const ResponseTab = ({
+   fileName,
+   blob,
+   typeName,
++  codeLanguage,
+ }: {
+   body?: string;
+   headers: Array<[string, string]>;
+@@ -165,6 +166,7 @@ export const ResponseTab = ({
+   fileName?: string;
+   blob?: Blob;
+   typeName?: string;
++  codeLanguage?: string;
+ }) => {
+   const detectedLanguage = detectLanguage(headers);
+   const jsonContent = tryParseJson(body);
+@@ -174,9 +176,9 @@ export const ResponseTab = ({
+   );
+ 
+   const types = useQuery({
+-    queryKey: ["types", beautifiedBody, typeName],
++    queryKey: ["types", beautifiedBody, typeName, codeLanguage],
+     queryFn: async () => {
+-      return convertToTypes(JSON.parse(beautifiedBody), typeName);
++      return convertToTypes(JSON.parse(beautifiedBody), typeName, codeLanguage);
+     },
+     enabled: view === "types" && !isBinary,
+   });
+@@ -198,7 +200,7 @@ export const ResponseTab = ({
  
    return (
      <>
@@ -312,7 +494,7 @@ index d1934fd1610825e10955365e60335525c628a9c0..e89e478198d4edef8bacd131f24cc22e
          <CollapsibleHeaderTrigger>
            <CornerDownRightIcon size={14} aria-hidden="true" />
            <CollapsibleHeader>Request Headers</CollapsibleHeader>
-@@ -248,7 +248,7 @@ export const ResponseTab = ({
+@@ -248,7 +250,7 @@ export const ResponseTab = ({
          </CollapsibleContent>
        </Collapsible>
  
@@ -321,3 +503,98 @@ index d1934fd1610825e10955365e60335525c628a9c0..e89e478198d4edef8bacd131f24cc22e
          <CollapsibleHeaderTrigger>
            <CornerDownLeftIcon size={14} aria-hidden="true" />
            <CollapsibleHeader>Response Headers</CollapsibleHeader>
+@@ -313,7 +315,7 @@ export const ResponseTab = ({
+             <SelectContent>
+               <SelectItem value="formatted">Formatted</SelectItem>
+               <SelectItem value="raw">Raw</SelectItem>
+-              <SelectItem value="types">Types</SelectItem>
++              <SelectItem value="types">{{shell:"TypeScript",js:"JavaScript",python:"Python",java:"Java",go:"Go",csharp:"C#",kotlin:"Kotlin",objc:"Objective-C",php:"PHP",ruby:"Ruby",swift:"Swift"}[codeLanguage??"shell"]??"TypeScript"} types</SelectItem>
+             </SelectContent>
+           </Select>
+         )}
+@@ -353,7 +355,7 @@ export const ResponseTab = ({
+             fullHeight
+             language={
+               view === "types"
+-                ? "typescript"
++                ? (codeLanguage==="python"?"python":codeLanguage==="csharp"?"csharp":codeLanguage==="go"?"go":codeLanguage==="java"?"java":"typescript")
+                 : view === "raw"
+                   ? jsonContent
+                     ? "text"
+diff --git a/src/lib/plugins/openapi/playground/result-panel/ResultPanel.tsx b/src/lib/plugins/openapi/playground/result-panel/ResultPanel.tsx
+index 97fd8879a6fb11620cb05219cab27cd3a5b995ac..c97ac45118ccb7cfdc5784ccd49c91bff45273af 100644
+--- a/src/lib/plugins/openapi/playground/result-panel/ResultPanel.tsx
++++ b/src/lib/plugins/openapi/playground/result-panel/ResultPanel.tsx
+@@ -31,6 +31,7 @@ export const ResultPanel = ({
+   isFinished,
+   progress,
+   responseSchemas,
++  codeLanguage,
+ }: {
+   // biome-ignore lint/suspicious/noExplicitAny: Allow any type
+   queryMutation: UseMutationResult<PlaygroundResult, Error, any>;
+@@ -40,6 +41,7 @@ export const ResultPanel = ({
+   progress: number;
+   tip?: React.ReactNode;
+   responseSchemas?: Record<string, string | undefined>;
++  codeLanguage?: string;
+ }) => {
+   return (
+     <div className="flex flex-col overflow-y-auto h-[80vh] bg-muted/50">
+@@ -79,6 +81,7 @@ export const ResultPanel = ({
+           fileName={queryMutation.data.fileName}
+           blob={queryMutation.data.blob}
+           typeName={resolveTypeName(responseSchemas, queryMutation.data.status)}
++          codeLanguage={codeLanguage}
+         />
+       ) : queryMutation.isPending ? (
+         <div className="grid place-items-center h-full">
+diff --git a/src/lib/plugins/openapi/playground/result-panel/convertToTypes.ts b/src/lib/plugins/openapi/playground/result-panel/convertToTypes.ts
+index d578b299eafa5aa77465f8e4ea1dcd7b5fde542c..d8359e2f6fa498b1555fbb232445fd73fe87e05d 100644
+--- a/src/lib/plugins/openapi/playground/result-panel/convertToTypes.ts
++++ b/src/lib/plugins/openapi/playground/result-panel/convertToTypes.ts
+@@ -43,13 +43,41 @@ const toValidIdentifier = (name: string): string | undefined => {
+   return sanitized;
+ };
+ 
++const pascal = (s: string) => s.split(/[^a-zA-Z0-9]+/).filter(Boolean).map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join("") || "Item";
++function prim(v: JsonValue, lang: string): string {
++  if (v === null) return lang === "python" ? "None" : lang === "csharp" ? "object?" : "null";
++  if (typeof v === "string") return lang === "python" ? "str" : lang === "java" ? "String" : "string";
++  if (typeof v === "boolean") return lang === "java" ? "boolean" : "bool";
++  if (typeof v === "number") return Number.isInteger(v) ? (lang === "python" ? "int" : lang === "csharp" || lang === "java" ? "long" : lang === "go" ? "int64" : "number") : (lang === "python" ? "float" : lang === "go" ? "float64" : "double");
++  return "any";
++}
++function collect(v: JsonValue, lang: string, name: string, classes: Array<[string, Array<[string, string]>]>): string {
++  if (Array.isArray(v)) { const e = v.length ? collect(v[0], lang, name, classes) : prim(null, lang); return lang === "python" ? `list[${e}]` : lang === "go" ? `[]${e}` : lang === "java" ? `List<${e}>` : `${e}[]`; }
++  if (v && typeof v === "object") { const cls = pascal(name); const fields = Object.entries(v).map(([k, val]) => [k, collect(val, lang, k, classes)] as [string, string]); classes.push([cls, fields]); return cls; }
++  return prim(v, lang);
++}
++function render(json: JsonValue, lang: string, name: string): string[] {
++  const classes: Array<[string, Array<[string, string]>]> = [];
++  const root = collect(json, lang, name, classes);
++  const out: string[] = [];
++  for (const [cls, fields] of classes.reverse()) {
++    if (lang === "python") out.push(`class ${cls}(TypedDict):`, ...(fields.length ? fields.map(([k, ty]) => `    ${k}: ${ty}`) : ["    pass"]), "");
++    else if (lang === "csharp") out.push(`public class ${cls} {`, ...fields.map(([k, ty]) => `    public ${ty} ${pascal(k)} { get; set; }`), "}", "");
++    else if (lang === "go") out.push(`type ${cls} struct {`, ...fields.map(([k, ty]) => "    " + pascal(k) + " " + ty + " `json:\"" + k + "\"`"), "}", "");
++    else if (lang === "java") out.push(`public class ${cls} {`, ...fields.map(([k, ty]) => `    public ${ty} ${k};`), "}", "");
++    else out.push(`type ${cls} = {`, ...fields.map(([k, ty]) => `  ${k}: ${ty};`), "};", "");
++  }
++  if (!classes.length) out.push(lang === "python" ? `${name} = ${root}` : `type ${name} = ${root};`);
++  return out;
++}
+ export function convertToTypes(
+   json: JsonValue,
+   typeName?: string,
++  lang?: string,
+ ): { lines: string[] } {
+   const name =
+     (typeName ? toValidIdentifier(typeName) : undefined) ?? "GeneratedType";
+-  const typeDefinition = inferType(json);
+-  const lines = [`type ${name} = ${typeDefinition};`];
+-  return { lines };
++  const L=lang==="js"?"typescript":lang;
++  if(!L||L==="typescript"||L==="shell"){const typeDefinition = inferType(json);return {lines:[`type ${name} = ${typeDefinition};`]};}
++  return { lines: render(json,L,name) };
+ }
