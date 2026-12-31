@@ -560,7 +560,8 @@ export const developerGuideNav: Navigation = [
         "icon": "database",
         "items": [
           "dal-py/dev/getting-started",
-          "dal-py/dev/entities"
+          "dal-py/dev/entities",
+          "dal-py/dev/api-reference"
         ]
       },
       {
@@ -569,7 +570,8 @@ export const developerGuideNav: Navigation = [
         "icon": "package",
         "items": [
           "sdk-py/dev/getting-started",
-          "sdk-py/dev/microservice-anatomy"
+          "sdk-py/dev/microservice-anatomy",
+          "sdk-py/dev/api-reference"
         ]
       },
       {
@@ -577,7 +579,8 @@ export const developerGuideNav: Navigation = [
         "label": "Core Python Contracts",
         "icon": "braces",
         "items": [
-          "core-py/dev/getting-started"
+          "core-py/dev/getting-started",
+          "core-py/dev/api-reference"
         ]
       }
     ]
